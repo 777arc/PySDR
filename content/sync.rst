@@ -115,7 +115,7 @@ We have not been graphing the Q portion since we were transmitting BPSK, making 
 
 As far as picking an arbitrary sample rate, if you scrutinize the code you will notice what matters is the ratio of :code:`fo` to :code:`fs`.
 
-You can pretend that the two code blocks presented earlier simulate a the wireless channel.  The code should come after the transmit-side code (what we did in the pulse shaping chapter) and before the receive-side code, which is what we will explore the rest of this chapter.
+You can pretend that the two code blocks presented earlier simulate the wireless channel.  The code should come after the transmit-side code (what we did in the pulse shaping chapter) and before the receive-side code, which is what we will explore the rest of this chapter.
 
 ***************************
 Time Synchronization

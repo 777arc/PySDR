@@ -17,18 +17,18 @@ RTL-SDR 是目前为止最便宜的 SDR，价格大约在 30 美元左右，也�
 RTL-SDR 背景
 ********************************
 
-RTL-SDR 大约诞生于 2010 年，当时有人发现可以 hack 那些内置 Realtek RTL2832U 芯片的低成本 DVB-T 电视棒。
-DVB-T 是一种主要在欧洲使用的数字电视标准，而 RTL2832U 真正有意思的地方在于，它可以直接访问原始 IQ 样本，因此这颗芯片就可以被拿来构建一台通用的、只接收的 SDR。
+RTL-SDR 大约诞生于 2010 年，当时有人发现，那些内置 Realtek RTL2832U 芯片的廉价 DVB-T 电视棒还可以改作他用。
+DVB-T 是一种主要在欧洲使用的数字电视标准，而 RTL2832U 真正有意思的地方在于，它可以直接访问原始 IQ 采样点，因此这颗芯片就可以被拿来构建一台通用的、只接收的 SDR。
 
 RTL2832U 芯片本身集成了模数转换器（ADC）和 USB 控制器，但它必须搭配一个射频调谐器一起工作。
 常见的调谐器芯片包括 Rafael Micro 的 R820T、R828D，以及 Elonics 的 E4000。
 可调谐频率范围取决于所用调谐器芯片，通常在 50 到 1700 MHz 左右。
-另一方面，最大采样率则由 RTL2832U 以及你电脑的 USB 总线决定，通常在 2.4 MHz 左右，再高就容易开始丢样本。
+另一方面，最大采样率则由 RTL2832U 以及你电脑的 USB 总线决定，通常在 2.4 MHz 左右，再高就容易丢失采样点。
 还要记住，这类调谐器极其低成本，因此射频灵敏度通常比较差；如果你要接收较弱信号，往往需要额外加一个低噪声放大器（LNA）和带通滤波器。
 
-RTL2832U 始终使用 8 位样本，因此主机每接收一个 IQ 样本会得到两个字节。
+RTL2832U 用 8 位来表示 I 和 Q 各自的采样值，因此每个 IQ 采样点占两个字节。
 高端一些的 RTL-SDR 通常会用温控振荡器（TCXO）替代更廉价的晶振，以获得更好的频率稳定性。
-另一个可选特性是 Bias Tee（也叫 Bias-T），它是一种板载电路，会在 SMA 接头上提供大约 4.5V 的直流电，用来方便地给外部 LNA 或其他射频器件供电。
+有些 RTL-SDR 还带有偏置器（Bias Tee，也叫 Bias-T）。这是一种板载电路，会在 SMA 接头上提供大约 4.5 V 的直流电，方便我们给外部 LNA 或其他射频器件供电。
 这部分额外直流偏置位于 SDR 的射频侧，因此不会干扰基本的接收操作。
 
 如果你对到达方向估计（DOA）或其他波束形成应用感兴趣，那么 `KrakenSDR <https://www.crowdsupply.com/krakenrf/krakensdr>`_ 是一个值得关注的产品：它是由五个共享振荡器和采样时钟的 RTL-SDR 组成的一台相位相干 SDR。
@@ -58,7 +58,7 @@ RTL-SDR 软件配置
 Zadig 完成后，把 RTL-SDR 拔掉再重新插上。
 
 接下来，你需要把 RTL-SDR 的 USB 设备转发到 WSL。
-首先安装最新版本的 `usbipd utility msi <https://github.com/dorssel/usbipd-win/releases>`_ （本文默认你使用的是 usbipd-win 4.0.0 或更高版本），然后以管理员模式打开 PowerShell 并执行：
+首先下载并运行最新版的 `usbipd-win 安装包（.msi） <https://github.com/dorssel/usbipd-win/releases>`_ （本文默认你使用的是 usbipd-win 4.0.0 或更高版本），然后以管理员模式打开 PowerShell 并执行：
 
 .. code-block:: bash
 
@@ -108,7 +108,7 @@ Windows 下安装 RTL-SDR
 ********************************
 
 如果软件配置没有问题，你应该可以运行下面的测试。
-它会把 RTL-SDR 调到 FM 广播频段，并录制 100 万个样本到 :code:`/tmp` 下一个名为 :code:`recording.iq` 的文件中。
+它会把 RTL-SDR 调到 FM 广播频段，并录制 100 万个采样点到 :code:`/tmp` 下一个名为 :code:`recording.iq` 的文件中。
 
 .. code-block:: bash
 
@@ -151,11 +151,11 @@ RTL-SDR Python 代码
 避免 RTL-SDR 卡死
 ###############################
 
-在脚本结尾，或者每次用完 RTL-SDR 准备停止抓取样本时，我们都应该调用 :code:`sdr.close()`。
+在脚本结尾，或者每次用完 RTL-SDR 准备停止抓取采样点时，我们都应该调用 :code:`sdr.close()`。
 这样有助于避免 RTL-SDR 进入某种异常卡死状态，否则你可能不得不把它拔掉再插上。
 即使调用了 :code:`close()`，这种情况仍然可能发生；如果它发生了，你通常会在 :code:`read_samples()` 调用期间发现 RTL-SDR 卡住不动。
 这时你就需要把 RTL-SDR 拔掉重插，必要时甚至重启电脑。
-如果你使用的是 WSL，还需要通过 usbipd 重新 attach 这个设备。
+如果你使用的是 WSL，还需要重新执行一次 :code:`usbipd attach`，把设备转发到 WSL。
 
 RTL-SDR 增益设置
 #############################
@@ -166,7 +166,7 @@ RTL-SDR 增益设置
 RTL-SDR 的增益不是连续可调的；你可以通过 :code:`print(sdr.valid_gains_db)` 查看所有可用的增益值。
 不过即便你设置了一个不在这个列表中的增益值，它也会自动选择最接近的合法值。
 你也可以随时用 :code:`print(sdr.gain)` 查看当前实际设置的增益。
-下面这个例子中，我们把增益设置为 49.6 dB，接收 4096 个样本，然后在时域中绘制它们：
+下面这个例子中，我们把增益设置为 49.6 dB，接收 4096 个采样点，然后在时域中绘制它们：
 
 .. code-block:: python
 
@@ -197,16 +197,16 @@ RTL-SDR 的增益不是连续可调的；你可以通过 :code:`print(sdr.valid_
    :alt: RTL-SDR 手动增益示例
 
 这里有几点值得注意。
-首先，前面大约 2k 个样本似乎没什么信号功率，因为它们主要是瞬态部分。
-因此通常建议你在每个脚本开始时先丢弃前 2k 个样本，例如调用 :code:`sdr.read_samples(2048)`，但不要对输出做任何处理。
-其次，我们会注意到 pyrtlsdr 返回给我们的样本是浮点数，范围在 -1 到 +1 之间。
+首先，前面大约 2k 个采样点似乎没什么信号功率，因为它们主要是瞬态部分。
+因此通常建议你在每个脚本开始时先丢弃前 2k 个采样点，例如调用 :code:`sdr.read_samples(2048)`，但不要对输出做任何处理。
+其次，我们会注意到，pyrtlsdr 返回的 I 和 Q 两路的采样值都是浮点数，范围在 -1 到 +1 之间。
 虽然 RTL-SDR 使用的是 8 位 ADC，本来产生的是整数值，但 pyrtlsdr 为了方便使用，已经自动帮我们除以了 127.0。
 
 RTL-SDR 允许的采样率
 ###############################
 
 大多数 RTL-SDR 要求采样率必须设置在 230 到 300 kHz 之间，或者 900 kHz 到 3.2 MHz 之间。
-请注意，较高的采样率，尤其是超过 2.4 MHz 时，未必能通过 USB 连接传回 100% 的样本。
+请注意，较高的采样率，尤其是超过 2.4 MHz 时，未必能通过 USB 连接传回 100% 的采样点。
 如果你给它设置了一个不支持的采样率，它只会直接报错，例如： :code:`rtlsdr.rtlsdr.LibUSBError: Error code -22: Could not set sample rate to 899000 Hz` 。
 当你设置一个合法的采样率时，你会在终端中看到实际采用的精确采样率；这个值也可以通过读取 :code:`sdr.sample_rate` 获得。
 有些应用在做计算时，使用这个更精确的实际值会更有帮助。
@@ -221,8 +221,8 @@ RTL-SDR 允许的采样率
 
  fft_size = 512
  num_rows = 500
- x = sdr.read_samples(2048) # 丢弃前面这些空样本
- x = sdr.read_samples(fft_size*num_rows) # 读取时频谱所需的全部样本
+ x = sdr.read_samples(2048) # 丢弃开头的这些采样点
+ x = sdr.read_samples(fft_size*num_rows) # 读取时频谱所需的全部采样点
  spectrogram = np.zeros((num_rows, fft_size))
  for i in range(num_rows):
      spectrogram[i,:] = 10*np.log10(np.abs(np.fft.fftshift(np.fft.fft(x[i*fft_size:(i+1)*fft_size])))**2)
@@ -230,13 +230,13 @@ RTL-SDR 允许的采样率
              (sdr.center_freq + sdr.sample_rate/2)/1e6,
              len(x)/sdr.sample_rate, 0]
  plt.imshow(spectrogram, aspect='auto', extent=extent)
- plt.xlabel("Frequency [MHz]")
- plt.ylabel("Time [s]")
+ plt.xlabel("频率 [MHz]")
+ plt.ylabel("时间 [s]")
  plt.show()
 
-.. image:: ../_images/rtlsdr-waterfall.svg
+.. image:: ../_images/rtlsdr-waterfall_zh.svg
    :align: center
-   :target: ../_images/rtlsdr-waterfall.svg
+   :target: ../_images/rtlsdr-waterfall_zh.svg
    :alt: RTL-SDR 瀑布图（时频谱）示例
 
 RTL-SDR 的 PPM 设置
@@ -252,6 +252,6 @@ RTL-SDR 的 PPM 设置
 RTL-SDR 延伸阅读
 ********************************
 
-#. `RTL-SDR.com 的 About 页面 <https://www.rtl-sdr.com/about-rtl-sdr/>`_
+#. `RTL-SDR.com 对 RTL-SDR 的介绍 <https://www.rtl-sdr.com/about-rtl-sdr/>`_
 #. https://hackaday.com/2019/07/31/rtl-sdr-seven-years-later/
 #. https://osmocom.org/projects/rtl-sdr/wiki/Rtl-sdr

@@ -21,20 +21,20 @@ Python 玩转 USRP
 如果你已经准备好操作系统，可以跳过 VM 部分。
 如果你使用的是 Windows 11，那么 Windows Linux 子系统（WSL）的 Ubuntu 22 版本通常运行良好，并且同样支持开箱即用的图形界面。
 
-安装 Ubuntu 22 VM
-#############################
+安装 Ubuntu 22 虚拟机（VM）
+##################################
 
 (可选)
 
-1. 下载 Ubuntu 22.04 Desktop 的 .iso 文件 - https://ubuntu.com/download/desktop
+1. 下载 Ubuntu 22.04 桌面版的 .iso 文件 - https://ubuntu.com/download/desktop
 2. 安装并启动 `VirtualBox <https://www.virtualbox.org/wiki/Downloads>`_ 。
 3. 创建一个 VM，建议你使用主机内存的 50% 作为 VM 内存大小。
 4. 创建虚拟硬盘，选择 VDI，并选择动态分配空间。15 GB 应该足够，如果你想万无一失，也可以选择更大的空间。
-5. 启动 VM。它会要求你选择安装媒体（Installation Media），请选择 Ubuntu 22 desktop 的 .iso 文件，选择 “install ubuntu”，使用默认选项，屏幕中会弹出一个警告窗口，点击继续，输入用户名/密码，然后等待 VM 完成初始化。初始化完成后，VM 将重新启动，请在重新启动后让 VM 关机。
+5. 启动 VM。它会要求你选择安装介质（Installation Media），请选择刚才下载的 .iso 文件，选择 “安装 Ubuntu”（Install Ubuntu），使用默认选项，屏幕中会弹出一个警告窗口，点击继续，输入用户名/密码，然后等待 VM 完成初始化。初始化完成后，VM 将重新启动，请在重新启动后让 VM 关机。
 6. 进入 VM 设置（齿轮图标）。
 7. 在系统 > 处理器 下选择至少 3 个 CPU。如果你使用独立显卡，请在显示 > 显存 中选择一个更高的值。
 8. 启动 VM。
-9. 对于 USB 类型的 USRPs（译者注：如 B210），还需要在 VirtualBox 中安装 VM 附加工具。然后在 VM 中转到 设备 > 插入客户附加 CD > 弹出框时点击运行。最后重启 VM，尝试将 USRP 转发到 VM。此外，共享剪贴板功能可以这样启用：设备 > 共享剪贴板 > 双向启用。
+9. 对于使用 USB 接口的 USRP（译者注：如 B210），还需要安装 VirtualBox 的增强功能（Guest Additions）。在 VM 中选择 “设备 > 插入增强功能光盘”，弹窗出现时点击运行。最后重启 VM，尝试将 USRP 转发到 VM。你还可以通过 “设备 > 共享剪贴板 > 双向” 在宿主机和 VM 之间共享剪贴板。
 
 安装 UHD 和 Python API
 ################################
@@ -100,7 +100,7 @@ Python 玩转 USRP
 
  import uhd
  usrp = uhd.usrp.MultiUSRP()
- samples = usrp.recv_num_samps(10000, 100e6, 1e6, [0], 50) # 单位: 需要接收的采样点总数（无单位）, Hz, Hz, channel IDs 的列表, dB
+ samples = usrp.recv_num_samps(10000, 100e6, 1e6, [0], 50) # 采样点总数、中心频率（Hz）、采样率（Hz）、通道编号列表、增益（dB）
  print(samples[0:10])
 
 其中，[0] 是指让 USRP 通过且仅通过第一个通道（射频口）接收信号（例如，B210 具备两个通道，若想同时通过两个通道接收，那么改为 [0, 1] 即可）。
@@ -111,7 +111,7 @@ Python 玩转 USRP
 
  usrp = uhd.usrp.MultiUSRP("num_recv_frames=1000")
 
-来增大接收缓冲区的大小（默认大小是 32，单位为 Byte ），以减少溢出的发生概率。在执行这行代码后，实际配置的大小还取决于 USRP 的信号以及其与你的主机相连的方式，但是将 :code:`num_recv_frames` 设置为远大于 32 的值通常会有所帮助。
+这样就可以增大接收缓冲区，减少溢出。缓冲区实际占用多少字节，取决于 USRP 的型号以及它与主机的连接方式。通常，将 :code:`num_recv_frames` 设置为远大于默认值 32 的数就会有所帮助。
 
 不建议在更严肃的 SDR 应用中使用快捷函数 :code:`recv_num_samps()` ，因为它隐藏了底层行为，而且在循环调用中每轮都会进行初始化，这是不必要的，对于长时间的采样而言是一个不小的开销。下面的代码与 :code:`recv_num_samps()` 具有相同的功能，相当于把它的细节展开了，但现在我们就有机会修改更多细节行为了：
 
@@ -138,7 +138,7 @@ Python 玩转 USRP
  streamer = usrp.get_rx_stream(st_args)
  recv_buffer = np.zeros((1, 1000), dtype=np.complex64)
 
- # 启动 Stream
+ # 启动接收流
  stream_cmd = uhd.types.StreamCMD(uhd.types.StreamMode.start_cont)
  stream_cmd.stream_now = True
  streamer.issue_stream_cmd(stream_cmd)
@@ -149,7 +149,7 @@ Python 玩转 USRP
      streamer.recv(recv_buffer, metadata)
      samples[i*1000:(i+1)*1000] = recv_buffer[0]
 
- # 停止 Stream
+ # 停止接收流
  stream_cmd = uhd.types.StreamCMD(uhd.types.StreamMode.stop_cont)
  streamer.issue_stream_cmd(stream_cmd)
 
@@ -159,7 +159,7 @@ Python 玩转 USRP
 将 :code:`num_samps` 设置为 10,000，:code:`recv_buffer` 设置为 1000 后，for 循环将运行 10 次，即会调用 10 次 :code:`streamer.recv` 。
 请注意，这里我们将 :code:`recv_buffer` 硬编码为 1000，但实际上你也可以使用 :code:`streamer.get_max_num_samps()` 自动找到最大可能的值，通常在 3000 左右。
 同时注意，:code:`recv_buffer` 必须是 2D 的，因为在接收多个通道时会使用相同的 API。在我们的情况下，我们只接收了一个通道，所以 :code:`recv_buffer[0]` 才是我们想要的 1D 采样点数组。
-目前你不需要理解流的启动/停止方式，但需要知道除了 “连续” 模式之外还有其他选项，比如接收特定数量的样本后让流自动停止。
+目前你不需要理解流的启动/停止方式，但需要知道除了 “连续” 模式之外还有其他选项，比如接收特定数量的采样点后让流自动停止。
 你可以通过查看每次循环中的 :code:`metadata.error_code` 来检查运行元数据，这包含任何发生过的错误以及其他信息（错误通常会自动在终端中显示，所以这个步骤不是必须的）。
 
 接收增益（Receive Gain）
@@ -168,8 +168,8 @@ Python 玩转 USRP
 这个列表展示了不同 USRP 的接收增益范围，它们都从 0 dB 开始，直至下面列出的数字。注意这里不是 dBm，严格来说是 dBm 加上一些未知的偏移量，因为这些设备通常没有经过校准。
 
 * B200/B210/B200-mini: 76 dB
-* X310/N210 with WBX/SBX/UBX: 31.5 dB
-* X310 with TwinRX: 93 dB
+* X310/N210（搭配 WBX、SBX 或 UBX 子板）: 31.5 dB
+* X310（搭配 TwinRX 子板）: 93 dB
 * E310/E312: 76 dB
 * N320/N321: 60 dB
 
@@ -185,7 +185,7 @@ Python 玩转 USRP
 
 .. code-block:: python
 
- usrp.set_rx_agc(True, 0) # 0 指 Channel0, 即 USRP 的第一个通道
+ usrp.set_rx_agc(True, 0) # 0 指的是 USRP 的第一个通道
 
 如果你的 USRP 并不支持 AGC，那么运行上面的代码时会抛出异常。在 AGC 开启的情况下，其他设置增益的代码是无效的。
 
@@ -218,7 +218,7 @@ Python 玩转 USRP
 发射
 ************************
 
-与 :code:`recv_num_samps()` 方便函数类似，UHD 提供了 :code:`send_waveform()` 快捷函数用于传输一批采样点，下面展示了一个例子。如果你指定的时长（以秒为单位）长于所提供的信号，它将简单地重复该信号。此外，采样点的值将被保持在 -1.0 到 1.0 之间。
+与 :code:`recv_num_samps()` 方便函数类似，UHD 提供了 :code:`send_waveform()` 快捷函数用于传输一批采样点，下面展示了一个例子。如果你指定的时长（以秒为单位）长于所提供的信号，它将简单地重复该信号。此外，采样值应保持在 -1.0 到 1.0 之间。
 
 .. code-block:: python
 
@@ -241,8 +241,8 @@ Python 玩转 USRP
 发射增益的可配置范围与接收增益类似，根据 USRP 型号的不同而变化，从 0 dB 到下面指定的数字：
 
 * B200/B210/B200-mini: 90 dB
-* N210 with WBX: 25 dB
-* N210 with SBX or UBX: 31.5 dB
+* N210（搭配 WBX 子板）: 25 dB
+* N210（搭配 SBX 或 UBX 子板）: 31.5 dB
 * E310/E312: 90 dB
 * N320/N321: 60 dB
 
@@ -270,11 +270,11 @@ Python 玩转 USRP
 
 .. code-block:: python
 
- usrp.set_rx_antenna('TX/RX', 0) # 把 channel 0 定义为 'TX/RX'
+ usrp.set_rx_antenna('TX/RX', 0) # 让通道 0 从 'TX/RX' 端口接收信号
 
 这行代码本质上是配置了 USRP 上的射频交换器，使得其从另一个 SMA 射频端口传导信号。
 
-为了通过两个通道同时进行收/发，你需要将 :code:`st_args.channels = [0]` 改为 :code:`[0,1]`。这时接收样本缓冲区的大小将变为（2, N）而不是（1, N）。请记住，大多数 USRP 的两个通道共享一个本地振荡器（LO），所以你通常不能把两个通道分别调谐到不同的中心频率上。
+为了通过两个通道同时进行收/发，你需要将 :code:`st_args.channels = [0]` 改为 :code:`[0,1]`。这时用来接收采样点的缓冲区大小将变为（2, N）而不是（1, N）。请记住，大多数 USRP 的两个通道共享一个本地振荡器（LO），所以你通常不能把两个通道分别调谐到不同的中心频率上。
 
 **********************************
 与 10 MHz 参考信号以及 PPS 同步
@@ -299,7 +299,7 @@ Python 玩转 USRP
 
 .. code-block:: python
 
- # 请复制上文接收示例代码，包括 # Start Stream 之前的所有内容
+ # 请把上文接收示例中 “# 启动接收流” 之前的所有代码复制到这里
 
  # 等待 1 个 PPS 发生，然后将下一个 PPS 的时间设置为 0.0
  time_at_last_pps = usrp.get_time_last_pps().get_real_secs()
@@ -329,7 +329,7 @@ Python 玩转 USRP
 
 如果以上代码没有按照预期运行，但是又没有报错，你可以尝试把 3.0 改为 1.0 到 5.0 之间的任意值试试。你也可以在调用 :code:`recv()` 后检查元数据，即检查 :code:`if metadata.error_code != uhd.types.RXMetadataErrorCode.none:` 。
 
-为了 Debug，你可以通过检查 :code:`usrp.get_mboard_sensor("ref_locked", 0)` 的返回值来验证 10 MHz 信号是否传递到了 USRP。而对于 PPS 信号而言，如果它没有传递到 USRP，那么上面代码中的第一个 while 循环将永远不会结束。
+调试时，你可以通过检查 :code:`usrp.get_mboard_sensor("ref_locked", 0)` 的返回值来验证 10 MHz 信号是否传递到了 USRP。而对于 PPS 信号而言，如果它没有传递到 USRP，那么上面代码中的第一个 while 循环将永远不会结束。
 
 **********************************************
 多台 B210 的相位相干同步（用于 MIMO）
@@ -337,9 +337,9 @@ Python 玩转 USRP
 
 为了执行到达方向（DOA）估计和相控阵数字波束成形等操作，通常需要所有接收通道实现相位相干，即接收通道之间的相对相位保持恒定且可以通过校准消除。B200 和 B210 USRP 基于 AD9361 射频集成电路，其本振（LO）由芯片内部生成，无法外部馈入 LO。因此即使你为 USRP 提供了 10 MHz 参考信号和 PPS，也只能实现频率和采样时钟的同步，而无法实现相位同步。这是因为每次设备开机或改变频率时，VCO/PLL 链路中的分频器都会引入一个新的随机相位偏移，更多信息请参见 `此页面 <https://files.ettus.com/manual/page_sync.html>`_ 。实现相位同步的一种方法是增加硬件，将校准信号（可以是 USRP 自身生成的信号、宽带噪声源或单音信号）分路后馈入所有接收端口，每次 USRP 开机或重新调谐时进行一次快速校准。请注意，更改增益也会导致相位偏移，但只要 B210 保持相同的增益，相位差不应发生显著变化。 `Techtile 项目 <https://github.com/techtile-by-dramco/NI-B210-Sync/blob/main/README.md>`_ 提供了关于此主题的更多信息，包括可能允许多台 B210 同步重新调谐以保持同步的自定义固件镜像，但每次无线电开机时可能仍需要使用外部硬件进行校准。
 
-****
-GPIO
-****
+*************************
+通用输入输出（GPIO）
+*************************
 
 大多数 USRP 都包含一个 GPIO 接头。在 B200/B210 上，它是 J504 接头，而在 X310 上则位于前面板。
 
@@ -355,9 +355,9 @@ GPIO
   usrp.set_gpio_attr('FP0A', 'CTRL', 0x000, 0xFFF)
   usrp.set_gpio_attr('FP0A', 'DDR', 0xFFF, 0xFFF)
   for i in range(10):
-      print("Off")
+      print("低电平")
       usrp.set_gpio_attr('FP0A', 'OUT', 0x000, 0xFFF)
       time.sleep(1)
-      print("On")
+      print("高电平")
       usrp.set_gpio_attr('FP0A', 'OUT', 0xFFF, 0xFFF)
       time.sleep(1)

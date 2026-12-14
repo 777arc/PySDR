@@ -1,9 +1,9 @@
 <h1 style="text-align: center">PySDR：使用 Python 玩转 SDR 和 DSP</h1>
 
 <p style="text-align: center">
-  by
+  作者
   <a class="reference internal" href="content-zh/about_author.html#author-chapter">
-    <span class="std std-ref">Dr. Marc Lichtman</span>
+    <span class="std std-ref">马克·利希特曼（Marc Lichtman）博士</span>
   </a>
   -
   <a class="reference external" href="mailto:marc&#37;&#52;&#48;pysdr&#46;org" rel="noopener noreferrer" target="_blank">
@@ -22,7 +22,7 @@
 
 <h4>
   请浏览
-  <a class="reference internal" href="content/intro.html#intro-chapter"><span class="std std-ref">1. 简介</span></a>
+  <a class="reference internal" href="content-zh/intro.html#intro-chapter"><span class="std std-ref">1. 简介</span></a>
     以了解更多关于 PySDR 的信息。
 </h4>
 
@@ -33,12 +33,12 @@
 <div>
   <input type="range" min="-0.4" max="0.4" step="0.0001" value="0.01" class="slider" id="freq" />
   <span id="freq_value"></span>
-  <label>[Hz] - 正弦信号的频率</label>
+  <label for="freq">[Hz] - 正弦信号的频率</label>
 </div>
 <div>
   <input type="range" min="-20" max="10" step="0.1" value="0" class="slider" id="noise_ampl_dB" />
   <span id="noise_value"></span>
-  <label>[dB] - 噪音的幅度</label>
+  <label for="noise_ampl_dB">[dB] - 噪声的幅度</label>
 </div>
 <div>
   <canvas width="2048" height="800" id="freq_plot" style="width: 512px; height: 200px; border: 0px; image-rendering: auto"></canvas>
@@ -50,7 +50,7 @@
 </div>
 
 <script>
-  homepage_app();
+  homepage_app({frequency: "频率", time: "时间"});
 </script>
 
 <br />

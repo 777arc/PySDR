@@ -28,16 +28,16 @@ SDR 与麦克风惊人地相似，只不过使用天线而不是麦克风接收�
 .. image:: ../_images/sampling.svg
    :align: center
    :target: ../_images/sampling.svg
-   :alt: Concept of sampling a signal, showing sample period T, the samples are the blue dots
+   :alt: 信号采样示意图。蓝点代表采样点，相邻两个采样点之间的时间间隔就是采样周期 T。
 
-我们会以固定间隔时间 :math:`T` 秒记录 :math:`S(t)` 的值，这个间隔被称为 **采样周期** 。
-我们采样的频率，即每秒采集的采样点数量 :math:`\frac{1}{T}` 称为 **采样率** ，它是采样周期的倒数。
-例如，采样率为 10 Hz 相当于采样周期为 0.1 秒，每个采样点之间将会有 0.1 秒的间隔。
+我们每隔 :math:`T` 秒记录一次 :math:`S(t)` 的值，这个时间间隔称为 **采样周期** 。图中的每个蓝点就是一个采样点（Sample），它的纵坐标就是相应的采样值（Sample Value）。
+我们采样的频率，即每秒采集的采样点数 :math:`\frac{1}{T}` 称为 **采样率** ，它是采样周期的倒数。
+例如，采样率为 10 Hz 相当于采样周期为 0.1 秒，也就是说，相邻两个采样点之间相隔 0.1 秒。
 在实际应用中，采样率通常为数百 kHz 、数十 MHz 乃至更高。当我们对信号进行采样时，需要首先注意采样率，这是一个非常重要的参数。
 
-有些人可能更喜欢看到公式定义：让 :math:`S_n` 代表采样点 :math:`n` ，
-采样过程可以用数学形式表示为 :math:`S_n = S(nT)` ， :math:`n` 是从 0 开始的整数。
-即，我们在间隔 :math:`nT` 的一系列时间点上评估模拟信号 :math:`S(t)` 。
+有些人可能更喜欢看到公式定义。用 :math:`n` 表示采样点序号（Sample Index），用 :math:`S_n` 表示对应的采样值，
+那么采样过程就可以表示为 :math:`S_n = S(nT)` ，其中 :math:`n` 是从 0 开始的整数。
+也就是说，我们依次记录模拟信号 :math:`S(t)` 在 :math:`0, T, 2T, \ldots` 这些时刻的值。
 
 
 *************************
@@ -51,53 +51,78 @@ SDR 与麦克风惊人地相似，只不过使用天线而不是麦克风接收�
 
 .. image:: ../_images/sampling_Fs_0.3.svg
    :align: center
+   :alt: 采样率恰好等于正弦波的频率，每次采到的值都相同。
 
 上图中的红色虚线代表了一种与原函数不同（且错误的）映射。
-这说明我们的采样率过低，在采样过程中产生了歧义，因为同一组采样点数据可能源自两个完全不同的函数。
+这说明我们的采样率过低，在采样过程中产生了歧义，因为同一组采样点可能源自两个完全不同的函数。
 若要准确重建出原始信号，我们必须避免这种采样歧义。
 
-让我们调高一点采样率试试，比如 :math:` Fs = 1.2f` ：
+让我们调高一点采样率试试，比如 :math:`Fs = 1.2f` ：
 
 .. image:: ../_images/sampling_Fs_0.36.svg
    :align: center
+   :alt: 将采样率提高到信号频率的 1.2 倍，仍然可以用一个频率更低的正弦波穿过所有采样点。
 
-可以看到老问题仍然存在：采样点拟合出来的函数还是错的。这种信号重建歧义表明，如果某人提供给我们这些采样点数据就是这些，我们并不能重建出真实的原始信号。
+可以看到老问题仍然存在：采样点拟合出来的函数还是错的。这种信号重建歧义表明，如果别人只给了我们这几个采样点，我们就没法确定原来的信号到底是什么样的。
 
 再高一点试试，比如 Fs = 1.5f：
 
 .. image:: ../_images/sampling_Fs_0.45.svg
    :align: center
-   :alt: Example of sampling ambiguity when a signal is not sampled fast enough (below the Nyquist rate)
+   :alt: 当采样率低于奈奎斯特采样率时，两个不同频率的正弦波可以得到完全相同的采样点。
 
 还是不够高！事实上，根据一条（我们不打算深入讨论的） DSP 理论：我们必须以信号频率的至少 **两倍** 采样才能消除歧义。
 
 .. image:: ../_images/sampling_Fs_0.6.svg
    :align: center
+   :alt: 当采样率为信号频率的两倍时，图中重建的正弦波与原信号重合。
 
-这次重建的信号没有误差是因为我们的采样速率足够快，以致于除了你所看到的信号之外，不存在其他任何其他也能与这些采样点吻合的信号
+这次重建的信号没有误差是因为我们的采样速率足够快，以致于除了你所看到的信号之外，不存在其他也能与这些采样点吻合的信号
 （当然，如果考虑更 *高* 频率的情况则另当别论，这一点我们稍后再详细讨论）。
 
 在之前的例子中，我们使用的是一个简单正弦波信号，但现实世界的信号大都包含多个不同的频率分量。
 为了准确地采样任何特定信号，采样率必须达到“最高频率分量频率的至少两倍”。
 以下是一个频谱图示例，请注意，由于信号总会伴随一定的底噪，因此最高频率分量往往只能靠估计。
 
-.. image:: ../_images/max_freq.svg
+.. image:: ../_images/max_freq_zh.svg
    :align: center
-   :target: ../_images/max_freq.svg
-   :alt: Nyquist sampling means that your sample rate is higher than the signal's maximum bandwidth
+   :target: ../_images/max_freq_zh.svg
+   :alt: 从频谱图中估计信号的最高频率分量，采样率应当至少为这个频率的两倍。
 
 我们必须确定最高频率成分，然后确保我们的采样率不低于这个数值的两倍。
-这个恰好两倍的频率被称为奈奎斯特频率。换句话说，奈奎斯特频率是一个（有限带宽）信号可被正确重构的采样最低速率，
+最高频率的两倍就称为奈奎斯特采样率（Nyquist Rate）。换句话说，它是完整地保留一个带限信号中的信息所需的最低采样率。
 它是 DSP 和 SDR 中一个极其重要的理论基础，是架在连续信号和离散信号之间的桥梁。
 
-.. image:: ../_images/nyquist_rate.png
+.. image:: ../_images/nyquist_rate_zh.svg
    :scale: 70%
    :align: center
+   :alt: 采样率与信号带宽的关系。图中的 B 代表信号中最高频率分量的频率。
 
 如果采样速度不够快速，会出现一个称为混叠（Aliasing）的现象，我们后面会详细讲解，现在仅需知道我们必须不惜一切代价避免它。
-SDR 设备以及大多数接收机都会在执行采样之前过直接滤掉所有超过 :math:`Fs/2` 的频率成分。
-所以如果采样率设置的太低，前置的滤波器甚至直接就把我们想要收集的信号给截断了。
+SDR 设备以及大多数接收机都会在采样之前滤掉超过 :math:`Fs/2` 的频率分量。
+所以如果采样率设置得太低，前置的滤波器甚至直接就把我们想要收集的信号给截断了。
 毕竟，所有的 SDR 设备都会努力地确保提供给我们的采样点不受混叠和其它因素的影响！
+
+不过，SDR 中的抗混叠滤波器并不能一下子从通带过渡到阻带，中间还需要留出一小段过渡带。
+因此，我们通常只把采样率所覆盖的频谱中间的 4/5 当作可用带宽。这就是所谓的 “Sean 的 4/5 法则”。
+
+如果你想自己制造一点混叠，可以试试下面这个直接在浏览器中运行的 `GNU Radio 流图 <https://gnuradioworld.com/examples/analog/sampling-aliasing/>`_ 。
+我们以 100 kHz 的采样率对一个余弦波进行采样，因此奈奎斯特频率（采样率的一半）是 50 kHz。
+点击运行，然后拖动滑块，慢慢调高余弦波的频率。
+在 50 kHz 以下，频谱图中的峰值会像你预想的那样向右移动。可是，一旦超过了 50 kHz，它怎么又掉头往左走了呢？
+再看看时域图，将这些采样点连起来，你得到的竟然是一个频率更低的正弦波。这不就是上面几幅图中用红色虚线画出来的那个 “错误” 的信号吗？
+
+.. raw:: html
+
+   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
+   <iframe
+             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=analog/sampling_aliasing"
+             title="PySDR：奈奎斯特采样和混叠"
+             loading="lazy"
+             allow="cross-origin-isolated; fullscreen"
+             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
+           ></iframe>
+   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
 
 *************************
 正交采样
@@ -118,10 +143,10 @@ SDR 设备以及大多数接收机都会在执行采样之前过直接滤掉所�
 
 将 I 和 Q 设为 1，我们将看到：
 
-.. image:: ../_images/IQ_wave.png
+.. image:: ../_images/IQ_wave_zh.svg
    :scale: 70%
    :align: center
-   :alt: I and Q visualized as amplitudes of sinusoids that get summed together
+   :alt: 将幅度为 I 的余弦波与幅度为 Q 的正弦波相加。
 
 我们将 :math:`cos()` 函数称作“同相”分量，简称为 I （In-Phase）分量，
 而将 :math:`sin()` 函数称作偏移 90 度相位的“正交”分量，简称为 Q （Quadrature）分量。
@@ -157,12 +182,12 @@ SDR 设备以及大多数接收机都会在执行采样之前过直接滤掉所�
 这个数学机制意味着，通过控制 I 和 Q 两个分量，我们就可以合成出任意幅度和相位的余弦波。
 下面的电路就落实了这个思路：
 
-.. image:: ../_images/IQ_diagram.png
+.. image:: ../_images/IQ_diagram_zh.svg
    :scale: 80%
    :align: center
-   :alt: Diagram showing how I and Q are modulated onto a carrier
+   :alt: 将 I 和 Q 两个分量调制到载波上的过程。
 
-这意味着，假设我们有一个 IQ 采样点（它是一个复数，即 :math:`I + jQ` ），我们可以将它调制到一个余弦波上，其幅度和相位由这个复数所定义：
+假设我们有一个 IQ 采样点（IQ Sample），也就是一个复数 :math:`I + jQ` 。我们可以将它调制到一个余弦波上，这个余弦波的幅度和相位就由这个复数决定。
 
 .. math::
    x(t) = I \cos(2\pi ft) + Q \sin(2\pi ft)
@@ -170,16 +195,25 @@ SDR 设备以及大多数接收机都会在执行采样之前过直接滤掉所�
    \qquad \qquad \qquad \qquad = \left(\sqrt{I^2+Q^2}\right) \cos\left(2\pi ft - \tan^{-1}\left(\frac{Q}{I}\right)\right)
 
 了解数学原理后，我们通过可视化来直观感受一下如何将两个相位差 90 度的正弦波相加。
-在下面的视频中，有一个滑块用于调整 I ，还有一个滑块用于调整 Q ，即余弦和正弦的幅度。
+在下面的动画中，有一个滑块用于调整 I ，还有一个滑块用于调整 Q ，即余弦和正弦的幅度。
 绘制的是余弦（红色）、正弦（蓝色）以及两者的和（绿色）。
 
-.. image:: ../_images/IQ3.gif
+.. image:: ../_images/IQ3_zh.gif
    :scale: 100%
    :align: center
-   :target: ../_images/IQ3.gif
-   :alt: GNU Radio animation showing I and Q as amplitudes of sinusoids that get summed together
+   :target: ../_images/IQ3_zh.gif
+   :alt: 调整 I 和 Q，观察余弦波（红色）、正弦波（蓝色）以及两者的和（绿色）是如何变化的。
 
-（上图是基于 pyqt 制作的，源代码可见 `这里 <https://raw.githubusercontent.com/777arc/PySDR/master/figure-generating-scripts/sin_plus_cos.py>`_ ）
+（上图是基于 PyQt 制作的，源代码可见 `这里 <https://raw.githubusercontent.com/777arc/PySDR/master/figure-generating-scripts/sin_plus_cos.py>`_ ）
+
+现在轮到你自己动手试试了！拖动下面的两个滑块，分别调整 I 和 Q 的值，看看绿色虚线的幅度和相位是如何变化的。
+
+.. raw:: html
+
+    <div id="sinPlusCosApp" lang="zh-CN"></div>
+    <script>
+    sin_plus_cos_app("sinPlusCosApp")
+    </script>
 
 从上文可以得到一个重要的结论，当我们将 :math:`cos()` 和 :math:`sin()` 相加时，我们得到的是另一个具有不同相位和幅度的余弦波。
 此外，随着我们慢慢去除或添加其中的一个分量，它们的和的相位、幅度会发生变化。
@@ -195,18 +229,19 @@ SDR 设备以及大多数接收机都会在执行采样之前过直接滤掉所�
 IQ 是一种表示信号幅度和相位的方式，它最终会将我们引向复数和复平面。
 你可能在其他课程中已经见过复数。以复数 0.7-0.4j 为例：
 
-.. image:: ../_images/complex_plane_1.png
+.. image:: ../_images/complex_plane_1_zh.svg
    :scale: 70%
    :align: center
+   :alt: 复平面上的点 0.7-0.4j，横坐标为实部 0.7，纵坐标为虚部 -0.4。
 
 它实际上是由两个部分组成的，一个是实部，一个是虚部。
 在将复数视为向量而不是点时，复数还将具有幅度和相位的概念。
 幅度表示了从原点到该点的线段的长度（即向量的模长），而相位则表示了该向量与 0 度方向的夹角，而 0 度方向被定义为正实轴。
 
-.. image:: ../_images/complex_plane_2.png
+.. image:: ../_images/complex_plane_2_zh.svg
    :scale: 70%
    :align: center
-   :alt: A vector on the complex plane
+   :alt: 复平面上从原点指向复数 0.7-0.4j 的向量。
 
 这种正弦波的复平面表示被称为“相量图”（phasor diagram）。
 它将把复数绘制为向量。
@@ -214,9 +249,9 @@ IQ 是一种表示信号幅度和相位的方式，它最终会将我们引向�
 给定的复数如下，其中 :math:`a` 是实部，:math:`b` 是虚部：
 
 .. math::
-  \mathrm{magnitude} = \sqrt{a^2 + b^2} = 0.806
+  \text{幅度} = \sqrt{a^2 + b^2} = 0.806
 
-  \mathrm{phase} = \tan^{-1} \left( \frac{b}{a} \right) = -29.7^{\circ} = -0.519 \quad \mathrm{radians}
+  \text{相位} = \tan^{-1} \left( \frac{b}{a} \right) = -29.7^{\circ} = -0.519 \quad \text{弧度}
 
 在 Python 中，你可以使用 :code:`np.abs(x)` 和 :code:`np.angle(x)` 来计算复数的幅度（模长）和相位。
 输入可以是一个复数或一个复数数组，输出将是一个或多个 **实** 数（数据类型为浮点数）。
@@ -227,6 +262,7 @@ IQ 是一种表示信号幅度和相位的方式，它最终会将我们引向�
 .. image:: ../_images/complex_plane_3.png
    :scale: 70%
    :align: center
+   :alt: 将复数 0.7-0.4j 画在 IQ 图上，I 为 0.7，Q 为 -0.4。
 
 现在，假设我们要传输一个点：0.7-0.4j，这对应到 IQ 信号构造上意味着我们将传输：
 
@@ -251,9 +287,9 @@ IQ 是一种表示信号幅度和相位的方式，它最终会将我们引向�
 FFT 中的复数
 *************************
 
-上文出现的所有复数都代表着信号的时域采样，但在计算 FFT 时我们还会再遇到复数，虽然在上一章讨论傅里叶级数和 FFT 时还没有来得及深入讨论。
-当对一系列采样进行 FFT 后将得到它们的频域表示。
-我们已经知道了 FFT 如何计算出这组采样中存在哪些频域分量（FFT 的幅度表示每个频率的强度）。
+上文出现的所有复数都代表着信号的时域采样点，但在计算 FFT 时我们还会再遇到复数，虽然在上一章讨论傅里叶级数和 FFT 时还没有来得及深入讨论。
+对一系列采样点做 FFT，就能得到信号的频域表示。
+我们已经知道了 FFT 如何计算出这组采样点中存在哪些频域分量（FFT 的幅度表示每个频率的强度）。
 但是，FFT 其实还能找出每个频域分量对应的正弦波形在时间上的偏移（符合这些偏移的一组正弦波叠加才能重构时域信号）。
 这个延迟即为 FFT 的相位。
 FFT的输出是一个复数数组，每个复数对应一个频域分量，自然包含了上述的幅度和相位信息，该数组的索引则表示这个分量的频率（frequency bin）。
@@ -266,10 +302,10 @@ FFT的输出是一个复数数组，每个复数对应一个频域分量，自�
 
 现在让我们从无线电接收的角度来看（例如 FM 电台）。 IQ 采样的电路如下：
 
-.. image:: ../_images/IQ_diagram_rx.png
+.. image:: ../_images/IQ_diagram_rx_zh.svg
    :scale: 70%
    :align: center
-   :alt: Receiving IQ samples by directly multiplying the input signal by a sine wave and a 90 degree shifted version of that sine wave
+   :alt: 将接收到的信号分别与两个相位相差 90 度的正弦波相乘，从而得到 I 和 Q 两个分量。
 
 天线接收到实信号，然后将其分解为 IQ 值。
 硬件上其实是通过两个 ADC 分别对 I、 Q 分量进行采样，然后将它们以复数的格式存储。
@@ -325,16 +361,16 @@ FFT的输出是一个复数数组，每个复数对应一个频域分量，自�
 这种降频发生在采样之前，我们将从：
 
 .. math::
-   I \underbrace{\cos(2\pi ft)}_{carrier} \ + \ \ Q \underbrace{\sin(2\pi ft)}_{carrier}
+   I \underbrace{\cos(2\pi ft)}_{\text{载波}} \ + \ \ Q \underbrace{\sin(2\pi ft)}_{\text{载波}}
 
 转为收集单纯的 I、Q 值。
 
 让我们在频域可视化这一下变频的过程：
 
-.. image:: ../_images/downconversion.png
+.. image:: ../_images/downconversion_zh.svg
    :scale: 60%
    :align: center
-   :alt: The downconversion process where a signal is frequency shifted from RF to 0 Hz or baseband
+   :alt: 下变频的过程。将射频信号的频谱搬移到以 0 Hz 为中心的基带。
 
 现在，中心频率变成了 0 Hz，最大频率不再是 2.4 GHz，而是源于（基带）信号自身的特性，因为我们已经去除了载波。
 而大多数信号的带宽介于 100 kHz 和 40 MHz，因此通过下变频，我们可以以 *更* 低的速率进行采样。
@@ -376,10 +412,10 @@ B2x0 USRP 和 PlutoSDR 都包含一个射频集成电路（RFIC），采样率�
 此外，图中还出现了低噪声放大器（Low-Noise Amplifier，简称LNA），它是一个适用于极低功率输入的放大器。
 以下是这三种架构的框图，请注意也存在这些架构的变体和混合体：
 
-.. image:: ../_images/receiver_arch_diagram.svg
+.. image:: ../_images/receiver_arch_diagram_zh.svg
    :align: center
-   :target: ../_images/receiver_arch_diagram.svg
-   :alt: Three common receiver architectures: direct sampling, direct conversion, and superheterodyne
+   :target: ../_images/receiver_arch_diagram_zh.svg
+   :alt: 三种常见的接收机架构，分别是直接采样、直接转换和超外差。
 
 ***********************************
 基带信号与带通信号
@@ -391,10 +427,10 @@ B2x0 USRP 和 PlutoSDR 都包含一个射频集成电路（RFIC），采样率�
 基带信号正好以 0 Hz 为中心（如 :ref:`downconversion-figure` 小节里第二张图的右侧部分），但 *非常接近* 0 Hz （如下图的两个信号）其实也仍被视为基带信号。
 右图还示例了一个带通信号，它一个非常高的频率 :math:`f_c` 为中心。
 
-.. image:: ../_images/baseband_bandpass.png
+.. image:: ../_images/baseband_bandpass_zh.svg
    :scale: 50%
    :align: center
-   :alt: Baseband vs bandpass
+   :alt: 基带信号和带通信号在频域中的对比。
 
 你可能看到过“中频（IF）”这个术语。目前，你只需把它看作基带信号和带通（射频）信号进行转换时的中间状态。
 
@@ -422,10 +458,10 @@ LO 是 SDR 设备内部的本地振荡器（Local Oscillator）的缩写。
 
 下面是一个直流峰值的例子：
 
-.. image:: ../_images/dc_spike.png
+.. image:: ../_images/dc_spike_zh.svg
    :scale: 50%
    :align: center
-   :alt: DC spike shown in a power spectral density (PSD)
+   :alt: 功率谱密度（PSD）图中位于 0 Hz 处的直流峰值。
 
 由于 SDR 会被调谐到中心频率，因此 FFT 的 0 Hz 对应的就是原带通信号的中心频率。
 我们从而意识到，一个直流峰值（0 Hz 上的峰值）并不一定意味着原信号在此真有能量。
@@ -439,14 +475,14 @@ LO 泄漏是通过频率组合产生的额外能量，但是消除这种额外�
 许多射频集成电路（RFICs）内置了自动直流偏移消除功能，但通常需要存在真实的接收信号才能工作。
 这就是为什么当不存在信号时，直流峰值会非常明显。
 
-有一个简单而快速的方法可以解决这个问题，那就是调离中心频率并超采样（这个技巧被称为 *Offset Tuning* ）。
+有一个简单而快速的方法可以解决这个问题，那就是调离中心频率并超采样（这个技巧被称为 *偏移调节（Offset Tuning）* ）。
 举个例子，假设我们想在 100 MHz 的中心频率上查看 5 MHz 带宽的频谱（也就意味着采样率需要至少为 10MHz），
 那么我们调离中心频率为 95 MHz ，同时以 20 MHz 的采样率超采样（这意味着能覆盖中心频率附近 10MHz 带宽的频谱）。
 
 .. image:: ../_images/offtuning.png
    :scale: 40 %
    :align: center
-   :alt: The offset tuning process to avoid the DC spike
+   :alt: 调节 SDR 的调谐频率，使直流峰值落在我们感兴趣的频段之外。
 
 上图蓝色区域是 SDR 实际采样的范围，绿色区域是我们想要的频谱部分。
 我们将 LO 即 SDR 的调谐频率设置为 95 MHz。
@@ -459,6 +495,23 @@ LO 泄漏是通过频率组合产生的额外能量，但是消除这种额外�
 
 本小节关于直流偏移的讨论很好地体现了本书与其他教材的侧重点不同。
 一般的 DSP 教材虽然会讨论采样，但往往不会提及直流偏移这样的真实问题，尽管它们在实践中很常见。
+
+下面这个 `GNU Radio 流图 <https://gnuradioworld.com/examples/filter/sampling-dc-spike-offset-tuning/>`_ 模拟了刚才讨论的整个过程。为了让它能在浏览器中流畅地运行，我们将上面例子中 20 MHz 的采样率降到了 1 MHz。
+上面那幅频谱图是 SDR 直接给我们的结果。注意本振频率处那个很大的直流峰值，我们真正想要的信号在它旁边。
+下面那幅频谱图是经过频移和滤波之后的结果。这时我们想要的信号已经移到了正中间，直流峰值也不见了！
+试着拖动滑块，将直流偏置调到 0，看看如果接收机没有本振泄漏，频谱图会是什么样子。
+
+.. raw:: html
+
+   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
+   <iframe
+             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=filter/sampling_dc_spike_offset_tuning"
+             title="PySDR：直流峰值和偏移调节"
+             loading="lazy"
+             allow="cross-origin-isolated; fullscreen"
+             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
+           ></iframe>
+   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
 
 ****************************
 使用 SDR 采样
@@ -474,7 +527,7 @@ LO 泄漏是通过频率组合产生的额外能量，但是消除这种额外�
 *************************
 
 在进行 DSP 前首先应确定信号的存在性，为此人们常常会先计算信号的功率。
-对于离散复信号，也就是我们常见的采样采样点点，我们可以通过求每个采样点的幅度的平方并求取平均来得到平均功率。
+对于离散复信号，也就是我们常见的一串 IQ 采样点，只要将每个采样点的幅度平方，再求平均值，就得到了信号的平均功率。
 
 .. math::
    P = \frac{1}{N} \sum_{n=1}^{N} |x[n]|^2
@@ -499,8 +552,8 @@ LO 泄漏是通过频率组合产生的额外能量，但是消除这种额外�
 背后的数学原理其实很简单：:math:`\frac{1}{N}\sum^N_{n=1} |x[n]-\mu|^2` ，
 其中 :math:`\mu` 是信号的均值。
 你会发现这个公式很眼熟！如果 :math:`\mu` 是 0 ，那么计算方差的公式和计算平均功率的公式就等价了。
-对于哪些均值不为 0 的采样点点而言，先减去它们的均值再求方差当然也行。
-只需要记住，当信号均值不为 0 的时候，直接计算方差并不等于平均功率。
+如果这些采样点的均值不为 0 呢？这时，方差对应的是去掉直流分量之后的平均功率。
+要得到原信号的平均功率，还得加上均值的模平方 :math:`|\mu|^2` 。
 
 **********************************
 计算功率谱密度（PSD）
@@ -555,11 +608,11 @@ LO 泄漏是通过频率组合产生的额外能量，但是消除这种额外�
 
 然后应该就能看到漂亮的 PSD 图像了！
 
-如果你想要计算包含一百万个采样点点的 PSD，不要傻乎乎地直接把 FFT 窗口大小设置为一百万，因为这要花很长时间。
+如果你想要用一百万个采样点计算 PSD，不要傻乎乎地直接把 FFT 窗口大小设置为一百万，因为这要花很长时间。
 毕竟，它的输出会包含一百万个频率间隔（Frequency Bin），这太密了，画图都够呛。
 相反，我建议进行多个较小的 PSD 并将它们平均化，或者使用时频谱来一起显示它们。
 另外，如果你知道你的信号变化不快，只抽样其中几千个采样点来算 PSD 也可以。
-在抽样区间内虽然只有几千个采样点），但可能也足够表示频谱特性了。
+虽然只用了几千个采样点，但可能也足够表示信号的频谱特性了。
 
 以下是一个包括信号（50 Hz 复指数信号）、噪声生成的完整代码示例。
 注意，N 是用于模拟的采样点数，也是 FFT 窗口大小。
@@ -587,15 +640,17 @@ LO 泄漏是通过频率组合产生的额外能量，但是消除这种额外�
  f = np.arange(Fs/-2.0, Fs/2.0, Fs/N) # 起始值，结束值，步长
 
  plt.plot(f, PSD_shifted)
- plt.xlabel("Frequency [Hz]")
- plt.ylabel("Magnitude [dB]")
+ plt.xlabel("频率 [Hz]")
+ plt.ylabel("幅度 [dB]")
  plt.grid(True)
  plt.show()
 
 输出：
 
-.. image:: ../_images/fft_example1.svg
+.. image:: ../_images/fft_example1_zh.svg
    :align: center
+   :target: ../_images/fft_example1_zh.svg
+   :alt: 叠加了噪声的复指数信号的功率谱密度图，50 Hz 处有一个明显的峰值。
 
 ******************
 拓展阅读

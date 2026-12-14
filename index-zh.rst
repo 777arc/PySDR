@@ -1,3 +1,5 @@
+.. title:: 首页
+
 .. raw:: html
    :file: _templates/homepage_zh.html
 
@@ -26,4 +28,13 @@
    content-zh/iq_files
    content-zh/multipath_fading
    content-zh/pulse_shaping
+   content-zh/sync
+   content-zh/rds
+   content-zh/doa
+   content-zh/2d_beamforming
+   content-zh/phaser
    content-zh/about_author
+
+.. raw:: html
+
+   </details>

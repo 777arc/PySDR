@@ -120,6 +120,22 @@ div.document {
   width: 80px;
 }
 
+.doa-sliders {
+  display: grid;
+  grid-template-columns: 2.5em repeat(2, minmax(0, 1fr) 3.4em);
+  align-items: center;
+  gap: .35em;
+  max-width: 500px;
+  font: 15px sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.doa-sliders > span:nth-child(2),
+.doa-sliders > span:nth-child(3) { grid-column: span 2; }
+.doa-sliders br { display: none; }
+.doa-sliders .slider-span { width: auto; }
+.doa-sliders input { min-width: 0; width: 100%; margin: 0; }
+.doa-sliders button { grid-column: 1 / -1; justify-self: center; padding: .25em 1.5em; }
+
 canvas {
   image-rendering: optimizeSpeed; /* Older versions of FF          */
   image-rendering: -moz-crisp-edges; /* FF 6.0+                       */
@@ -293,6 +309,37 @@ pre.mermaid > svg,
 	min-width: 170px;
 	border-radius: 5px;
 }
+
+/* The element editor is appended to the body and positioned at the click. */
+#popup-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgb(0 0 0 / 25%);
+}
+#popup-overlay ~ .popup {
+  position: absolute;
+  z-index: 1001;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(22rem, 100vw - 20px);
+  max-height: calc(100vh - 20px);
+  overflow: auto;
+  padding: 1rem;
+  border-radius: .4rem;
+  color: #333;
+  background: white;
+}
+#popup-overlay ~ .popup h3 { margin: 0 0 .75em; }
+#popup-overlay ~ .popup form > div {
+  display: flex;
+  justify-content: space-between;
+  gap: .5em;
+  margin: .4em 0;
+}
+#popup-overlay ~ .popup input { max-width: 7em; }
+#popup-overlay ~ .popup .popup-note { font-size: .85em; }
 
 /* End of PhasedArrayVisualizer part */
 

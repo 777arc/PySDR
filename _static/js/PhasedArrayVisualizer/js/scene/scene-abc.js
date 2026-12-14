@@ -1,3 +1,4 @@
+import {label} from "../labels.js";
 import {MeshColormapControl} from "../cmap/cmap-mesh.js";
 import {ListedColormapControl} from "../cmap/cmap-listed.js";
 import {SceneQueue} from "./scene-queue.js";
@@ -70,7 +71,7 @@ export class SceneObjectParameterMap{
 		this.ele.value = this.last;
 
 		if (this.label !== null && this.title !== undefined && this.title !== null){
-			this.label.innerHTML = this.title;
+			this.label.textContent = label(this.title);
 		}
 	}
 }
@@ -320,7 +321,7 @@ export class SceneControlWithSelector extends SceneControl{
 		classes.forEach((x) => {
 			const ele = document.createElement('option');
 			ele.value = x.title;
-			ele.innerHTML = x.title;
+			ele.textContent = label(x.title);
 			this.primarySelector.appendChild(ele);
 			for (const [k, v] of Object.entries(x.controls)){
 				const kk = wrap_prepend_s(k);
@@ -335,7 +336,7 @@ export class SceneControlWithSelector extends SceneControl{
 				smap.add_src(x);
 			}
 		});
-		this.primarySelector.setAttribute('data-default-value', this.primarySelector[0].innerHTML);
+		this.primarySelector.setAttribute('data-default-value', this.primarySelector[0].value);
 		this.primaryKey = primaryKey;
 
 		const _trigger_change = () => {

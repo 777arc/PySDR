@@ -1,3 +1,4 @@
+import {label} from "../labels.js";
 export class SceneTheme{
 	constructor(){
 		/*
@@ -178,9 +179,11 @@ export function element_setter(ele, value){
 		return false;
 	}
 	if (ele.type == 'select-one'){
+		// Older links serialized the option markup rather than its value.
+		if (value === 'X &amp; Y') value = 'X & Y';
 		for (let i = 0; i < ele.length; i++) {
 			const option = ele[i];
-			if (option.innerHTML != value) continue;
+			if (option.value != value) continue;
 			option.selected = true;
 			return true;
 		}
@@ -206,13 +209,7 @@ export function element_getter(ele){
 	if (ele.type == 'text') return ele.value;
 	if (ele.type == 'submit') return null;
 	if (ele.type === undefined) return null;
-	if (ele.type == 'select-one'){
-		for (let i = 0; i < ele.length; i++) {
-			const option = ele[i];
-			if (option.selected) return option.innerHTML;
-		}
-		return ele[0].innerHTML;
-	}
+	if (ele.type == 'select-one') return ele.selectedIndex < 0 ? ele[0].value : ele.value;
 	throw Error(`Unknown element type ${ele.type}.`)
 
 }
@@ -227,7 +224,7 @@ export class ScenePopup{
 		form.setAttribute('novalidate', 'novalidate');
 		ele.classList = "popup";
 		let h = document.createElement("h3");
-		h.innerHTML = title;
+		h.textContent = label(title);
 		ele.appendChild(h);
 		ele.appendChild(form);
 		document.body.appendChild(ele);
@@ -240,8 +237,8 @@ export class ScenePopup{
 		const div = document.createElement("div");
 		const b1 = document.createElement("button");
 		const b2 = document.createElement("button");
-		b1.innerHTML = 'OK';
-		b2.innerHTML = 'Cancel';
+		b1.textContent = label('OK');
+		b2.textContent = label('Cancel');
 		b2.type = 'button'
 		div.classList = 'popup-buttons';
 		div.appendChild(b1);
@@ -273,7 +270,7 @@ export class ScenePopup{
 			const d = document.createElement("div");
 			b.addEventListener('click', _notify_cancel);
 			b.type = 'button';
-			b.innerHTML = text;
+			b.textContent = label(text);
 			form.insertBefore(d, div);
 			d.appendChild(b);
 			d.classList = "popup-buttons";
@@ -328,7 +325,7 @@ export class ScenePopup{
 			if (eid in this._elements) throw Error(`Control id '${eid}' is not unique.`);
 			let reverse = false;
 			let ele;
-			if ('label' in e) lbl.innerHTML = e['label'];
+			if ('label' in e) lbl.textContent = label(e['label']);
 			lbl.setAttribute('for', nid);
 			if (etype == 'number'){
 				ele = document.createElement('input');

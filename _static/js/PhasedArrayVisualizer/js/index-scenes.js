@@ -1,3 +1,4 @@
+import {label} from "./labels.js";
 import {SceneControl, SceneControlWithSelector, SceneControlWithSelectorAutoBuild, SceneParent} from "./scene/scene-abc.js";
 import {FindSceneURL} from "./scene/scene-util.js";
 import {ScenePlot1D} from "./scene/plot-1d/scene-plot-1d.js";
@@ -247,7 +248,7 @@ export class SceneControlTaper extends SceneControlWithSelectorAutoBuild{
 		const div2 = _create_group('par-2');
 
 		const lbl0 = _create_lbl(div0);
-		lbl0.innerHTML = key.toUpperCase() + "-Taper";
+		lbl0.textContent = label(key.toUpperCase() + "-Taper");
 
 		const sel0 = document.createElement("select");
 		sel0.id = k;
@@ -282,11 +283,11 @@ export class SceneControlAllTapers extends SceneControl{
 		const eleY = this.parent.find_element('taper-y-group');
 		if (this.find_element('taper-sampling')[1].selected){
 			eleY.style.display = 'none';
-			eleX.querySelector("label").innerHTML = "R-Taper";
+			eleX.querySelector("label").textContent = label("R-Taper");
 		}
 		else{
 			eleY.style.display = 'block';
-			eleX.querySelector("label").innerHTML = "X-Taper";
+			eleX.querySelector("label").textContent = label("X-Taper");
 		}
 	}
 	/**
@@ -447,16 +448,14 @@ export class SceneControlSteeringDomain extends SceneControlWithSelector{
 
 export class SceneTaperCuts extends ScenePlot1D{
 	draw(){
+		// A selection change clears the taper until the next update finishes.
+		const taper = this.arrayScene?.taperControl;
+		if (!taper?.xControl.activeTaper || !taper.yControl.activeTaper) return;
 		this.reset();
-		this.set_xlabel('Window');
-		this.set_ylabel('Magnitude');
+		this.set_xlabel(label('Window'));
+		this.set_ylabel(label('Magnitude'));
 		this.set_xgrid(-0.5, 0.5, 11);
 		this.set_xgrid_points(1);
-
-		const pa = this.arrayScene;
-		if (pa === undefined || pa == null) return;
-		const taper = pa.taperControl;
-		if (taper === undefined || taper === null) return;
 
 		let belowZero = false;
 		this.legend_items().forEach((e) => {

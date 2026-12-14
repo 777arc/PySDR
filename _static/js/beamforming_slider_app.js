@@ -1,4 +1,5 @@
 function beamforming_slider_app() {
+  const zh = /^zh(?:[-_]|$)/i.test(document.documentElement.lang);
   // Init FFT
   const fftsize = 1024;
   const f = new FFT(fftsize);
@@ -38,7 +39,7 @@ function beamforming_slider_app() {
       dtick: 20,
       range: [-90, 90],
       title: {
-        text: "Angle [Degrees]",
+        text: zh ? "角度（度）" : "Angle [Degrees]",
         font: {
           size: 14
         }
@@ -49,7 +50,7 @@ function beamforming_slider_app() {
       dtick: 5,
       range: [-40, 10],
       title: {
-        text: "Beam Pattern [dB]",
+        text: zh ? "阵列方向图（dB）" : "Beam Pattern [dB]",
         font: {
           size: 14
         }
@@ -57,7 +58,16 @@ function beamforming_slider_app() {
     }
   };
 
-  Plotly.newPlot("rectPlot", data, layout);
+  const config = {};
+  if (zh) {
+    // Keep the chart inside the text column and localize the hover readout.
+    layout.autosize = true;
+    delete layout.width;
+    config.responsive = true;
+    config.locale = "zh-CN";
+    trace1.hovertemplate = "角度 %{x:.1f}°<br>相对增益 %{y:.1f} dB<extra></extra>";
+  }
+  Plotly.newPlot("rectPlot", data, layout, config);
 
   function calculate_beam_pattern() {
     input.fill(0);
@@ -89,7 +99,7 @@ function beamforming_slider_app() {
     return fftmag;
   }
 
-  parent = document.getElementById("sliders");
+  const parent = document.getElementById("sliders");
   for (var i = 0; i < 8; i++) {
     var span = document.createElement("span");
     span.className = "slider-span";
@@ -104,6 +114,7 @@ function beamforming_slider_app() {
     mag.max = "1";
     mag.step = "0.01";
     mag.id = "mag" + i;
+    mag.setAttribute("aria-label", zh ? "阵元 " + i + " 的增益" : "Element " + i + " gain");
     parent.appendChild(mag);
 
     var span_mag = document.createElement("span");
@@ -127,6 +138,7 @@ function beamforming_slider_app() {
     phase.max = "3.14159";
     phase.step = "0.01";
     phase.id = "phase" + i;
+    phase.setAttribute("aria-label", zh ? "阵元 " + i + " 的相位（弧度）" : "Element " + i + " phase (radians)");
     parent.appendChild(phase);
 
     var span = document.createElement("span");
@@ -148,7 +160,7 @@ function beamforming_slider_app() {
 
   // Add reset button
   var reset = document.createElement("button");
-  reset.textContent = "Reset";
+  reset.textContent = zh ? "重置" : "Reset";
   reset.style.marginTop = "10px";
   reset.onclick = function () {
     for (var i = 0; i < 8; i++) {

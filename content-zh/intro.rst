@@ -36,6 +36,7 @@
 .. image:: ../_images/fft_logo_wide.gif
    :scale: 70 %
    :align: center
+   :alt: 在复平面上用一系列旋转的向量画出 PySDR 标志的傅里叶级数动画。
 
 此教科书目标在于，快速且清晰地阐述概念，让读者能够有效利用 DSP 和 SDR。然而，它并非一部详尽无遗的工具书，涵盖所有 DSP/SDR 细节。因为已有许多优质共类参考：
 比如 `Analog Device出版的SDR教材 <https://www.analog.com/en/education/education-library/software-defined-radio-for-engineers.html>`_
@@ -51,6 +52,9 @@
 虽然 Python 的执行速度一般低于 C++，但其大部分数学函数已用 C/C++ 实现并进行了优化。
 此外，我们使用的 SDR API 其实是编写 C/C++ 函数/类的 Python 绑定。
 因此，对于拥有 MATLAB、Ruby 或 Perl 基础但对 Python 不熟悉的读者，只要掌握 Python 的语法就无需担心。
+
+（译者注：如果你用 Matplotlib 画图时发现中文都变成了一个个小方框，可以在 :code:`import matplotlib.pyplot as plt` 之后指定一个电脑上已安装的中文字体。
+比如在 macOS 上，你可以加上一行 :code:`plt.rcParams['font.sans-serif'] = ['PingFang SC']` 。在 Windows 和 Linux 上，你可以将 :code:`PingFang SC` 分别换成 :code:`Microsoft YaHei` 和 :code:`Noto Sans CJK SC` 。）
 
 ***************
 参与贡献

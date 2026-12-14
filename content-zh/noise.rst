@@ -17,7 +17,7 @@
 
 噪音的本质是指那些不需要的信号波动，它们会干扰我们所追求的信号，它看起来可能是这样：
 
-.. image:: ../_images/noise_zh.svg
+.. image:: images/noise_zh.svg
    :scale: 70 %
    :align: center
    :target: ../_images/noise_zh.svg
@@ -64,7 +64,7 @@
 为了进一步说明信号处理中的规模问题造成的影响，下面绘制了两张瀑布图，它们包含了相同的三种信号，且使用了相同的颜色映射（蓝色为最低值，黄色为最高值）。
 唯一的区别是，左图使用的是线性坐标，右图使用的是对数坐标（dB）。你会发现，左图对信号的表现能力差很多。
 
-.. image:: ../_images/linear_vs_log_zh.svg
+.. image:: images/linear_vs_log_zh.svg
    :scale: 70 %
    :align: center
    :alt: 同一组信号的瀑布图，左图使用线性坐标，右图使用对数坐标（dB）。
@@ -107,7 +107,7 @@ dB 的对数刻度使我们能够在表达数字或绘制图形时拥有更大�
 2. 在表达数字或标记坐标轴时忘记包含 dB。如果我们使用的是 dB，我们需要在某处标识它。
 3. 当你使用 dB 时，你需要加减值，而不是乘除，例如：
 
-.. image:: ../_images/db_zh.svg
+.. image:: images/db_zh.svg
    :scale: 80 %
    :align: center
    :target: ../_images/db_zh.svg
@@ -161,7 +161,7 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
 那么，高斯噪声在频域中是什么样子呢？下面的图显示了时域中的一些模拟噪声（图的上部）以及该噪声的功率谱密度（PSD）的图（图的下部）。
 这些图是从 GNU Radio 中截取的。
 
-.. image:: ../_images/noise_freq_zh.svg
+.. image:: images/noise_freq_zh.svg
    :scale: 110 %
    :align: center
    :alt: 加性高斯白噪声（AWGN）在频域中仍然是高斯噪声。对频谱取幅度并进行多次平均后，你会看到一条近似水平的直线。
@@ -259,7 +259,7 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
  plt.legend(['实部', '虚部'])
  plt.show()
 
-.. image:: ../_images/noise3_zh.svg
+.. image:: images/noise3_zh.svg
    :scale: 80 %
    :align: center
    :alt: 使用 Python 仿真的复数噪声的实部和虚部。
@@ -284,7 +284,7 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
 
 它的形状符合预期：一个以原点为中心的随机斑点分布，即 0+0j。为了增加趣味性，让我们尝试在一个 QPSK 信号中引入噪声，并观察 IQ 图的变化。
 
-.. image:: ../_images/noisey_qpsk_zh.svg
+.. image:: images/noisey_qpsk_zh.svg
    :scale: 60 %
    :align: center
    :alt: 使用 Python 仿真的叠加了噪声的 QPSK 信号。
@@ -292,7 +292,7 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
 
 当噪声更强时，会发生什么呢？
 
-.. image:: ../_images/noisey_qpsk2_zh.svg
+.. image:: images/noisey_qpsk2_zh.svg
    :scale: 50 %
    :align: center
    :alt: 增大噪声功率后，QPSK 信号的星座点散得更开了。
@@ -439,7 +439,7 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
  plt.grid(True)
  plt.show()
 
-.. image:: ../_images/gaussian_histogram_zh.svg
+.. image:: images/gaussian_histogram_zh.svg
    :scale: 80%
    :align: center
    :alt: 从高斯分布中抽取的样本的直方图。
@@ -492,7 +492,7 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
 * 缩放：:math:`\sigma(aX) = a\sigma(X)`
 * 平移：:math:`\sigma(X+b) = \sigma(X)`
 
-.. image:: ../_images/gaussian_transformed_zh.svg
+.. image:: images/gaussian_transformed_zh.svg
    :scale: 80%
    :align: center
    :alt: 对高斯分布进行缩放和平移，注意观察 x 轴和 y 轴的刻度变化。
@@ -599,7 +599,7 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
 * 均值：:math:`E[Z] = E[X] + jE[Y] = \alpha_1 + j\alpha_2`
 * 方差（功率）：:math:`\text{Var}(Z) = \text{Var}(X) + \text{Var}(Y) = \sigma_1^2 + \sigma_2^2`
 
-.. image:: ../_images/gaussian_IQ_zh.svg
+.. image:: images/gaussian_IQ_zh.svg
    :scale: 80%
    :align: center
    :alt: 复高斯噪声的 I 和 Q 分量是两个相互独立的高斯随机变量。

@@ -46,7 +46,7 @@
 
 下图对各种波束成形方法做了一个大致的分类，并给出了一些具体的例子。
 
-.. image:: ../_images/beamforming_taxonomy_zh.svg
+.. image:: images/beamforming_taxonomy_zh.svg
    :align: center
    :target: ../_images/beamforming_taxonomy_zh.svg
    :alt: 常规波束成形、自适应波束成形和盲波束成形，以及它们与到达方向估计之间的关系。
@@ -101,7 +101,7 @@
 
 下图分别给出了这三种阵列在实际应用中的例子。
 
-.. image:: ../_images/beamforming_examples_zh.svg
+.. image:: images/beamforming_examples_zh.svg
    :align: center
    :target: ../_images/beamforming_examples_zh.svg
    :alt: 模拟阵列、数字阵列和混合阵列在雷达和卫星通信终端中的应用。
@@ -246,7 +246,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
 
 假设我们有一个由 3 个等间距的阵元组成的均匀线阵，如下图所示。
 
-.. image:: ../_images/doa_zh.svg
+.. image:: images/doa_zh.svg
    :align: center
    :target: ../_images/doa_zh.svg
    :alt: 信号从右上方到达均匀线阵，图中标出了信号的到达角和相邻阵元之间的距离。
@@ -442,7 +442,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
  plt.plot(np.asarray(X[2,:]).squeeze().real[0:200])
  plt.show()
 
-.. image:: ../_images/doa_time_domain_zh.svg
+.. image:: images/doa_time_domain_zh.svg
    :align: center
    :target: ../_images/doa_time_domain_zh.svg
    :alt: 三个阵元接收到的单音信号的实部，三条曲线之间存在一定的相移。
@@ -459,7 +459,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
  n = np.random.randn(Nr, N) + 1j*np.random.randn(Nr, N)
  X = X + 0.1*n # X 和 n 都是 3x10000 的数组
 
-.. image:: ../_images/doa_time_domain_with_noise_zh.svg
+.. image:: images/doa_time_domain_with_noise_zh.svg
    :align: center
    :target: ../_images/doa_time_domain_with_noise_zh.svg
    :alt: 分别给三个阵元接收到的信号加上独立的噪声。
@@ -528,7 +528,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
  plt.grid()
  plt.show()
 
-.. image:: ../_images/doa_conventional_beamformer_zh.svg
+.. image:: images/doa_conventional_beamformer_zh.svg
    :align: center
    :target: ../_images/doa_conventional_beamformer_zh.svg
    :alt: 使用常规波束成形器进行 DOA 估计，20° 和 160° 附近各有一个峰值。
@@ -570,7 +570,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
 如果你把发射机挪到天线的后面，放在下图中与原来的位置对称的地方，你会发现各个阵元之间的相位差根本没有发生变化！
 图中红色的点代表阵元，绿色的点代表发射机可能所在的两个位置。
 
-.. image:: ../_images/doa_from_behind_zh.svg
+.. image:: images/doa_from_behind_zh.svg
    :align: center
    :target: ../_images/doa_from_behind_zh.svg
    :alt: 从 20° 和 160° 两个方向传来的信号在均匀线阵上产生相同的相位差。
@@ -581,7 +581,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
 
 现在让我们把信号的到达角（Angle of Arrival, AoA）从 -90° 逐渐改变到 +90°，看看会发生什么。
 
-.. image:: ../_images/doa_sweeping_angle_animation_zh.gif
+.. image:: images/doa_sweeping_angle_animation_zh.gif
    :scale: 100 %
    :align: center
    :alt: 到达角从 -90° 变化到 +90° 时，主瓣的宽度和位置随之发生变化。
@@ -663,7 +663,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
 我们使用一个由 8 个阵元组成的均匀线阵，让常规波束成形器的波束从 -90° 扫描到 +90°。
 除了方向图之外，我们还把这 8 个复数权重都画在了复平面上（横轴为实部，纵轴为虚部）。
 
-.. image:: ../_images/delay_and_sum_zh.gif
+.. image:: images/delay_and_sum_zh.gif
    :scale: 90 %
    :align: center
    :alt: 延时求和波束成形器的方向图，以及复平面上与之对应的 8 个权重。
@@ -701,7 +701,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
 在观察波束宽度时，使用直角坐标系通常比极坐标系更方便一些。
 下图中绿色的线段表示 HPBW，红色的线段表示 FNBW。
 
-.. image:: ../_images/doa_quiescent_beamwidth_zh.svg
+.. image:: images/doa_quiescent_beamwidth_zh.svg
    :align: center
    :target: ../_images/doa_quiescent_beamwidth_zh.svg
    :alt: 16 阵元均匀线阵的方向图，绿色和红色线段分别标出了半功率波束宽度和第一零点波束宽度。
@@ -801,7 +801,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
 假设信号从阵列的正前方（0°）传来，且信噪比很高。
 正如我们前面讨论过的，此时的仿真结果和直接用这组权重计算出来的静态方向图基本一致。
 
-.. image:: ../_images/spatial_tapering_animation_zh.gif
+.. image:: images/spatial_tapering_animation_zh.gif
    :scale: 80 %
    :align: center
    :alt: 随机改变各个阵元的权重幅度，观察主瓣的宽度以及零陷的位置。
@@ -818,7 +818,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
 
 为了看得更清楚一些，下面这幅动画展示了从矩形窗（相当于不加窗）逐渐过渡到汉明窗的过程。
 
-.. image:: ../_images/spatial_tapering_animation2_zh.gif
+.. image:: images/spatial_tapering_animation2_zh.gif
    :scale: 80 %
    :align: center
    :alt: 从矩形窗逐渐过渡到汉明窗，旁瓣降低的同时主瓣变宽了。
@@ -837,7 +837,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
 
 还记得在 :ref:`freq-domain-chapter` 章节中介绍加窗时，我们用来比较不同窗函数频率响应的这张图吗？
 
-.. image:: ../_images/windows_zh.svg
+.. image:: images/windows_zh.svg
    :align: center
    :target: ../_images/windows_zh.svg
    :alt: 矩形窗、汉明窗、汉宁窗、巴特利特窗、布莱克曼窗和凯撒窗在时域和频域中的样子。
@@ -1490,7 +1490,7 @@ MUSIC 算法的完整代码如下：
 
  plot(10*np.log10(np.abs(w)),'.-')
 
-.. image:: ../_images/doa_eigenvalues_zh.svg
+.. image:: images/doa_eigenvalues_zh.svg
    :align: center
    :target: ../_images/doa_eigenvalues_zh.svg
    :alt: 8 个特征值中有 3 个明显高于其余的 5 个，说明阵列接收到了 3 个信号。
@@ -1772,7 +1772,7 @@ https://github.com/777arc/777arc.github.io/raw/master/3p3G_A_B_C.npy
 在这个例子中，使用直角坐标系绘图要比使用极坐标系直观一些。
 我们已经在图中标出了 A、B 和 C 这 3 个信号：
 
-.. image:: ../_images/DOA_without_training_zh.svg
+.. image:: images/DOA_without_training_zh.svg
    :align: center
    :target: ../_images/DOA_without_training_zh.svg
    :alt: 不使用训练数据时的 DOA 估计结果，图中标出了 A、B 和 C 对应的 3 个峰值。
@@ -1831,7 +1831,7 @@ https://github.com/777arc/777arc.github.io/raw/master/3p3G_A_B_C.npy
 
    </details>
 
-.. image:: ../_images/DOA_without_training_pattern_zh.svg
+.. image:: images/DOA_without_training_pattern_zh.svg
    :align: center
    :target: ../_images/DOA_without_training_pattern_zh.svg
    :alt: 不使用训练数据时的 MVDR 阵列方向图和 DOA 估计结果，绿色虚线标出了 C 的到达角。
@@ -1867,7 +1867,7 @@ https://github.com/777arc/777arc.github.io/raw/master/3p3G_A_B_C.npy
 
 使用和之前一样的绘图方法，我们得到：
 
-.. image:: ../_images/DOA_with_training_zh.svg
+.. image:: images/DOA_with_training_zh.svg
    :align: center
    :target: ../_images/DOA_with_training_zh.svg
    :alt: 使用训练数据后，MVDR 波束成形器在 C 所在的方向上形成了明显的主瓣，在 A 和 B 所在的方向上仍然有零陷。
@@ -1935,7 +1935,7 @@ https://github.com/777arc/777arc.github.io/raw/master/3p3G_A_B_C.npy
 从图中来看，效果似乎很不错。
 但如果实际接收到的噪声是宽带噪声，而期望信号恰好也是宽带信号，没办法简单地将这些噪声滤除，那么这样的仿真结果就和实际情况相去甚远了。
 
-.. image:: ../_images/doa_covariance_method_1_zh.svg
+.. image:: images/doa_covariance_method_1_zh.svg
    :align: center
    :target: ../_images/doa_covariance_method_1_zh.svg
    :alt: 相对带宽为 0 时，MVDR 波束成形器在 3 个噪声源所在的方向上形成了很窄的零陷。
@@ -1944,7 +1944,7 @@ https://github.com/777arc/777arc.github.io/raw/master/3p3G_A_B_C.npy
 可以看到，MVDR 形成的零陷也宽了很多。
 在许多实际应用中，这样的仿真更接近真实情况。
 
-.. image:: ../_images/doa_covariance_method_2_zh.svg
+.. image:: images/doa_covariance_method_2_zh.svg
    :align: center
    :target: ../_images/doa_covariance_method_2_zh.svg
    :alt: 相对带宽为 0.1 时，MVDR 波束成形器在 3 个噪声源所在的方向上形成的零陷变宽了。

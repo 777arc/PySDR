@@ -234,7 +234,7 @@ RTL-SDR 允许的采样率
  plt.ylabel("时间 [s]")
  plt.show()
 
-.. image:: ../_images/rtlsdr-waterfall_zh.svg
+.. image:: images/rtlsdr-waterfall_zh.svg
    :align: center
    :target: ../_images/rtlsdr-waterfall_zh.svg
    :alt: RTL-SDR 瀑布图（时频谱）示例

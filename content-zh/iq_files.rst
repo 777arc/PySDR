@@ -183,7 +183,7 @@ Python 代码示例
 
 一个饱和的信号在时域内看起来就像锯齿一样不平滑：
 
-.. image:: ../_images/saturated_time_zh.svg
+.. image:: images/saturated_time_zh.svg
    :scale: 30 %
    :align: center
    :alt: 接收机饱和时，信号的波峰和波谷都被截断了。

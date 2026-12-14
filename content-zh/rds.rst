@@ -20,7 +20,7 @@ FM 广播与 RDS 简介
 先别急着去 Google 搜索 FM 信号的结构，让我们找一个实际的 FM 信号，看看对它进行 FM 解调 *之后* 的功率谱密度（PSD）。
 虽然输入的是复数信号，但 FM 解调的输出是实数信号，因此我们只看正频率部分（稍后你就能看到实现这一解调过程的代码）。
 
-.. image:: ../_images/fm_psd_zh.svg
+.. image:: images/fm_psd_zh.svg
    :align: center
    :target: ../_images/fm_psd_zh.svg
    :alt: FM 广播信号经 FM 解调后的功率谱密度（PSD），图中可以看到 RDS 信号。
@@ -36,7 +36,7 @@ FM 广播与 RDS 简介
 仅仅通过观察 PSD，我们能得到的信息基本上就这么多了。
 别忘了，这还是 FM 解调 *之后* 的 PSD。解调之前的 PSD 看起来是下面这个样子的，实在看不出什么名堂：
 
-.. image:: ../_images/fm_before_demod_zh.svg
+.. image:: images/fm_before_demod_zh.svg
    :align: center
    :target: ../_images/fm_before_demod_zh.svg
    :alt: 未经解调的 FM 广播信号的功率谱密度（PSD）。
@@ -60,7 +60,7 @@ FM 广播与 RDS 简介
 
 回到刚才我们在 PSD 中发现的那五个信号。下图标出了每个信号的用途：
 
-.. image:: ../_images/fm_psd_labeled_zh.svg
+.. image:: images/fm_psd_labeled_zh.svg
    :align: center
    :target: ../_images/fm_psd_labeled_zh.svg
    :alt: FM 广播信号中的各个组成部分，包括单声道与立体声音频、RDS 和 DirectBand 信号。
@@ -359,7 +359,7 @@ FM 还有一个很方便的地方。与调幅（AM）广播不同，接收到的
 
 （译者注：这张图沿用了早期版本的结果。符号同步之后，如果仍然按照 19 kHz 的采样率来换算频偏，图中纵轴上的数值就会是实际频偏的 16 倍。）
 
-.. image:: ../_images/freq_error_zh.svg
+.. image:: images/freq_error_zh.svg
    :scale: 40 %
    :align: center
    :alt: 科斯塔斯环进行频率同步的过程中，估计出的频偏随时间的变化。
@@ -1128,7 +1128,7 @@ RDS 中的消息分为 A 和 B 两个版本，版本不同，解析方式也有�
 你可能会好奇，这个用 `IIR <https://en.wikipedia.org/wiki/Infinite_impulse_response>`_ 实现的去加重滤波器的频率响应长什么样呢？
 如下图所示，它并没有把哪个频率的分量完全滤除，所以更像是一个 “整形” 滤波器。
 
-.. image:: ../_images/fm_demph_filter_freq_response_zh.svg
+.. image:: images/fm_demph_filter_freq_response_zh.svg
    :align: center
    :target: ../_images/fm_demph_filter_freq_response_zh.svg
    :alt: FM 广播接收机中去加重滤波器的频率响应。

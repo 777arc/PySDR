@@ -24,7 +24,7 @@
 我们仍然使用 :code:`theta` 表示方位角（Azimuth），同时引入另一个角度 :code:`phi` ，即俯仰角（Elevation）。
 球坐标系有很多种定义方式，这里我们采用下图中的定义。
 
-.. image:: ../_images/Spherical_Coordinates_zh.svg
+.. image:: images/Spherical_Coordinates_zh.svg
    :align: center
    :target: ../_images/Spherical_Coordinates_zh.svg
    :alt: 球坐标系中的方位角 θ 和俯仰角 φ。方位角从 y 轴正方向算起，俯仰角从水平面算起。
@@ -75,7 +75,7 @@
 
 从上往下看，这个均匀线阵如下图所示。这里以 :math:`\theta = 20^\circ` 为例。
 
-.. image:: ../_images/2d_beamforming_ula_zh.svg
+.. image:: images/2d_beamforming_ula_zh.svg
    :align: center
    :target: ../_images/2d_beamforming_ula_zh.svg
    :alt: 均匀线阵的俯视图。4 个阵元沿 y 轴排列，红色箭头和 y 轴正方向的夹角为 20°。
@@ -111,7 +111,7 @@
 
 从阵列的正前方看，这个 4 × 4 的矩形阵列如下图所示。
 
-.. image:: ../_images/2d_beamforming_element_pos_zh.svg
+.. image:: images/2d_beamforming_element_pos_zh.svg
    :align: center
    :target: ../_images/2d_beamforming_element_pos_zh.svg
    :alt: 16 个阵元在 X-Z 平面上排成 4 行 4 列，水平和竖直方向上的阵元间距均为半个波长。
@@ -172,7 +172,7 @@
     plt.ylabel('俯仰角（度）')
     plt.show()
 
-.. image:: ../_images/2d_beamforming_2dplot_zh.svg
+.. image:: images/2d_beamforming_2dplot_zh.svg
    :align: center
    :target: ../_images/2d_beamforming_2dplot_zh.svg
    :alt: 4 × 4 矩形阵列的方向图。横轴为方位角，纵轴为俯仰角，红点对应方位角 60°、俯仰角 30°。
@@ -263,7 +263,7 @@
 它最多支持 16 个发射通道和 16 个接收通道（我们只用到了其中的 15 个接收通道）。
 下面几张照片展示了实验时的情形，图中标出了各个发射机的位置。
 
-.. image:: ../_images/2d_array_ladder_pic_zh.svg
+.. image:: images/2d_array_ladder_pic_zh.svg
    :align: center
    :target: ../_images/2d_array_ladder_pic_zh.svg
    :alt: 使用 Analog Devices 的 QUAD-MxFE 平台搭建的 3 × 5 数字阵列，以及实验中各个发射机的位置。
@@ -327,7 +327,7 @@ QUAD-MxFE 的中心频率设置为 2.8 GHz，每个发射机都在我们所观�
 
 图中标出了每个阵元的编号。这些编号和我们刚刚读入的两组 IQ 数据 :code:`r` 和 :code:`r_cal` 中各个通道的顺序是一一对应的。
 
-.. image:: ../_images/2d_array_element_positions_zh.svg
+.. image:: images/2d_array_element_positions_zh.svg
    :align: center
    :target: ../_images/2d_array_element_positions_zh.svg
    :alt: 3 行 5 列共 15 个阵元在 X-Z 平面上的位置，编号从 0 到 14，对应于 IQ 数据中的 15 个通道。
@@ -373,7 +373,7 @@ QUAD-MxFE 的中心频率设置为 2.8 GHz，每个发射机都在我们所观�
 我们希望看到有且仅有一个很大的特征值，其余的都很小，这和我们只接收到一个信号的情况相符。
 如果存在其他干扰信号或多径效应，校准的效果就会变差。
 
-.. image:: ../_images/2d_array_eigenvalues_zh.svg
+.. image:: images/2d_array_eigenvalues_zh.svg
    :align: center
    :target: ../_images/2d_array_eigenvalues_zh.svg
    :alt: 校准时得到的 15 个特征值。以最大的特征值为 0 dB，其余 14 个特征值都比它小得多。
@@ -457,7 +457,7 @@ QUAD-MxFE 的中心频率设置为 2.8 GHz，每个发射机都在我们所观�
     fig.savefig('../_images/2d_array_3d_doa_plot.svg', bbox_inches='tight')
     plt.show()
 
-.. image:: ../_images/2d_array_3d_doa_plot_zh.svg
+.. image:: images/2d_array_3d_doa_plot_zh.svg
    :align: center
    :scale: 30%
    :target: ../_images/2d_array_3d_doa_plot_zh.svg
@@ -480,7 +480,7 @@ QUAD-MxFE 的中心频率设置为 2.8 GHz，每个发射机都在我们所观�
     plt.savefig('../_images/2d_array_2d_doa_plot.svg', bbox_inches='tight')
     plt.show()
 
-.. image:: ../_images/2d_array_2d_doa_plot_zh.svg
+.. image:: images/2d_array_2d_doa_plot_zh.svg
    :align: center
    :target: ../_images/2d_array_2d_doa_plot_zh.svg
    :alt: 横轴为方位角，纵轴为俯仰角。热力图中最亮的两个区域分别对应发射机 B 和 D 所在的方向。

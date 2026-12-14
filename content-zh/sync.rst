@@ -20,7 +20,7 @@
 下图展示了从发射机经由无线信道到接收机的整个过程，其中用黄色标出了本章涉及的几个模块。
 （这张图省略了一些细节，比如大部分通信系统中还会有均衡和复用等操作。）
 
-.. image:: ../_images/sync-diagram_zh.svg
+.. image:: images/sync-diagram_zh.svg
    :align: center
    :target: ../_images/sync-diagram_zh.svg
    :alt: 无线通信系统的收发链路，黄色部分是本章将要讨论的定时同步和频率同步等模块。
@@ -108,7 +108,7 @@
 
 把滤波前后的信号画在一起看看，你就能观察到这 0.4 个采样周期的延迟了。下图中我们特意将信号放大到只能看到几个符号的程度，否则你很难看出它们有什么区别。
 
-.. image:: ../_images/fractional-delay-filter_zh.svg
+.. image:: images/fractional-delay-filter_zh.svg
    :align: center
    :target: ../_images/fractional-delay-filter_zh.svg
    :alt: 将信号延迟 0.4 个采样周期前后的波形对比。
@@ -131,7 +131,7 @@
 
 下图展示了引入频偏前后的信号：
 
-.. image:: ../_images/sync-freq-offset_zh.svg
+.. image:: images/sync-freq-offset_zh.svg
    :align: center
    :target: ../_images/sync-freq-offset_zh.svg
    :alt: 在 Python 中仿真得到的信号，以及给它加上频偏后的样子。
@@ -168,7 +168,7 @@
 大多数定时恢复算法都利用了这样一个特性，即我们传输的数字符号所对应的脉冲会先上升再下降，而我们希望采样的位置恰好就在峰值处。
 当然，BPSK 的脉冲还可能是朝下的。换句话说，我们想要在脉冲的 *绝对值* 最大的地方采样：
 
-.. image:: ../_images/symbol_sync2_zh.svg
+.. image:: images/symbol_sync2_zh.svg
    :scale: 40 %
    :align: center
    :alt: 在脉冲峰值处采样时得到的星座图。
@@ -264,7 +264,7 @@
 
 把图放大，再放大，你会发现信号还是原来那个信号，只不过采样点的数量变成了原来的 16 倍：
 
-.. image:: ../_images/time-sync-interpolated-samples_zh.svg
+.. image:: images/time-sync-interpolated-samples_zh.svg
    :align: center
    :target: ../_images/time-sync-interpolated-samples_zh.svg
    :alt: 使用 Python 对信号进行插值，比较插值前后的采样点。
@@ -305,7 +305,7 @@
 回忆一下，在 Python 中，使用散点图就可以把一串采样点画在 IQ 图上了：:code:`plt.plot(np.real(samples), np.imag(samples), '.')` 。
 下图中特意去掉了最开始的 30 个符号，因为那时候还没有完成定时同步。由于频偏的存在，剩下的符号几乎都落在了单位圆上。
 
-.. image:: ../_images/time-sync-constellation_zh.svg
+.. image:: images/time-sync-constellation_zh.svg
    :align: center
    :target: ../_images/time-sync-constellation_zh.svg
    :alt: 定时同步前后信号的 IQ 图。
@@ -338,7 +338,7 @@
 由于 SDR 提供给我们的是基带信号，因此载波上的频偏也会体现在基带信号中。
 下图是一个带有少量载波频偏的 BPSK 信号在时域中的样子。想要从这样的波形中直接读出 1 和 0，显然不太容易。我们得在解调之前先把频偏消除掉。
 
-.. image:: ../_images/carrier-offset_zh.svg
+.. image:: images/carrier-offset_zh.svg
    :scale: 60 %
    :align: center
    :alt: 带有少量载波频偏的 BPSK 信号的时域波形。
@@ -435,7 +435,7 @@
 
 把图放大一些，看看这个尖峰究竟落在哪个频率上：
 
-.. image:: ../_images/coarse-freq-sync_zh.svg
+.. image:: images/coarse-freq-sync_zh.svg
    :align: center
    :target: ../_images/coarse-freq-sync_zh.svg
    :alt: 将 BPSK 信号平方后再做 FFT，在两倍频偏处可以看到一个尖峰。
@@ -482,7 +482,7 @@
 回忆一下，频率和相位的变化率直接相关，因此我们可以把两者放在一起跟踪。
 下图展示了科斯塔斯环的工作原理（为了方便，公式中省略了几个不影响其功能的 1/2）：
 
-.. image:: ../_images/costas-loop_zh.svg
+.. image:: images/costas-loop_zh.svg
    :align: center
    :target: ../_images/costas-loop_zh.svg
    :alt: 科斯塔斯环的框图及对应的数学表达式。科斯塔斯环是射频信号处理中用到的一种锁相环。
@@ -570,14 +570,14 @@
 
 下面是信号经过科斯塔斯环之前和之后的样子：
 
-.. image:: ../_images/costas-loop-output_zh.svg
+.. image:: images/costas-loop-output_zh.svg
    :align: center
    :target: ../_images/costas-loop-output_zh.svg
    :alt: 使用 Python 仿真得到的 BPSK 信号通过科斯塔斯环前后的波形。
 
 再来看看估计出来的频偏是如何随时间逐渐接近实际频偏的（这个例子中的频偏为 -300 Hz）：
 
-.. image:: ../_images/costas-loop-freq-tracking_zh.svg
+.. image:: images/costas-loop-freq-tracking_zh.svg
    :align: center
    :target: ../_images/costas-loop-freq-tracking_zh.svg
    :alt: 科斯塔斯环估计出的频偏逐渐接近实际的频偏，即 -300 Hz。
@@ -596,7 +596,7 @@
 下面的动画展示了定时同步和频率同步一起工作的过程。仔细观察你会发现，定时同步几乎一下子就完成了，而频率同步直到动画快结束的时候才完全稳定下来。
 这是因为我把 :code:`alpha` 和 :code:`beta` 设置得太小了，分别只有 0.005 和 0.001。生成这个动画的代码可以在 `这里 <https://github.com/777arc/PySDR/blob/master/figure-generating-scripts/costas_loop_animation.py>`_ 找到。
 
-.. image:: ../_images/costas_animation_zh.gif
+.. image:: images/costas_animation_zh.gif
    :align: center
    :target: ../_images/costas_animation_zh.gif
    :alt: BPSK 信号完成定时同步后，科斯塔斯环逐渐将旋转的星座点锁定在 I 轴上。
@@ -772,7 +772,7 @@
 下图展示了一个 Wi-Fi 帧的结构。注意，最先发送的是物理层（PHY）的帧头，而这个帧头的前半部分就是我们之前提到的前导码（Preamble）。
 前导码中包含了一段接收机 *事先就知道* 的同步序列，接收机正是利用它来找到一帧的起始位置的。
 
-.. image:: ../_images/wifi-frame_zh.svg
+.. image:: images/wifi-frame_zh.svg
    :scale: 60 %
    :align: center
    :alt: Wi-Fi 帧的结构，帧开头是物理层帧头中的前导码。

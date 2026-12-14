@@ -21,7 +21,7 @@ bladeRF 架构
 从高层来看，bladeRF 2.0 基于 AD9361 RFIC，搭配 Cyclone V FPGA（49 kLE 的 :code:`5CEA4` 或 301 kLE 的 :code:`5CEA9`），以及一颗 Cypress FX3 USB 3.0 控制器，其内部带有 200 MHz 的 ARM9 核，并加载了定制固件。
 bladeRF 2.0 的方框图如下所示：
 
-.. image:: ../_images/bladeRF-2.0-micro-Block-Diagram-4_zh.svg
+.. image:: images/bladeRF-2.0-micro-Block-Diagram-4_zh.svg
    :scale: 80 %
    :align: center
    :alt: bladeRF 2.0 方框图
@@ -323,7 +323,7 @@ bladeRF Python API 基础
  plt.ylabel("时间 [s]")
  plt.show()
 
-.. image:: ../_images/bladerf-waterfall_zh.svg
+.. image:: images/bladerf-waterfall_zh.svg
    :align: center
    :target: ../_images/bladerf-waterfall_zh.svg
    :alt: bladeRF 时频谱示例
@@ -415,7 +415,7 @@ bladeRF 板上使用的是一颗频率为 38.4 MHz 的 `Abracon VCTCXO <https://
 这意味着我们可以通过软件对振荡器频率做细调，而这正是校准（也叫 trim）bladeRF 的 VCTCXO 的方式。
 幸运的是，bladeRF 在出厂时就已经做过校准了，后文会详细提到；但如果你手头有测试设备，随着时间推移、振荡器频率发生漂移后，你依然可以进一步手动微调这一数值。
 
-.. image:: ../_images/bladeRF-2.0-micro-Block-Diagram-4-oscillator_zh.svg
+.. image:: images/bladeRF-2.0-micro-Block-Diagram-4-oscillator_zh.svg
    :scale: 80 %
    :align: center
    :alt: bladeRF 2.0 振荡器方框图

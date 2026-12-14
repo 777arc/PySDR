@@ -24,12 +24,12 @@ Pluto 使用 USB 2.0 接口，因此如果你想长期以 100% 占空比接收�
 严格来说，它是一台 2x2 设备，但第二路发射和第二路接收通道只能通过机壳内部的 U.FL 接头访问，而且它们共用同一组本振，因此你无法同时在两个不同频率上接收。
 下图展示了 Pluto 的方框图，以及 Pluto 内部使用的 AD936x 射频集成电路（RFIC）的方框图。
 
-.. image:: ../_images/adi-adalm-pluto-diagram-large_zh.svg
+.. image:: images/adi-adalm-pluto-diagram-large_zh.svg
    :scale: 60 %
    :align: center
    :alt: PlutoSDR 方框图
 
-.. image:: ../_images/ad9361_zh.svg
+.. image:: images/ad9361_zh.svg
    :align: center
    :target: ../_images/ad9361_zh.svg
    :alt: PlutoSDR 内部 AD9361/AD9363 RFIC 的方框图
@@ -416,7 +416,7 @@ Part 15 规定确实为不同频段规定了最大发射功率和接收功率级
 
 如果你的天线或线缆连接正确，你应该会看到类似下图的结果：
 
-.. image:: ../_images/pluto_tx_rx_zh.svg
+.. image:: images/pluto_tx_rx_zh.svg
    :align: center
    :target: ../_images/pluto_tx_rx_zh.svg
    :alt: PlutoSDR 同时收发 QPSK 信号时，接收信号的时域波形和功率谱密度。
@@ -613,7 +613,7 @@ AntSDR 上那个小小的 DIP 开关用于在 SD 卡启动和板载 Quad SPI（Q
 
 下面展示的是 E200 的方框图。
 
-.. image:: ../_images/AntSDR_E200_block_diagram_zh.svg
+.. image:: images/AntSDR_E200_block_diagram_zh.svg
    :scale: 80 %
    :align: center
    :alt: AntSDR E200 方框图

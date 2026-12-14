@@ -32,7 +32,7 @@ QPSK 每个符号携带 2 比特的信息，而 16-QAM 每个符号携带 4 比�
 
 在上文中，我们讨论了为何需要信道编码，接下来我们看看信道编码在发射-接收链路中的位置：
 
-.. image:: ../_images/tx_rx_chain_zh.svg
+.. image:: images/tx_rx_chain_zh.svg
    :align: center 
    :target: ../_images/tx_rx_chain_zh.svg
    :alt: 无线通信系统中的发射和接收链路。
@@ -103,7 +103,7 @@ QPSK 每个符号携带 2 比特的信息，而 16-QAM 每个符号携带 4 比�
 使用自适应 MCS 时，如果你绘制吞吐量与 SNR 的关系图，你会得到一个阶梯形的曲线，如下图所示。
 像 LTE 这样的协议通常有一个表格，指示在什么 SNR 下应该使用哪种调制和编码。
 
-.. image:: ../_images/adaptive_mcs2_zh.svg
+.. image:: images/adaptive_mcs2_zh.svg
    :align: center 
    :target: ../_images/adaptive_mcs2_zh.svg
    :alt: 使用自适应 MCS 时，吞吐量随信噪比的增加呈阶梯状上升。
@@ -129,14 +129,14 @@ QPSK 每个符号携带 2 比特的信息，而 16-QAM 每个符号携带 4 比�
 这个表格可以帮助我们确定对于特定数量的数据位，需要多少个奇偶校验位。
 这种模式可以无限扩展。
 
-.. image:: ../_images/hamming_zh.svg
+.. image:: images/hamming_zh.svg
    :align: center 
    :target: ../_images/hamming_zh.svg
    :alt: 汉明码中各个奇偶校验位所覆盖的数据位。
 
 汉明码是一种块编码方式，它每次处理 N 个数据位。 通过使用三个校验位，我们可以每次处理四个数据位的块。 这种错误编码方法被称为 Hamming(7,4)，其中第一个数字表示传输的总位数，第二个数字表示实际的数据位数。
 
-.. image:: ../_images/hamming2_zh.svg
+.. image:: images/hamming2_zh.svg
    :align: center 
    :target: ../_images/hamming2_zh.svg
    :alt: 包含 4 个数据位和 3 个奇偶校验位的 (7, 4) 汉明码。
@@ -161,7 +161,7 @@ QPSK 每个符号携带 2 比特的信息，而 16-QAM 每个符号携带 4 比�
 虽然卷积码的工作方式有所不同，但这里不作详细讨论。
 对卷积码进行解码时，我们通常会用到如下图所示的网格图（Trellis Diagram）。
 
-.. image:: ../_images/trellis_zh.svg
+.. image:: images/trellis_zh.svg
    :align: center
    :scale: 80% 
    :alt: 卷积码的网格图，图中的连线表示各个状态之间可能发生的转移。
@@ -201,7 +201,7 @@ QPSK 每个符号携带 2 比特的信息，而 16-QAM 每个符号携带 4 比�
 
 这里 SNR 用线性单位表示（而不是 dB）。 但在绘图时，为了方便，我们通常用 dB 表示 SNR：
 
-.. image:: ../_images/shannon_limit_zh.svg
+.. image:: images/shannon_limit_zh.svg
    :align: center
    :target: ../_images/shannon_limit_zh.svg
    :alt: 香农极限随信噪比的变化。横轴是信噪比（dB），纵轴是每赫兹每秒可传输的比特数。
@@ -224,7 +224,7 @@ QPSK 每个符号携带 2 比特的信息，而 16-QAM 每个符号携带 4 比�
 
 香农极限背后的证明相当复杂，它涉及的数学公式看起来像这样：
 
-.. image:: ../_images/shannon_limit_proof_zh.svg
+.. image:: images/shannon_limit_proof_zh.svg
    :scale: 70 % 
    :align: center
    :alt: 证明香农极限时用到的一些数学公式。

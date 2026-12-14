@@ -24,7 +24,7 @@
 
 举个例子，假设我们有一根线缆，其中用高电平和低电平分别代表 1 和 0 进行传输，那么这里一个符号就是一个 1 或 0：
 
-.. image:: ../_images/symbols_zh.svg
+.. image:: images/symbols_zh.svg
    :scale: 60 %
    :align: center
    :alt: 一串由 1 和 0 组成的脉冲序列。
@@ -34,7 +34,7 @@
 让我们来研究一下以太网信号，其在一个名为 IEEE 802.3 1000BASE-T 的 IEEE 标准中被定义。
 在以太网中，一个符号具有 4 种可能的幅度（因而携带 2 比特的信息），并且每个符号的传输时间是 8 纳秒。
 
-.. image:: ../_images/ethernet_zh.svg
+.. image:: images/ethernet_zh.svg
    :align: center
    :target: ../_images/ethernet_zh.svg
    :alt: IEEE 802.3 1000BASE-T 标准下的以太网信号的电平变化，展示了 4 级幅度调制（ASK）。
@@ -70,7 +70,7 @@
 1. 低频信号需要 *巨大* 的天线，而上文的信号包含了从 DC（0 Hz）开始的频率。我们无法传输 DC 信号。
 2. 方波信号在频域中会占用大量带宽---请回忆 :ref:`freq-domain-chapter` 章节中的内容：时域中信号变化越锐利（比如方波的直角），频域中宽度就越大。
 
-.. image:: ../_images/square-wave_zh.svg
+.. image:: images/square-wave_zh.svg
    :align: center
    :target: ../_images/square-wave_zh.svg
    :alt: 方波信号的时域、频域图，可以看到它占用了大量的带宽。
@@ -93,7 +93,7 @@
 
 幅移键控（Amplitude Shift Keying，ASK）是我们将要讨论的第一种数字调制方案，因为幅度是三个正弦波属性中最容易可视化的。我们可以直观地改变载波的 **幅度** ，以下是二进制 ASK 即 2-ASK 的示例：
 
-.. image:: ../_images/ASK_zh.svg
+.. image:: images/ASK_zh.svg
    :align: center
    :target: ../_images/ASK_zh.svg
    :alt: 2-ASK 的时域示例图
@@ -103,7 +103,7 @@
 我们可以使用多于两个幅度级别，从而让每个符号携带更多比特。以下是 4-ASK 的示例（幅度为 0 也是四种级别之一）。
 在这种情况下，每个符号携带 2 比特的信息。
 
-.. image:: ../_images/ask2_zh.svg
+.. image:: images/ask2_zh.svg
    :align: center
    :target: ../_images/ask2_zh.svg
    :alt: 4-ASK 的时域示例图。
@@ -126,7 +126,7 @@
 这样就将信号调制到了一个载波上（这个正弦波就是载波）。
 以下示例展示了 2-ASK，其中每个符号包含 10 个采样点。
 
-.. image:: ../_images/ask3_zh.svg
+.. image:: images/ask3_zh.svg
    :align: center
    :target: ../_images/ask3_zh.svg
    :alt: 2-ASK 的时域示例图，其中每个符号包含 10 个采样点（即 10 sps）。
@@ -147,14 +147,14 @@
 
 BPSK 的示例（请关注载波的相位变化）:
 
-.. image:: ../_images/bpsk_zh.svg
+.. image:: images/bpsk_zh.svg
    :align: center
    :target: ../_images/bpsk_zh.svg
    :alt: BPSK 在时域中的简单示例图，图中展示了一个调制后的载波。
 
 正如你所见，BPSK 从时域角度并不容易看清：
 
-.. image:: ../_images/bpsk2_zh.svg
+.. image:: images/bpsk2_zh.svg
    :align: center
    :target: ../_images/bpsk2_zh.svg
    :alt: BPSK 从时域角度容易看不清，所以我们倾向于使用星座图或复平面来可视化。
@@ -170,7 +170,7 @@ IQ 图/星座图
 对于 BPSK 示例，符号仅有 0 和 180 度两种相位，让我们在 IQ 图上绘制这两个点。
 我们将假设幅度为 1，但是实际上幅度并不重要：在 BPSK 中，更高的值仅仅意味着更高功率的信号而与符号的内容无关。
 
-.. image:: ../_images/bpsk_iq_zh.svg
+.. image:: images/bpsk_iq_zh.svg
    :scale: 80 %
    :align: center
    :alt: BPSK 的 IQ 图（星座图）示例。
@@ -191,7 +191,7 @@ IQ 图/星座图
 
 回到 PSK，如果我们想要四种不同的相位级别，即 0、90、180 和 270 度，那么它将在 IQ 图上表示如下，形成我们称为 “正交相移键控（Quadrature Phase Shift Keying，QPSK）” 的调制方案：
 
-.. image:: ../_images/qpsk_zh.svg
+.. image:: images/qpsk_zh.svg
    :scale: 60 %
    :align: center
    :alt: QPSK 的 IQ 图（星座图）示例。
@@ -229,7 +229,7 @@ IQ 图/星座图
 我们可以像展示 PSK 一样在 IQ 图上展示 ASK。
 以下是双极（Bipolar） 2-ASK、4-ASK 和 8-ASK，以及单极（Unipolar） 2-ASK 和 4-ASK 的 IQ 图。在这里，双极意味着调制信号可以取正和负的幅度值，而单极 ASK 只使用正幅度。
 
-.. image:: ../_images/ask_set_zh.svg
+.. image:: images/ask_set_zh.svg
    :scale: 50 %
    :align: center
    :alt: 双极 ASK 和单极 ASK 的 IQ 图示例。
@@ -252,7 +252,7 @@ QAM 的星座图通常看起来像这样：
 
 这里还有更多的 QAM 星座图示例：
 
-.. image:: ../_images/qam_zh.svg
+.. image:: images/qam_zh.svg
    :scale: 50 %
    :align: center
    :alt: 16QAM，32QAM，64QAM，256QAM 的 IQ 图（星座图）示例。
@@ -261,7 +261,7 @@ QAM 的星座图通常看起来像这样：
 展示一个 QAM 方案 “参数” 的最好方式是直接画出它的星座图。
 或者，你也可以列出每个符号的 I 和 Q 值，如下面展示的 QPSK（译者注：QPSK 也是一种 QAM 哦！）：
 
-.. image:: ../_images/qpsk_list_zh.svg
+.. image:: images/qpsk_list_zh.svg
    :scale: 80 %
    :align: center
    :alt: 星座图以及符号列表。
@@ -269,7 +269,7 @@ QAM 的星座图通常看起来像这样：
 对于大部分调制方案而言，除了 ASK 和 BPSK，我们都是很难在时域中 “看清” 它们的。
 为了证明这一点，以下是一种 QAM 在时域中的示例。你能区分出每个符号的相位吗？这很困难。
 
-.. image:: ../_images/qam_time_domain_zh.svg
+.. image:: images/qam_time_domain_zh.svg
    :scale: 50 %
    :align: center
    :alt: QAM 在时域中很难看清，这也是我们使用 IQ 图和星座图的原因。
@@ -312,7 +312,7 @@ FSK 是相当容易理解的---我们在 N 个频率之间切换，每个频率�
 
 上面这个例子就是一个 4-FSK，每个符号携带 2 比特的信息。频率间距为 200 kHz，整个信号的带宽略大于 600 kHz。这个 4-FSK 信号在基带频域中（对多个符号进行 FFT 后）可能看起来像这样：
 
-.. image:: ../_images/fsk_zh.svg
+.. image:: images/fsk_zh.svg
    :align: center
    :target: ../_images/fsk_zh.svg
    :alt: 4-FSK 的频域示例图。
@@ -326,7 +326,7 @@ FSK 是相当容易理解的---我们在 N 个频率之间切换，每个频率�
 IQ 图无法展示不同的频率，它们展示的是幅度和相位。
 虽然在时域中展示 FSK 是可能的，但是超过 2 个频率仍然会使符号之间的区分变得困难：
 
-.. image:: ../_images/fsk2_zh.svg
+.. image:: images/fsk2_zh.svg
    :align: center
    :target: ../_images/fsk2_zh.svg
    :alt: 2FSK 的时域示例图。
@@ -352,7 +352,7 @@ IQ 图无法展示不同的频率，它们展示的是幅度和相位。
 不同于 FSK 中不同符号所使用的离散频率，FM 广播使用连续的音频信号来调制载波频率。
 下面是调频（FM）和调幅（AM）的示例，顶部的 “信号” 是需要调制到载波上的音频信号。
 
-.. image:: ../_images/am_fm_animation_zh.gif
+.. image:: images/am_fm_animation_zh.gif
    :align: center
    :scale: 75 %
    :target: ../_images/am_fm_animation_zh.gif
@@ -384,7 +384,7 @@ IQ 图无法展示不同的频率，它们展示的是幅度和相位。
 
 下面也准备了差分编码的流程图供视觉学习者们参考，其中延迟块的操作为延迟 1 个单位：
 
-.. image:: ../_images/differential_coding2_zh.svg
+.. image:: images/differential_coding2_zh.svg
    :align: center
    :target: ../_images/differential_coding2_zh.svg
    :alt: 差分编码的流程图。
@@ -425,7 +425,7 @@ IQ 图无法展示不同的频率，它们展示的是幅度和相位。
 
 作为总结，编码和解码过程如下图所示：
 
-.. image:: ../_images/differential_coding_zh.svg
+.. image:: images/differential_coding_zh.svg
    :align: center
    :target: ../_images/differential_coding_zh.svg
    :alt: 差分编码的编码和解码示意图。

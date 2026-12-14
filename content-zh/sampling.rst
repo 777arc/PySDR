@@ -84,7 +84,7 @@ SDR 与麦克风惊人地相似，只不过使用天线而不是麦克风接收�
 为了准确地采样任何特定信号，采样率必须达到“最高频率分量频率的至少两倍”。
 以下是一个频谱图示例，请注意，由于信号总会伴随一定的底噪，因此最高频率分量往往只能靠估计。
 
-.. image:: ../_images/max_freq_zh.svg
+.. image:: images/max_freq_zh.svg
    :align: center
    :target: ../_images/max_freq_zh.svg
    :alt: 从频谱图中估计信号的最高频率分量，采样率应当至少为这个频率的两倍。
@@ -93,7 +93,7 @@ SDR 与麦克风惊人地相似，只不过使用天线而不是麦克风接收�
 最高频率的两倍就称为奈奎斯特采样率（Nyquist Rate）。换句话说，它是完整地保留一个带限信号中的信息所需的最低采样率。
 它是 DSP 和 SDR 中一个极其重要的理论基础，是架在连续信号和离散信号之间的桥梁。
 
-.. image:: ../_images/nyquist_rate_zh.svg
+.. image:: images/nyquist_rate_zh.svg
    :scale: 70%
    :align: center
    :alt: 采样率与信号带宽的关系。图中的 B 代表信号中最高频率分量的频率。
@@ -143,7 +143,7 @@ SDR 设备以及大多数接收机都会在采样之前滤掉超过 :math:`Fs/2`
 
 将 I 和 Q 设为 1，我们将看到：
 
-.. image:: ../_images/IQ_wave_zh.svg
+.. image:: images/IQ_wave_zh.svg
    :scale: 70%
    :align: center
    :alt: 将幅度为 I 的余弦波与幅度为 Q 的正弦波相加。
@@ -182,7 +182,7 @@ SDR 设备以及大多数接收机都会在采样之前滤掉超过 :math:`Fs/2`
 这个数学机制意味着，通过控制 I 和 Q 两个分量，我们就可以合成出任意幅度和相位的余弦波。
 下面的电路就落实了这个思路：
 
-.. image:: ../_images/IQ_diagram_zh.svg
+.. image:: images/IQ_diagram_zh.svg
    :scale: 80%
    :align: center
    :alt: 将 I 和 Q 两个分量调制到载波上的过程。
@@ -198,7 +198,7 @@ SDR 设备以及大多数接收机都会在采样之前滤掉超过 :math:`Fs/2`
 在下面的动画中，有一个滑块用于调整 I ，还有一个滑块用于调整 Q ，即余弦和正弦的幅度。
 绘制的是余弦（红色）、正弦（蓝色）以及两者的和（绿色）。
 
-.. image:: ../_images/IQ3_zh.gif
+.. image:: images/IQ3_zh.gif
    :scale: 100%
    :align: center
    :target: ../_images/IQ3_zh.gif
@@ -229,7 +229,7 @@ SDR 设备以及大多数接收机都会在采样之前滤掉超过 :math:`Fs/2`
 IQ 是一种表示信号幅度和相位的方式，它最终会将我们引向复数和复平面。
 你可能在其他课程中已经见过复数。以复数 0.7-0.4j 为例：
 
-.. image:: ../_images/complex_plane_1_zh.svg
+.. image:: images/complex_plane_1_zh.svg
    :scale: 70%
    :align: center
    :alt: 复平面上的点 0.7-0.4j，横坐标为实部 0.7，纵坐标为虚部 -0.4。
@@ -238,7 +238,7 @@ IQ 是一种表示信号幅度和相位的方式，它最终会将我们引向�
 在将复数视为向量而不是点时，复数还将具有幅度和相位的概念。
 幅度表示了从原点到该点的线段的长度（即向量的模长），而相位则表示了该向量与 0 度方向的夹角，而 0 度方向被定义为正实轴。
 
-.. image:: ../_images/complex_plane_2_zh.svg
+.. image:: images/complex_plane_2_zh.svg
    :scale: 70%
    :align: center
    :alt: 复平面上从原点指向复数 0.7-0.4j 的向量。
@@ -302,7 +302,7 @@ FFT的输出是一个复数数组，每个复数对应一个频域分量，自�
 
 现在让我们从无线电接收的角度来看（例如 FM 电台）。 IQ 采样的电路如下：
 
-.. image:: ../_images/IQ_diagram_rx_zh.svg
+.. image:: images/IQ_diagram_rx_zh.svg
    :scale: 70%
    :align: center
    :alt: 将接收到的信号分别与两个相位相差 90 度的正弦波相乘，从而得到 I 和 Q 两个分量。
@@ -367,7 +367,7 @@ FFT的输出是一个复数数组，每个复数对应一个频域分量，自�
 
 让我们在频域可视化这一下变频的过程：
 
-.. image:: ../_images/downconversion_zh.svg
+.. image:: images/downconversion_zh.svg
    :scale: 60%
    :align: center
    :alt: 下变频的过程。将射频信号的频谱搬移到以 0 Hz 为中心的基带。
@@ -412,7 +412,7 @@ B2x0 USRP 和 PlutoSDR 都包含一个射频集成电路（RFIC），采样率�
 此外，图中还出现了低噪声放大器（Low-Noise Amplifier，简称LNA），它是一个适用于极低功率输入的放大器。
 以下是这三种架构的框图，请注意也存在这些架构的变体和混合体：
 
-.. image:: ../_images/receiver_arch_diagram_zh.svg
+.. image:: images/receiver_arch_diagram_zh.svg
    :align: center
    :target: ../_images/receiver_arch_diagram_zh.svg
    :alt: 三种常见的接收机架构，分别是直接采样、直接转换和超外差。
@@ -427,7 +427,7 @@ B2x0 USRP 和 PlutoSDR 都包含一个射频集成电路（RFIC），采样率�
 基带信号正好以 0 Hz 为中心（如 :ref:`downconversion-figure` 小节里第二张图的右侧部分），但 *非常接近* 0 Hz （如下图的两个信号）其实也仍被视为基带信号。
 右图还示例了一个带通信号，它一个非常高的频率 :math:`f_c` 为中心。
 
-.. image:: ../_images/baseband_bandpass_zh.svg
+.. image:: images/baseband_bandpass_zh.svg
    :scale: 50%
    :align: center
    :alt: 基带信号和带通信号在频域中的对比。
@@ -458,7 +458,7 @@ LO 是 SDR 设备内部的本地振荡器（Local Oscillator）的缩写。
 
 下面是一个直流峰值的例子：
 
-.. image:: ../_images/dc_spike_zh.svg
+.. image:: images/dc_spike_zh.svg
    :scale: 50%
    :align: center
    :alt: 功率谱密度（PSD）图中位于 0 Hz 处的直流峰值。
@@ -647,7 +647,7 @@ LO 泄漏是通过频率组合产生的额外能量，但是消除这种额外�
 
 输出：
 
-.. image:: ../_images/fft_example1_zh.svg
+.. image:: images/fft_example1_zh.svg
    :align: center
    :target: ../_images/fft_example1_zh.svg
    :alt: 叠加了噪声的复指数信号的功率谱密度图，50 Hz 处有一个明显的峰值。

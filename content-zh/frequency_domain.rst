@@ -19,7 +19,7 @@
 
 首先，我们为何偏爱在频域中观察信号？这里有两个示例信号，通过在时域和频域的展示，我们可以一探究竟。
 
-.. image:: ../_images/time_and_freq_domain_example_signals_zh.svg
+.. image:: images/time_and_freq_domain_example_signals_zh.svg
    :scale: 40 %
    :align: center
    :alt: 两个信号在时域和频域中的对比。在时域中它们看起来都像是噪声，在频域中却很容易区分。
@@ -65,7 +65,7 @@
 但它必须相对于某物才有意义，比如两个频率相同的信号可能会相差 30 度的相位。
 
 
-.. image:: ../_images/amplitude_phase_period_zh.svg
+.. image:: images/amplitude_phase_period_zh.svg
    :align: center
    :target: ../_images/amplitude_phase_period_zh.svg
    :alt: 正弦波的幅度、相位和周期示意图。频率是周期的倒数。
@@ -91,7 +91,7 @@
 
 下面是一个频率为 :math:`f` 的正弦波，在时域和频域中的样子：
 
-.. image:: ../_images/sine-wave_zh.svg
+.. image:: images/sine-wave_zh.svg
    :scale: 70 %
    :align: center
    :alt: 正弦波的时域和频域图。图中正弦波的频率对应频谱中冲激所在的位置。
@@ -104,7 +104,7 @@
 
 那么如果我们在时域图中有一个冲激会怎样呢？试想录音中有人拍手或者用锤子钉钉子的声音。这时，时频对应关系就不那么直观了。
 
-.. image:: ../_images/impulse_zh.svg
+.. image:: images/impulse_zh.svg
    :scale: 70 %
    :align: center
    :alt: 时域中的一个冲激在频域中对应一条水平线，也就是说，它包含所有频率的分量。
@@ -115,7 +115,7 @@
 
 接下来，让我们看一下方波在时域和频域中的图像：
 
-.. image:: ../_images/square-wave_zh.svg
+.. image:: images/square-wave_zh.svg
    :align: center
    :target: ../_images/square-wave_zh.svg
    :alt: 方波的时域和频域图。频谱中各个尖峰的包络呈 sinc 函数的形状。
@@ -128,7 +128,7 @@
 
 那么如果我们在时域有一个恒定的信号会怎样呢？答案是：恒定的信号没有“频率”，我们一起来看看：
 
-.. image:: ../_images/dc-signal_zh.svg
+.. image:: images/dc-signal_zh.svg
    :scale: 80 %
    :align: center
    :alt: 时域中的直流信号在频域中对应一个位于 0 Hz 处的冲激。
@@ -204,7 +204,7 @@
 这个属性告诉我们，如果我们将一个信号  :math:`x(t)` 与一个正弦波相乘，
 那么在频率域我们得到的是 :math:`X(f)`，只是频率偏移了一定的 :math:`f_0`。这种频偏用可视化可能更好展现：
 
-.. image:: ../_images/freq-shift_zh.svg
+.. image:: images/freq-shift_zh.svg
    :align: center
    :target: ../_images/freq-shift_zh.svg
    :alt: 频移前后，信号的频谱在频率轴上的位置发生了变化。
@@ -212,7 +212,7 @@
 频移操作对于 DSP 应用来说是非常重要的，因为我们出于多种原因需要将信号在频率上进行上移或下移。
 这个性质告诉我们如何去实现（通过乘以一个正弦波）。这里是另一种可视化这个性质的方法：
 
-.. image:: ../_images/freq-shift-diagram_zh.svg
+.. image:: images/freq-shift-diagram_zh.svg
    :align: center
    :target: ../_images/freq-shift-diagram_zh.svg
    :alt: 在时域中将信号与一个复数正弦波相乘，就可以对它进行频移。
@@ -225,7 +225,7 @@
 在方程的左边，我们可以看到在时域中对我们的信号 :math:`x(t)` 进行了缩放。
 这里有一个信号在时间上缩放的例子，我们看看频域上发生了什么变化：
 
-.. image:: ../_images/time-scaling_zh.svg
+.. image:: images/time-scaling_zh.svg
    :align: center
    :target: ../_images/time-scaling_zh.svg
    :alt: 将信号在时域中压缩，它的频谱就会展宽，反之亦然。
@@ -249,14 +249,14 @@
 
 在我们继续前进之前，先简要解释一下这个性质为什么这么重要。请考虑这样一种情况：你有一个想要接收的信号，而旁边就有一个干扰信号。
 
-.. image:: ../_images/two-signals_zh.svg
+.. image:: images/two-signals_zh.svg
    :align: center
    :target: ../_images/two-signals_zh.svg
    :alt: 在频谱图上，我们想要接收的信号旁边还有一个干扰信号。
 
 掩码（masking）在编程中的应用非常广泛，我们在这里就利用一下这个概念。如果我们能创建下面的掩码，并将其与上方的信号相乘，以便屏蔽我们不想要的信号，那会怎样？
 
-.. image:: ../_images/masking_zh.svg
+.. image:: images/masking_zh.svg
    :align: center
    :target: ../_images/masking_zh.svg
    :alt: 将信号的频谱与掩码相乘，滤除干扰信号，只留下我们想要的信号。
@@ -294,7 +294,7 @@
 
 FFT 是一个单输入单输出的函数。它负责将信号从时域转换到频域。
 
-.. image:: ../_images/fft-block-diagram_zh.svg
+.. image:: images/fft-block-diagram_zh.svg
    :align: center
    :target: ../_images/fft-block-diagram_zh.svg
    :alt: FFT 函数有一个输入和一个输出，输入的是时域信号，输出的是频域信号。
@@ -306,7 +306,7 @@ FFT 是一个单输入单输出的函数。它负责将信号从时域转换到�
 我们可以通过观察输入和输出数组及其索引来可视化说明这一点：
 
 
-.. image:: ../_images/fft-io_zh.svg
+.. image:: images/fft-io_zh.svg
    :align: center
    :target: ../_images/fft-io_zh.svg
    :alt: FFT 的输入和输出示意图。输入中相邻两个采样点的时间间隔为 Δt，输出中相邻两个频点的频率间隔为 Δf。
@@ -319,7 +319,7 @@ FFT 是一个单输入单输出的函数。它负责将信号从时域转换到�
 假设我们的采样率是每秒一百万个采样点（1 MHz），那么在 FFT 输出中我们只能看到最高 0.5 MHz 的信号（我们将在下一章学到原因），
 无论我们给 FFT 输入多少个采样点，都不会改变这一点。我们可以用下图来表示 FFT 输出的这一特性。
 
-.. image:: ../_images/negative-frequencies_zh.svg
+.. image:: images/negative-frequencies_zh.svg
    :align: center
    :target: ../_images/negative-frequencies_zh.svg
    :alt: FFT 输出的频率范围包括负频率和正频率两部分。
@@ -340,14 +340,14 @@ FFT 是一个单输入单输出的函数。它负责将信号从时域转换到�
 为了让你能直观理解它的意义：假设我们将SDR接收设备的中心频率调到 100 MHz（常见的 FM 广播频段）并以 10 MHz 的速率采样，
 我们将可以观察到 95 MHz 至 105 MHz 的频谱，假设现在频谱上有三个信号存在：
 
-.. image:: ../_images/negative-frequencies2_zh.svg
+.. image:: images/negative-frequencies2_zh.svg
    :align: center
    :target: ../_images/negative-frequencies2_zh.svg
    :alt: 将 SDR 的中心频率设置为 100 MHz，在 95 MHz 到 105 MHz 之间可以看到三个信号。
 
 那么，把 SDR 给我们的 IQ 采样点变换到频域后，看到的频谱是什么样的呢？
 
-.. image:: ../_images/negative-frequencies3_zh.svg
+.. image:: images/negative-frequencies3_zh.svg
    :align: center
    :target: ../_images/negative-frequencies3_zh.svg
    :alt: 在这个例子中，低于 SDR 调谐频率的信号在基带处就对应负频率。
@@ -363,7 +363,7 @@ FFT 是一个单输入单输出的函数。它负责将信号从时域转换到�
 .. math::
    e^{2j \pi (-f) t} = \cos(2 \pi f t) - j \sin(2 \pi f t) \quad \textcolor{red}{\text{红色}}
 
-.. image:: ../_images/negative_freq_animation_zh.gif
+.. image:: images/negative_freq_animation_zh.gif
    :align: center
    :scale: 75 %
    :target: ../_images/negative_freq_animation_zh.gif
@@ -390,7 +390,7 @@ FFT 函数的行为有点像将输入从时域上压扁然后吐出一个频域�
 也就是说，下面两个信号的 FFT 输出将都有相同的两个峰值，因为信号只是不同频率的两个正弦波。
 改变正弦波发生的顺序并不改变它们是不同频率的两个正弦波这一频域上的事实。
 
-.. image:: ../_images/fft_signal_order_zh.svg
+.. image:: images/fft_signal_order_zh.svg
    :scale: 50 %
    :align: center
    :alt: 调换两个正弦波出现的先后顺序，FFT 输出中的两个峰值仍然出现在相同的频率上。
@@ -416,7 +416,7 @@ FFT 函数的行为有点像将输入从时域上压扁然后吐出一个频域�
 
 如果我们绘制 :code:`s` ，它将看起来像这样：
 
-.. image:: ../_images/fft-python1_zh.svg
+.. image:: images/fft-python1_zh.svg
    :target: ../_images/fft-python1_zh.svg
    :align: center
    :alt: 用 NumPy 生成的频率为 0.15 Hz 的正弦波，共有 100 个采样点。
@@ -445,7 +445,7 @@ FFT 函数的行为有点像将输入从时域上压扁然后吐出一个频域�
  plt.plot(t,S_mag,'.-')
  plt.plot(t,S_phase,'.-')
 
-.. image:: ../_images/fft-python2_zh.svg
+.. image:: images/fft-python2_zh.svg
    :target: ../_images/fft-python2_zh.svg
    :align: center
    :alt: FFT 输出的幅度和相位，横轴为数组的索引。
@@ -453,7 +453,7 @@ FFT 函数的行为有点像将输入从时域上压扁然后吐出一个频域�
 目前我们没有为这个图提供任何 x 轴信息，它仅仅是数组的索引（从 0 开始计数）。
 基于数学原因，FFT 的输出具有以下格式：
 
-.. image:: ../_images/fft-python3_zh.svg
+.. image:: images/fft-python3_zh.svg
    :align: center
    :target: ../_images/fft-python3_zh.svg
    :alt: 进行 FFT 移位之前，直流、正频率和负频率在 FFT 输出数组中的排列顺序。
@@ -462,7 +462,7 @@ FFT 函数的行为有点像将输入从时域上压扁然后吐出一个频域�
 因此，任何时候算完 FFT 都会跟着进行一次“FFT 移位（FFT shift）”，实际上就是一个简单的数组重新排列操作，有点像循环移位，
 说白了就是“把这个摆在这里，那个挪过去”。下面的图示完整地定义了 FFT 移位操作做了什么：
 
-.. image:: ../_images/fft-python4_zh.svg
+.. image:: images/fft-python4_zh.svg
    :align: center
    :target: ../_images/fft-python4_zh.svg
    :alt: 经过 FFT 移位后，直流位于中间，负频率在左侧，正频率在右侧。
@@ -499,7 +499,7 @@ FFT 函数的行为有点像将输入从时域上压扁然后吐出一个频域�
  plt.plot(f, S_phase,'.-')
  plt.show()
 
-.. image:: ../_images/fft-python5_zh.svg
+.. image:: images/fft-python5_zh.svg
    :target: ../_images/fft-python5_zh.svg
    :align: center
    :alt: 进行 FFT 移位之后的幅度图和相位图。幅度图在 0.15 Hz 和 -0.15 Hz 处各有一个峰值。
@@ -525,7 +525,7 @@ FFT 函数的行为有点像将输入从时域上压扁然后吐出一个频域�
 常见的窗函数包括汉明（Hamming）窗、汉宁（Hanning）窗、布莱克曼（Blackman）窗和凯撒（Kaiser）窗。
 当你不应用任何窗函数时，这称为使用了“矩形”窗，因为它就像乘以一系列的 1。这里展示了几种窗函数的样子：
 
-.. image:: ../_images/windows_zh.svg
+.. image:: images/windows_zh.svg
    :align: center
    :target: ../_images/windows_zh.svg
    :alt: 矩形窗、汉明窗、汉宁窗、巴特利特窗、布莱克曼窗和凯撒窗在时域和频域中的样子。
@@ -585,7 +585,7 @@ FFT 窗口大小设置
 我们也可以实时显示它，后者通常被称为瀑布图（Waterfall）。
 频谱分析仪（spectrum analyzer）是用来显示这种瀑布图的设备。下图展示了如何将一串 IQ 采样点分段，绘制出时频谱。
 
-.. image:: ../_images/spectrogram_diagram_zh.svg
+.. image:: images/spectrogram_diagram_zh.svg
    :align: center
    :target: ../_images/spectrogram_diagram_zh.svg
    :alt: 将一串 IQ 采样点分成若干段，分别进行 FFT，再把结果按时间顺序叠放起来，就得到了时频谱（瀑布图）。
@@ -619,7 +619,7 @@ FFT 窗口大小设置
 
 这是它在时域中的样子（前 200 个采样点）：
 
-.. image:: ../_images/spectrogram_time_zh.svg
+.. image:: images/spectrogram_time_zh.svg
    :align: center
    :target: ../_images/spectrogram_time_zh.svg
    :alt: 叠加了白噪声的 50 kHz 正弦波，图中只画出了前 200 个采样点。
@@ -647,7 +647,7 @@ FFT 窗口大小设置
 请注意，在这种实现方式中，最顶行对应的是信号的起始部分。
 想看更多有趣的时频谱示例，请访问 https://www.IQEngine.org ！
 
-.. image:: ../_images/spectrogram_zh.svg
+.. image:: images/spectrogram_zh.svg
    :align: center
    :target: ../_images/spectrogram_zh.svg
    :alt: 正弦波的时频谱。在 50 kHz 和 -50 kHz 处各有一条竖线，说明信号的频率没有随时间变化。
@@ -732,7 +732,7 @@ FFT 的代码实现
  plt.show()
 
 
-.. image:: ../_images/fft_in_python_zh.svg
+.. image:: images/fft_in_python_zh.svg
    :align: center
    :target: ../_images/fft_in_python_zh.svg
    :alt: 用 Python 实现 FFT 的示例。图中的红叉标出了频谱的峰值。

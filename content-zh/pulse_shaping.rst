@@ -16,7 +16,7 @@
 
 当我们传输数字符号时，我们是连续地逐个传输它们的（而不是在符号之间等待一段时间）。当你施加脉冲整形滤波器时，它会在时域中拉长脉冲（以便在频域中压缩），从而导致相邻符号彼此重叠。只要你的脉冲整形滤波器满足以下准则，这种重叠就不会有问题：除了其中一个脉冲之外，所有脉冲在符号周期 :math:`T` 的每一个整数倍处的叠加值必须为零。通过下面这幅图可以最直观地理解这个概念：
 
-.. image:: ../_images/pulse_train_zh.svg
+.. image:: images/pulse_train_zh.svg
    :align: center
    :target: ../_images/pulse_train_zh.svg
    :alt: 由一连串 sinc 脉冲组成的脉冲序列。
@@ -65,7 +65,7 @@
 
 下图展示了一个简化的发射和接收链路图。其中升余弦（RC）滤波器被拆分为两个根升余弦（RRC）滤波器：发射端的一个是脉冲整形滤波器，接收端的一个是匹配滤波器。它们共同作用，使得解调器处的脉冲看起来就像经过了单个 RC 滤波器进行脉冲整形一样。
 
-.. image:: ../_images/splitting_rc_filter_zh.svg
+.. image:: images/splitting_rc_filter_zh.svg
    :align: center
    :target: ../_images/splitting_rc_filter_zh.svg
    :alt: 将升余弦（RC）滤波器拆分成两个根升余弦（RRC）滤波器，发射端和接收端各用一个。
@@ -87,14 +87,14 @@
 
 最常用的脉冲整形滤波器似乎是 "升余弦" 滤波器。它是一个很好的低通滤波器，能够限制信号占用的带宽，同时它还具有在 :math:`T` 的整数倍处求和为零的特性：
 
-.. image:: ../_images/raised_cosine_zh.svg
+.. image:: images/raised_cosine_zh.svg
    :align: center
    :target: ../_images/raised_cosine_zh.svg
    :alt: 不同滚降因子下，升余弦滤波器的脉冲响应。
 
 请注意，上图是时域图，描绘的是滤波器的脉冲响应。参数 :math:`\beta` 是升余弦滤波器唯一的参数，它决定了滤波器在时域中衰减到零的速度，而这与其在频域中衰减的速度成反比：
 
-.. image:: ../_images/raised_cosine_freq_zh.svg
+.. image:: images/raised_cosine_freq_zh.svg
    :align: center
    :target: ../_images/raised_cosine_freq_zh.svg
    :alt: 不同滚降因子下，升余弦滤波器的频率响应。
@@ -115,7 +115,7 @@
 
 根升余弦（Root Raised-Cosine，RRC）滤波器才是我们实际在 Tx 和 Rx 中实现的滤波器。正如前文所述，两者组合起来就构成了一个完整的升余弦滤波器。因为将滤波器拆分为两半涉及到频域上的开平方运算，所以脉冲响应看起来会稍微复杂一些：
 
-.. image:: ../_images/rrc_filter_zh.svg
+.. image:: images/rrc_filter_zh.svg
    :scale: 70 %
    :align: center
    :alt: 根升余弦滤波器的脉冲响应表达式。
@@ -133,7 +133,7 @@
 
 让我们仔细研究一下参数 :math:`\beta` 。它是一个介于 0 到 1 之间的数值，称为 "滚降因子（Roll-off Factor）"，有时也被称为 "过量带宽（Excess Bandwidth）"。它决定了滤波器在时域中衰减到零的速度。回忆一下，要用作滤波器，脉冲响应必须在两侧衰减到零：
 
-.. image:: ../_images/rrc_rolloff_zh.svg
+.. image:: images/rrc_rolloff_zh.svg
    :align: center
    :target: ../_images/rrc_rolloff_zh.svg
    :alt: 滚降因子越小，升余弦滤波器的脉冲响应衰减得越慢。
@@ -241,28 +241,28 @@ Python 练习
 
 下面是一个使用 GNU Radio 创建的示例，它展示了在正确和错误的时刻采样时 IQ 图（即星座图）的样子。原始脉冲的比特值已标注在图上。
 
-.. image:: ../_images/symbol_sync1_zh.svg
+.. image:: images/symbol_sync1_zh.svg
    :scale: 50 %
    :align: center
    :alt: 经过脉冲整形的信号和各个脉冲所对应的比特值。
 
 下图代表理想的采样时刻以及对应的 IQ 图：
 
-.. image:: ../_images/symbol_sync2_zh.svg
+.. image:: images/symbol_sync2_zh.svg
    :scale: 40 %
    :align: center
    :alt: 在 GNU Radio 中仿真得到的理想采样时刻及对应的星座图。
 
 与之对比，下图展示了最差的采样时刻。注意星座图中出现了三个聚类。我们恰好在每两个符号的正中间进行采样，因此采样值会有很大偏差。
 
-.. image:: ../_images/symbol_sync3_zh.svg
+.. image:: images/symbol_sync3_zh.svg
    :scale: 40 %
    :align: center
    :alt: 恰好在两个符号的正中间采样时，星座图中的点聚成了三簇。
 
 这是另一个不良采样时刻的例子，它介于理想情况和最差情况之间。注意此时出现了四个聚类。在高 SNR 下，我们或许勉强能用这个采样时刻，但这并不可取。
 
-.. image:: ../_images/symbol_sync4_zh.svg
+.. image:: images/symbol_sync4_zh.svg
    :scale: 40 %
    :align: center
    :alt: 采样时刻稍有偏差时，星座图中的点聚成了四簇。
@@ -295,7 +295,7 @@ Python 练习
 它的原理很简单。让刚才经过脉冲整形的信号通过接收端的匹配滤波器，然后每隔一个符号周期截取一小段波形（这里每段的长度为两个符号周期），再把它们都叠在一起。
 由于每一段都是按符号周期对齐的，叠加后我们就会看到一个重复出现的图案。稍微发挥一下你的想象力，看看它像不像一只眼睛？
 
-.. image:: ../_images/eye_diagram_zh.svg
+.. image:: images/eye_diagram_zh.svg
    :align: center
    :target: ../_images/eye_diagram_zh.svg
    :alt: 使用升余弦滤波器进行脉冲整形的 BPSK 信号的眼图。
@@ -338,7 +338,7 @@ OQPSK 和 MSK
 请注意图中的竖直虚线，它们代表了符号的边界。在这张图中，每到一条竖直虚线处，I 和 Q 的值都恰好为 1 或 -1。
 那么在两条虚线之间呢？当 I 和 Q 同时发生变化，恰好都经过 0 附近时，信号的幅度也就非常接近 0 了。这就是下半部分的曲线起伏如此之大的原因。
 
-.. image:: ../_images/qpsk_magnitude_zh.svg
+.. image:: images/qpsk_magnitude_zh.svg
    :align: center
    :target: ../_images/qpsk_magnitude_zh.svg
    :alt: QPSK 信号的 I 和 Q 分量同时接近 0 时，信号的幅度会有很大的起伏。
@@ -350,7 +350,7 @@ OQPSK 和 MSK
 
 这次我们画出的是 OQPSK 信号。注意我们在原来的竖直虚线之间又加了一组竖直虚线，两组虚线相差半个符号周期。新加的虚线标示了 Q 分量可能发生变化的位置（即原来每个符号的正中间）。
 
-.. image:: ../_images/oqpsk_magnitude_zh.svg
+.. image:: images/oqpsk_magnitude_zh.svg
    :align: center
    :target: ../_images/oqpsk_magnitude_zh.svg
    :alt: OQPSK 信号的 I 和 Q 分量错开了半个符号周期，因此幅度的起伏小了很多。
@@ -398,7 +398,7 @@ OQPSK 和 MSK
 
  # ...
 
-.. image:: ../_images/msk_magnitude_zh.svg
+.. image:: images/msk_magnitude_zh.svg
    :align: center
    :target: ../_images/msk_magnitude_zh.svg
    :alt: MSK 信号的幅度保持不变。
@@ -413,7 +413,7 @@ OQPSK 和 MSK
 现在让我们到频域中看看这几种信号的功率谱密度（PSD）。
 使用升余弦滤波器进行脉冲整形时，QPSK 和 OQPSK 的频谱是一样的。它们的频谱非常紧凑，而且我们可以通过滚降因子来控制频谱边缘的滚降，这也是升余弦脉冲整形如此受欢迎的原因。
 
-.. image:: ../_images/qpsk_psd_zh.svg
+.. image:: images/qpsk_psd_zh.svg
    :align: center
    :target: ../_images/qpsk_psd_zh.svg
    :alt: 使用升余弦（RC）滤波器进行脉冲整形的 QPSK 或 OQPSK 信号的功率谱密度。
@@ -422,7 +422,7 @@ OQPSK 和 MSK
 不过，如果接收端的 SNR 比较低，你可能根本就看不到这些旁瓣，因为它们比主瓣的峰值低了 20 dB 以上，已经淹没在底噪里了。
 我们多占用了一些频谱，换来的是一个包络完全不变的信号。
 
-.. image:: ../_images/msk_psd_zh.svg
+.. image:: images/msk_psd_zh.svg
    :align: center
    :target: ../_images/msk_psd_zh.svg
    :alt: 使用半正弦脉冲整形的 MSK 信号的功率谱密度。
@@ -433,7 +433,7 @@ MSK 常用于卫星通信和深空通信等场景。这是因为恒定的包络�
 下面我们把这几种信号的频谱画在同一张图中，同时也画出了采用矩形脉冲的 QPSK 信号的频谱作为参考。
 请记住，只要 OQPSK 和 QPSK 使用相同的脉冲整形滤波器（例如升余弦滤波器），它们的频谱就是一样的。
 
-.. image:: ../_images/msk_vs_qpsk_spectrum_zh.svg
+.. image:: images/msk_vs_qpsk_spectrum_zh.svg
    :align: center
    :target: ../_images/msk_vs_qpsk_spectrum_zh.svg
    :alt: MSK 与采用升余弦脉冲和矩形脉冲的 QPSK 信号的频谱对比。
@@ -472,7 +472,7 @@ MSK 常用于卫星通信和深空通信等场景。这是因为恒定的包络�
 
 看到了吗？虽然我们用了一种完全不同的方法，得到的信号看起来却和刚才的 MSK 信号一模一样！
 
-.. image:: ../_images/cpfsk_magnitude_zh.svg
+.. image:: images/cpfsk_magnitude_zh.svg
    :align: center
    :target: ../_images/cpfsk_magnitude_zh.svg
    :alt: 用 CPFSK 的方式生成的 MSK 信号与之前用 OQPSK 生成的 MSK 信号具有相同的恒定包络。

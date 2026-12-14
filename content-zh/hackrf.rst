@@ -26,7 +26,7 @@ HackRF 的核心是 Analog Devices 的 MAX2839 芯片，它本质上是一颗 2.
 HackRF 没有像许多 SDR 那样使用 FPGA 或片上系统（SoC），而是使用了一颗复杂可编程逻辑器件（CPLD）作为简单的胶合逻辑，以及一颗基于 ARM 的 LPC4320 微控制器来完成所有板载 DSP 和通过 USB 与主机的交互（包括双向 IQ 采样点传输以及 SDR 参数控制）。
 下面这张来自 Great Scott Gadgets 的精美方框图展示了最新版 HackRF One 的架构：
 
-.. image:: ../_images/hackrf_block_diagram_zh.svg
+.. image:: images/hackrf_block_diagram_zh.svg
    :align: center
    :alt: HackRF One 方框图
    :target: ../_images/hackrf_block_diagram_zh.svg
@@ -288,12 +288,12 @@ HackRF 发射端增益
 
 如果你使用的是能够接收 FM 频段的天线，那么应当会得到类似下面这样的结果，瀑布图里能看到多个 FM 广播电台：
 
-.. image:: ../_images/hackrf_time_screenshot_zh.svg
+.. image:: images/hackrf_time_screenshot_zh.svg
    :align: center
    :scale: 50 %
    :alt: 用 HackRF 接收到的 IQ 采样点绘制的时域图
 
-.. image:: ../_images/hackrf_freq_screenshot_zh.svg
+.. image:: images/hackrf_freq_screenshot_zh.svg
    :align: center
    :scale: 50 %
    :alt: 用 HackRF 接收到的 IQ 采样点绘制的时频谱图

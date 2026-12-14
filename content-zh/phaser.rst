@@ -33,7 +33,7 @@ Phaser 是一款低成本的 8 通道相控阵 SDR，工作频率在 10.25 GHz �
 5. 也就是说，Phaser 实际上包含两个 “子阵列”（Subarray），每个子阵列都有 4 个通道。
 6. 图中省略了树莓派用来控制 Phaser 上各个元器件的 GPIO 和串行通信信号。
 
-.. image:: ../_images/phaser_components_zh.svg
+.. image:: images/phaser_components_zh.svg
    :scale: 40 %
    :align: center
    :alt: Phaser 的硬件组成，包括 ADF4159、LTC5548 和 ADAR1000 等。
@@ -53,7 +53,7 @@ ADAR1000 是一个 4 通道的模拟波束成形器（Analog Beamformer），因
 
 如果你感兴趣的话，下面还有一张稍微详细一些的方框图。
 
-.. image:: ../_images/phaser_detailed_block_diagram_zh.svg
+.. image:: images/phaser_detailed_block_diagram_zh.svg
    :scale: 80 %
    :align: center
    :alt: Phaser（CN0566）的详细方框图。
@@ -267,7 +267,7 @@ HB100 上贴有条形码的那一面是发射信号的一面，所以请在距�
 你看到的结果取决于 HB100 有没有通电，以及它朝向哪个方向。
 如果你在距离 Phaser 几英尺的地方，将 HB100 对准 Phaser 的中心，应该会看到类似下图的结果。
 
-.. image:: ../_images/phaser_rx_psd_zh.svg
+.. image:: images/phaser_rx_psd_zh.svg
    :scale: 100 %
    :align: center
    :alt: Pluto 两个接收通道的时域波形和频谱，0 Hz 附近有一个很明显的尖峰。
@@ -336,7 +336,7 @@ HB100 上贴有条形码的那一面是发射信号的一面，所以请在距�
 接着调用一次 :code:`rx()` 接收一批采样点，把两个通道的信号相加，计算总信号的功率。
 把接收功率随到达角的变化画出来，结果应该和下图类似。
 
-.. image:: ../_images/phaser_sweep_zh.svg
+.. image:: images/phaser_sweep_zh.svg
    :scale: 100 %
    :align: center
    :alt: 使用 Phaser 扫描一次得到的接收功率随到达角的变化。
@@ -427,14 +427,14 @@ HB100 上贴有条形码的那一面是发射信号的一面，所以请在距�
 试着切换一下上面几行定义 :code:`gain_list` 的代码，看看使用不同的窗函数时有什么区别。
 下面是使用矩形窗（也就相当于没有加窗）时的结果。
 
-.. image:: ../_images/phaser_animation_rect_zh.gif
+.. image:: images/phaser_animation_rect_zh.gif
    :scale: 100 %
    :align: center
    :alt: 在 Phaser 上使用矩形窗进行波束成形，实时显示扫描结果。
 
 下面是使用汉明窗时的结果。
 
-.. image:: ../_images/phaser_animation_hamming_zh.gif
+.. image:: images/phaser_animation_hamming_zh.gif
    :scale: 100 %
    :align: center
    :alt: 在 Phaser 上使用汉明窗进行波束成形，实时显示扫描结果。
@@ -457,7 +457,7 @@ HB100 上贴有条形码的那一面是发射信号的一面，所以请在距�
 单脉冲跟踪是由美国海军研究实验室（NRL）的 Robert Page 在 1943 年发明的。
 它的基本思想很简单，如下图所示，我们在当前估计的到达角的两侧各形成一个波束，两个波束都稍微偏离这个角度。
 
-.. image:: ../_images/monopulse_zh.svg
+.. image:: images/monopulse_zh.svg
    :align: center
    :target: ../_images/monopulse_zh.svg
    :alt: 两个波束分别指向估计的到达角的两侧，它们相加得到的和波束指向中间。
@@ -547,7 +547,7 @@ HB100 上贴有条形码的那一面是发射信号的一面，所以请在距�
    plt.ylabel("误差")
    plt.show()
 
-.. image:: ../_images/monopulse_waving_zh.svg
+.. image:: images/monopulse_waving_zh.svg
    :align: center
    :target: ../_images/monopulse_waving_zh.svg
    :alt: 保持两个波束的权重不变，左右移动 HB100 时误差随时间的变化。
@@ -616,7 +616,7 @@ HB100 上贴有条形码的那一面是发射信号的一面，所以请在距�
 
    plt.show()
 
-.. image:: ../_images/monopulse_tracking_zh.svg
+.. image:: images/monopulse_tracking_zh.svg
    :align: center
    :target: ../_images/monopulse_tracking_zh.svg
    :alt: 在 Phaser 前面来回移动 HB100 时，单脉冲跟踪得到的到达角估计值和误差随时间的变化。

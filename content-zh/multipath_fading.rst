@@ -18,7 +18,7 @@
 在多径中，有一个路径是视线（Line-of-Sight, LOS）路径，而其他都是非视线路径。
 在下面的示例中，我们展示了一条 LOS 路径和一条非 LOS 路径：
 
-.. image:: ../_images/multipath_zh.svg
+.. image:: images/multipath_zh.svg
    :align: center 
    :target: ../_images/multipath_zh.svg
    :alt: 多径的简单描绘，展示了视线路径和一条非视线路径。
@@ -32,7 +32,7 @@
 
 多径之间的信号干涉也可以是相加性的，此时接收端信号相对于来自 LOS 路径的直射信号会得到增强。每条路径都有不同的相位偏移和幅度偏移，我们可以在时间域上的 “功率时延谱（Power Delay Profile）” 中可视化这些路径：
 
-.. image:: ../_images/multipath2_zh.svg
+.. image:: images/multipath2_zh.svg
    :align: center 
    :target: ../_images/multipath2_zh.svg
    :alt: 多径以及功率延迟分布的可视化。
@@ -50,7 +50,7 @@
 这种变化的时间粒度通常在毫秒甚至微秒的量级上，具体取决于发射端/接收端移动的速度。
 下面是一个以毫秒为单位的时间轴上 SNR 随时间变化的图，展示了多径衰落的效果。
 
-.. image:: ../_images/multipath_fading_zh.svg
+.. image:: images/multipath_fading_zh.svg
    :scale: 100 % 
    :align: center
    :alt: 多径衰落有时候会导致 “深衰落（零值）” 现象，此时 SNR 会急剧下降。
@@ -68,7 +68,7 @@
 
 在下面的图中，:red:`红色` 形状显示了我们在频域中的信号，黑色曲线显示了不同频率下的信道条件。窄带信号的整个频谱体验到的是类似的信道条件，所以它经历的是平坦衰落。宽带信号则经历的是频率选择性衰落。
 
-.. image:: ../_images/flat_vs_freq_selective_zh.svg
+.. image:: images/flat_vs_freq_selective_zh.svg
    :scale: 70 % 
    :align: center
    :alt: 平坦衰落对比频率选择性衰落。
@@ -76,7 +76,7 @@
 下图展示了一个频率选择性衰落的示例。图中，一个带宽为 16 MHz 的信号被传输，在某些时刻出现了因衰落导致的信号缺失。
 可以注意到，这些缺失是 “部分” 的，即在一些频率上导致了空洞但是没影响其他频率。
 
-.. image:: ../_images/fading_example_zh.svg
+.. image:: images/fading_example_zh.svg
    :scale: 60 % 
    :align: center
    :alt: 频率选择性衰落的频谱图（又称瀑布图）示例，可以看到深衰落导致的空洞。
@@ -164,7 +164,7 @@
 仿真频率选择性衰落至少需要一个多时隙信道冲激响应，我们在本章暂不讨论。
 查看 :code:`z` 的幅度变化，我们可以得到随时间变化的瑞利衰落：
 
-.. image:: ../_images/rayleigh_zh.svg
+.. image:: images/rayleigh_zh.svg
    :align: center 
    :target: ../_images/rayleigh_zh.svg
    :alt: 对瑞利衰落的模拟。
@@ -185,7 +185,7 @@
 如此一来，哪怕存在频率选择性衰落，多个不同的频率也不太可能同时出现深衰减。
 因此这种扩频-去扩频的过程能极大地避免深衰减造成信号丢失。
 
-.. image:: ../_images/cdma_zh.svg
+.. image:: images/cdma_zh.svg
    :scale: 100 % 
    :align: center 
    :alt: 扩频前后的频谱对比。扩频后，信号占用的带宽变宽了，功率谱密度也随之降低。

@@ -4,6 +4,9 @@
 Python 玩转 bladeRF
 ######################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 `Nuand <https://www.nuand.com>`_ 推出的 bladeRF 2.0（也叫 bladeRF 2.0 micro）是一款基于 USB 3.0 的 SDR，具备两路接收通道、两路发射通道，可调谐频率范围为 47 MHz 到 6 GHz，最高可支持 61 MHz 的采样率，稍加改动后甚至可以达到 122 MHz。
 它和 USRP B210 以及 PlutoSDR 一样，使用的是 AD9361 射频集成电路（RFIC），因此射频性能会比较接近。
 bladeRF 2.0 于 2021 年发布，尺寸保持在 2.5" x 4.5" 的小体积，并提供两种不同 FPGA 容量的版本（xA4 和 xA9）。

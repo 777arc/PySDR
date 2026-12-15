@@ -4,6 +4,9 @@
 Python 玩转 PlutoSDR
 ####################################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 .. image:: ../_images/pluto.png
    :scale: 50 %
    :align: center

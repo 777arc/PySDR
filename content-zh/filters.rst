@@ -4,6 +4,9 @@
 滤波器
 #############
 
+.. raw:: html
+   :file: includes/navigation.html
+
 在本章中，我们将学习使用 Python 实现数字滤波器（Digital Filter）。
 本章将涵盖不同类别的滤波器（FIR/IIR, 低通/高通/带通/带阻）的设计和实现。
 最后，我们将介绍脉冲整形（Pulse Shaping），并在之后的 :ref:`pulse-shaping-chapter` 章节中进一步探讨。

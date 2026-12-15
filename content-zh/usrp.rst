@@ -4,6 +4,9 @@
 Python 玩转 USRP
 ####################################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 .. image:: ../_images/usrp.png
    :scale: 50 % 
    :align: center

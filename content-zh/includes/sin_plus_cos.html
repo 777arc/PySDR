@@ -1,0 +1,18 @@
+<div id="sinPlusCosApp" lang="zh-CN"></div>
+<script>
+(() => {
+  const app = document.getElementById("sinPlusCosApp");
+  sin_plus_cos_app(app.id);
+  const sliderI = app.querySelector("#spc-I");
+  sliderI.setAttribute("aria-label", "I，余弦波的幅度");
+  app.querySelector("#spc-Q").setAttribute("aria-label", "Q，正弦波的幅度");
+  app.querySelector("#spc-reset").textContent = "重置";
+
+  // Redraw with translated axes on this canvas only.
+  const ctx = app.querySelector("#spc-plot").getContext("2d");
+  const drawText = ctx.fillText.bind(ctx);
+  const axes = { Time: "时间", Amplitude: "幅度" };
+  ctx.fillText = (text, ...args) => drawText(axes[text] ?? text, ...args);
+  sliderI.dispatchEvent(new Event("input"));
+})();
+</script>

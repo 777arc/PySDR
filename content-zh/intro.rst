@@ -4,6 +4,9 @@
 简介
 #############
 
+.. raw:: html
+   :file: includes/navigation.html
+
 ***************************
 目标及受众
 ***************************
@@ -79,7 +82,7 @@
 - Tarik Benaddi 将 PySDR 翻译为 `法语 <https://pysdr.org/fr/index-fr.html>`_
 - `Daniel Versluis <https://versd.bitbucket.io/content/about.html>`_ 将 PySDR 翻译为 `荷兰语 <https://pysdr.org/nl/index-nl.html>`_
 - `mrbloom <https://github.com/mrbloom>`_  将 PySDR 翻译为 `乌克兰语 <https://pysdr.org/ukraine/index-ukraine.html>`_
-- `Yimin Zhao <https://github.com/doctormin>`_ 将 PySDR 翻译为 `简体中文 <https://pysdr.org/zh/index-zh.html>`_
+- `Yimin Zhao <https://github.com/doctormin>`_ 将 PySDR 翻译为 :doc:`简体中文 </index-zh>`
 - `Eduardo Chancay <https://github.com/edulchan>`_ 将 PySDR 翻译为 `西班牙语 <https://pysdr.org/es/index-es.html>`_
 - John Marcovici
 - `Vishwaksen Reddy Dhareddy <https://www.linkedin.com/in/vishwaksen-/>`_ 贡献了检测章节中的实时数据包检测部分

@@ -4,6 +4,9 @@
 波束成形与到达方向估计
 ####################################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 在本章中，我们将学习波束成形（Beamforming）、到达方向（Direction of Arrival, DOA）估计以及相控阵（Phased Array）的基本概念。
 我们将比较不同类型的阵列以及阵元的排列方式，看看阵元间距为什么如此重要。
 最后，我们将介绍 MVDR（也称为 Capon）、MUSIC 等算法，并使用 Python 进行仿真。
@@ -855,16 +858,7 @@ KerberosSDR（4 个通道）和 KrakenSDR（5 个通道）是两个例外。
 如果你想知道少用几根天线会怎么样，只要把对应阵元的增益调为 0 就可以了。
 
 .. raw:: html
-
-    <div id="rectPlot"></div>
-    <div id="sliders" class="doa-sliders">
-        <span>阵元</span><span>幅度（增益）</span><span>相位（弧度）</span>
-    </div>
-    <script crossorigin="anonymous" src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
-    <script crossorigin="anonymous" src="https://cdn.plot.ly/plotly-locale-zh-cn-2.32.0.js"></script>
-    <script>
-    beamforming_slider_app()
-    </script>
+   :file: includes/beamforming.html
 
 *********************
 自适应波束成形

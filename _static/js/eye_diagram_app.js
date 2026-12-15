@@ -7,62 +7,6 @@
 
 function eye_diagram_app(containerId) {
   const container = document.getElementById(containerId || "eyeApp") || document.body;
-  const chinese = window.location.pathname.includes('/content-zh/');
-  const text = chinese ? {
-    baseband: '发射端的基带信号',
-    eye: '眼图（波形叠加）',
-    height: '眼高',
-    width: '眼宽（1 UI 为一个符号周期）',
-    sample: '在此采样',
-    controls: '信道与显示设置',
-    modulation: '调制方式',
-    modulationHint: 'BPSK 用 2 个电平表示 0 和 1，每个符号携带 1 比特。4-ASK 则使用 4 个电平，每个符号携带 2 比特。这时你会看到上下排列的三只眼睛，每只眼睛的高度只有原来的 1/3 左右，因而需要更高的信噪比。',
-    filter: '脉冲整形滤波器',
-    rc: '升余弦（RC）',
-    rrc: '根升余弦（RRC）',
-    filterHint: '使用升余弦滤波器时，在理想的采样时刻没有符号间干扰（ISI）。换成根升余弦滤波器后呢？我们还得在接收端再用一个与之匹配的滤波器。',
-    view: '眼图的显示方式',
-    lines: '曲线',
-    heatmap: '热力图',
-    viewHint: '你可以将波形一条条地叠加起来，也可以用颜色表示波形经过各点的次数。试试切换到热力图，越接近红色的地方，经过的波形就越多。',
-    rolloff: '滚降因子 β',
-    rolloffHint: '基带信号的单边带宽为 (1 + β)R<sub>S</sub>/2。β 越小，信号占用的带宽就越窄，但时域中的振铃也就越明显。',
-    snr: '信噪比（SNR）',
-    snrHint: '试着降低信噪比，看看高斯噪声是如何使曲线变粗、眼高变小的。',
-    jitter: '定时抖动',
-    jitterHint: '比如，5% 表示时钟抖动的均方根值为一个符号周期的 5%。试着增大抖动，你会发现曲线的交叉点散开了，眼睛也变窄了。',
-    persistence: '余辉时间',
-    persistenceHint: '就像示波器上的余辉一样，余辉时间越长，之前画出的波形消失得就越慢。',
-    durations: ['短', '中', '长', '很长'],
-    pause: '暂停', run: '继续', reset: '重置'
-  } : {
-    baseband: 'Transmitted baseband',
-    eye: 'Eye diagram · overlaid bits',
-    height: 'Eye height',
-    width: 'Eye width',
-    sample: 'sample here',
-    controls: 'Channel + Controls',
-    modulation: 'Modulation',
-    modulationHint: 'BPSK sends one bit per symbol (two amplitudes). 4-ASK packs two bits into four amplitudes → three stacked eyes, each about a third the height, so it needs more SNR.',
-    filter: 'Pulse-shaping filter',
-    rc: 'Full RC',
-    rrc: 'Root RC',
-    filterHint: "Full raised cosine is ISI-free at the sample point. A single root-raised-cosine filter isn't — pair it with a matching receive filter in a real link.",
-    view: 'Eye plot style',
-    lines: 'Lines',
-    heatmap: 'Heatmap',
-    viewHint: 'Draw each trace as a line, or color the eye by how often the traces pass through each point (a density heatmap) — hot spots mark the most common paths.',
-    rolloff: 'Roll-off factor β',
-    rolloffHint: 'Sets occupied bandwidth = (1+β)·Rs⁄2. Small β is spectrum-thrifty but rings hard; large β is wider but gentle.',
-    snr: 'SNR',
-    snrHint: 'Signal-to-noise ratio in dB. Lower it and Gaussian noise fattens the traces, closing the eye vertically.',
-    jitter: 'Timing jitter',
-    jitterHint: 'RMS clock wobble as a % of one bit period. Smears the crossings and pinches the eye horizontally.',
-    persistence: 'Persistence',
-    persistenceHint: 'How long past traces glow before fading — like a phosphor scope.',
-    durations: ['Short', 'Medium', 'Long', 'Very long'],
-    pause: 'Pause', run: 'Run', reset: 'Reset'
-  };
 
   // ---- inject scoped styles once (all rules are prefixed by .eye-diagram-app) ----
   if (!document.getElementById("eye-diagram-app-styles")) {
@@ -109,70 +53,69 @@ function eye_diagram_app(containerId) {
   // ---- build DOM inside the container ----
   const root = document.createElement("div");
   root.className = "eye-diagram-app";
-  if (chinese) root.lang = 'zh';
   root.innerHTML = `
   <div class="lab">
     <section class="screen">
-      <div class="screen-label"><span><span class="dot"></span>${text.baseband}</span></div>
+      <div class="screen-label"><span><span class="dot"></span>Transmitted baseband</span></div>
       <div class="canvas-holder"><canvas id="ed-strip" width="680" height="92"></canvas></div>
 
-      <div class="screen-label" style="margin-top:12px;"><span><span class="dot" style="background:#31a354;"></span>${text.eye}</span></div>
+      <div class="screen-label" style="margin-top:12px;"><span><span class="dot" style="background:#31a354;"></span>Eye diagram · overlaid bits</span></div>
       <div class="canvas-holder"><canvas id="ed-eye" width="680" height="380"></canvas></div>
 
       <div class="meters">
-        <div class="meter"><div class="k">${text.height}</div><div class="v" id="ed-m-height">—<small>%</small></div></div>
-        <div class="meter"><div class="k">${text.width}</div><div class="v" id="ed-m-width">—<small>%UI</small></div></div>
+        <div class="meter"><div class="k">Eye height</div><div class="v" id="ed-m-height">—<small>%</small></div></div>
+        <div class="meter"><div class="k">Eye width</div><div class="v" id="ed-m-width">—<small>%UI</small></div></div>
       </div>
     </section>
 
     <aside class="panel">
-      <h2>${text.controls}</h2>
+      <h2>Channel + Controls</h2>
 
-      <div class="seg" id="ed-levels" role="group" aria-label="${text.modulation}">
+      <div class="seg" id="ed-levels" role="group" aria-label="Modulation">
         <button data-levels="2" aria-pressed="true">BPSK</button>
         <button data-levels="4" aria-pressed="false">4-ASK</button>
       </div>
-      <p class="seg-hint">${text.modulationHint}</p>
+      <p class="seg-hint">BPSK sends one bit per symbol (two amplitudes). 4-ASK packs two bits into four amplitudes → three stacked eyes, each about a third the height, so it needs more SNR.</p>
 
-      <div class="seg" id="ed-shape" role="group" aria-label="${text.filter}">
-        <button data-shape="rc" aria-pressed="true">${text.rc}</button>
-        <button data-shape="rrc" aria-pressed="false">${text.rrc}</button>
+      <div class="seg" id="ed-shape" role="group" aria-label="Pulse-shaping filter">
+        <button data-shape="rc" aria-pressed="true">Full RC</button>
+        <button data-shape="rrc" aria-pressed="false">Root RC</button>
       </div>
-      <p class="seg-hint">${text.filterHint}</p>
+      <p class="seg-hint">Full raised cosine is ISI-free at the sample point. A single root-raised-cosine filter isn't — pair it with a matching receive filter in a real link.</p>
 
-      <div class="seg" id="ed-view" role="group" aria-label="${text.view}">
-        <button data-view="lines" aria-pressed="true">${text.lines}</button>
-        <button data-view="heat" aria-pressed="false">${text.heatmap}</button>
+      <div class="seg" id="ed-view" role="group" aria-label="Eye plot style">
+        <button data-view="lines" aria-pressed="true">Lines</button>
+        <button data-view="heat" aria-pressed="false">Heatmap</button>
       </div>
-      <p class="seg-hint">${text.viewHint}</p>
+      <p class="seg-hint">Draw each trace as a line, or color the eye by how often the traces pass through each point (a density heatmap) — hot spots mark the most common paths.</p>
 
       <div class="ctrl">
-        <div class="row"><label for="ed-rolloff">${text.rolloff}</label><span class="val" id="ed-rolloff-v">0.35</span></div>
+        <div class="row"><label for="ed-rolloff">Roll-off factor β</label><span class="val" id="ed-rolloff-v">0.35</span></div>
         <input type="range" id="ed-rolloff" min="0.1" max="1" step="0.01" value="0.35">
-        <div class="hint">${text.rolloffHint}</div>
+        <div class="hint">Sets occupied bandwidth = (1+β)·Rs⁄2. Small β is spectrum-thrifty but rings hard; large β is wider but gentle.</div>
       </div>
 
       <div class="ctrl">
-        <div class="row"><label for="ed-snr">${text.snr}</label><span class="val" id="ed-snr-v">30.0 dB</span></div>
+        <div class="row"><label for="ed-snr">SNR</label><span class="val" id="ed-snr-v">30.0 dB</span></div>
         <input type="range" id="ed-snr" min="2" max="30" step="0.5" value="30">
-        <div class="hint">${text.snrHint}</div>
+        <div class="hint">Signal-to-noise ratio in dB. Lower it and Gaussian noise fattens the traces, closing the eye vertically.</div>
       </div>
 
       <div class="ctrl">
-        <div class="row"><label for="ed-jitter">${text.jitter}</label><span class="val" id="ed-jitter-v">0%</span></div>
+        <div class="row"><label for="ed-jitter">Timing jitter</label><span class="val" id="ed-jitter-v">0%</span></div>
         <input type="range" id="ed-jitter" min="0" max="22" step="0.5" value="0">
-        <div class="hint">${text.jitterHint}</div>
+        <div class="hint">RMS clock wobble as a % of one bit period. Smears the crossings and pinches the eye horizontally.</div>
       </div>
 
       <div class="ctrl">
-        <div class="row"><label for="ed-persist">${text.persistence}</label><span class="val" id="ed-persist-v">${text.durations[1]}</span></div>
+        <div class="row"><label for="ed-persist">Persistence</label><span class="val" id="ed-persist-v">Medium</span></div>
         <input type="range" id="ed-persist" min="0.70" max="0.965" step="0.005" value="0.9">
-        <div class="hint">${text.persistenceHint}</div>
+        <div class="hint">How long past traces glow before fading — like a phosphor scope.</div>
       </div>
 
       <div class="actions">
-        <button id="ed-run" aria-pressed="true">${text.pause}</button>
-        <button id="ed-reset">${text.reset}</button>
+        <button id="ed-run" aria-pressed="true">Pause</button>
+        <button id="ed-reset">Reset</button>
       </div>
     </aside>
   </div>`;
@@ -319,7 +262,7 @@ function eye_diagram_app(containerId) {
       if (m.wPx > 4) { ex.beginPath(); ex.moveTo(l, m.cy); ex.lineTo(r, m.cy); ex.stroke(); cap(l, m.cy, 'v'); cap(r, m.cy, 'v'); }
     }
     ex.fillStyle = 'rgba(150,166,196,0.8)'; ex.font = '11px "IBM Plex Mono",ui-monospace,monospace';
-    ex.textAlign = 'center'; ex.fillText(text.sample, m.cx, EH - 8);
+    ex.textAlign = 'center'; ex.fillText('sample here', m.cx, EH - 8);
     ex.textAlign = 'left'; ex.fillText('−1 UI', 6, EH - 8);
     ex.textAlign = 'right'; ex.fillText('+1 UI', EW - 6, EH - 8);
     ex.restore();
@@ -383,7 +326,7 @@ function eye_diagram_app(containerId) {
   bindRange('ed-rolloff', v => v.toFixed(2), v => { params.rolloff = v; filtDirty = true; stripDirty = true; });
   bindRange('ed-snr', v => v.toFixed(1) + ' dB', v => { params.snr = v; stripDirty = true; });
   bindRange('ed-jitter', v => v.toFixed(0) + '%', v => { params.jitter = v / 100; });
-  bindRange('ed-persist', v => text.durations[v < 0.8 ? 0 : v < 0.9 ? 1 : v < 0.94 ? 2 : 3], v => { params.persist = v; });
+  bindRange('ed-persist', v => v < 0.8 ? 'Short' : v < 0.9 ? 'Medium' : v < 0.94 ? 'Long' : 'Very long', v => { params.persist = v; });
 
   $('#ed-levels').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -404,7 +347,7 @@ function eye_diagram_app(containerId) {
   });
 
   const runBtn = $('#ed-run');
-  runBtn.addEventListener('click', () => { running = !running; runBtn.textContent = running ? text.pause : text.run;
+  runBtn.addEventListener('click', () => { running = !running; runBtn.textContent = running ? 'Pause' : 'Run';
     runBtn.classList.toggle('paused', !running); runBtn.setAttribute('aria-pressed', running); });
   $('#ed-reset').addEventListener('click', () => { clearPhosphor();
     const set = (id, val) => { const el = $('#' + id); el.value = val; el.dispatchEvent(new Event('input')); };
@@ -415,7 +358,7 @@ function eye_diagram_app(containerId) {
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     for (let i = 0; i < 26; i++) renderEye();
-    running = false; runBtn.textContent = text.run; runBtn.classList.add('paused'); runBtn.setAttribute('aria-pressed', false);
+    running = false; runBtn.textContent = 'Run'; runBtn.classList.add('paused'); runBtn.setAttribute('aria-pressed', false);
   }
   requestAnimationFrame(frame);
 }

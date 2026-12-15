@@ -7,7 +7,6 @@
 
 function sin_plus_cos_app(containerId) {
   const container = document.getElementById(containerId || "sinPlusCosApp") || document.body;
-  const zh = container.matches(':lang(zh)');
 
   // ---- inject scoped styles once (all rules are prefixed by .sin-plus-cos-app) ----
   if (!document.getElementById("sin-plus-cos-app-styles")) {
@@ -51,14 +50,14 @@ function sin_plus_cos_app(containerId) {
   root.innerHTML = `
     <div class="slider-block">
       <div class="slider-label" id="spc-I-label">I = 1</div>
-      <input type="range" id="spc-I" min="-2" max="2" step="0.01" value="1" aria-label="${zh ? 'I，余弦波的幅度' : 'I, amplitude of the cosine'}">
+      <input type="range" id="spc-I" min="-2" max="2" step="0.01" value="1" aria-label="I, amplitude of the cosine">
     </div>
     <div class="slider-block">
       <div class="slider-label" id="spc-Q-label">Q = 0.5</div>
-      <input type="range" id="spc-Q" min="-2" max="2" step="0.01" value="0.5" aria-label="${zh ? 'Q，正弦波的幅度' : 'Q, amplitude of the sine'}">
+      <input type="range" id="spc-Q" min="-2" max="2" step="0.01" value="0.5" aria-label="Q, amplitude of the sine">
     </div>
     <div class="canvas-holder"><canvas id="spc-plot" width="780" height="420"></canvas></div>
-    <div class="actions"><button id="spc-reset">${zh ? '重置' : 'Reset'}</button></div>`;
+    <div class="actions"><button id="spc-reset">Reset</button></div>`;
   container.appendChild(root);
 
   const $ = (sel) => root.querySelector(sel);
@@ -194,12 +193,12 @@ function sin_plus_cos_app(containerId) {
     ctx.font = "18px sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "bottom";
-    ctx.fillText(zh ? "时间" : "Time", (plotL + plotR) / 2, plotB + PAD.bottom - 2);
+    ctx.fillText("Time", (plotL + plotR) / 2, plotB + PAD.bottom - 2);
     ctx.save();
     ctx.translate(14, (plotT + plotB) / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.textBaseline = "top";
-    ctx.fillText(zh ? "幅度" : "Amplitude", 0, 0);
+    ctx.fillText("Amplitude", 0, 0);
     ctx.restore();
 
     // ---- legend, top-left inside the plot like addLegend(offset=5) ----

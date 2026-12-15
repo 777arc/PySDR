@@ -4,6 +4,9 @@
 信道编码
 #####################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 
 在本章中，我们介绍信道编码（Channel Coding）的基础知识，包含前向纠错（Forward Error Correction，FEC）、香农极限（Shannon Limit）、汉明码（Hamming Code）、涡轮码（Turbo Code）和低密度奇偶校验码（LDPC Code）等。
 信道编码是无线通信中的一个巨大领域，是“信息论”的一个分支，信息论研究信息的量化、存储和传输。

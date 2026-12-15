@@ -1,8 +1,8 @@
 <p class="logo">
   <a href="{{ pathto(master_doc) }}">
-    <img class="logo" src="{{ pathto('_static/' ~ theme_logo, 1) }}" alt="{{ 'PySDR 标志' if master_doc == 'index-zh' else 'Logo' }}" />
+    <img class="logo" src="{{ pathto('_static/' ~ theme_logo, 1) }}" alt="Logo" />
     <h1 class="logo logo-name">{{ project }}</h1>
   </a>
 </p>
 
-<p class="blurb">{% if master_doc == 'index-zh' %}作者 <a href="{{ pathto('content-zh/about_author') }}">马克·利希特曼博士</a> - marc@pysdr.org{% else %}{{ theme_description }}{% endif %}</p>
+<p class="blurb">{{ theme_description }}</p>

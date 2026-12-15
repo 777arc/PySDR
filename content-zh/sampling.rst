@@ -4,6 +4,9 @@
 IQ 采样
 ##################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 在本章中，我们将介绍 IQ 采样（也称复数采样或正交采样）。
 我们还将涉及奈奎斯特采样（Nyquist Sampling）、复数、射频载波（RF Carriers）、
 下变频（Downconversion）、以及功率谱密度（Power Spectral Density）等概念。
@@ -209,11 +212,7 @@ SDR 设备以及大多数接收机都会在采样之前滤掉超过 :math:`Fs/2`
 现在轮到你自己动手试试了！拖动下面的两个滑块，分别调整 I 和 Q 的值，看看绿色虚线的幅度和相位是如何变化的。
 
 .. raw:: html
-
-    <div id="sinPlusCosApp" lang="zh-CN"></div>
-    <script>
-    sin_plus_cos_app("sinPlusCosApp")
-    </script>
+   :file: includes/sin_plus_cos.html
 
 从上文可以得到一个重要的结论，当我们将 :math:`cos()` 和 :math:`sin()` 相加时，我们得到的是另一个具有不同相位和幅度的余弦波。
 此外，随着我们慢慢去除或添加其中的一个分量，它们的和的相位、幅度会发生变化。
@@ -653,7 +652,7 @@ LO 泄漏是通过频率组合产生的额外能量，但是消除这种额外�
    :alt: 叠加了噪声的复指数信号的功率谱密度图，50 Hz 处有一个明显的峰值。
 
 ******************
-拓展阅读
+IQ 采样的拓展阅读
 ******************
 
 #. http://rfic.eecs.berkeley.edu/~niknejad/ee242/pdf/eecs242_lect3_rxarch.pdf

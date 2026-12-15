@@ -4,6 +4,9 @@
 频率域
 #####################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 在本章中，我们将学习频率域（Frequency Domain， 后文简称 **频域** ）、傅里叶级数、傅里叶变换、傅里叶性质、快速傅里叶变换（FFT）、窗函数处理（Windowing）和时频谱/瀑布图（Spectrogram/Waterfall），
 同时还将学习 Python 实例分析。
 

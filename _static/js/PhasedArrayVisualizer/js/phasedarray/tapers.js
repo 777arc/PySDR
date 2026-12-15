@@ -490,7 +490,7 @@ export class ParzenGeometric extends Uniform{
 }
 
 export class Bohman extends Uniform{
-	static title = 'Bohman';
+	static title = 'Parzen Cosine';
 	calculate_weights(x){
 		const p24 = Math.PI**2/4;
 		const p4 = Math.PI/4;

@@ -4,6 +4,9 @@
 二维波束成形
 ##########################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 在上一章中，我们学习了如何使用一维天线阵列进行波束成形和到达方向（DOA）估计。
 如果把这些天线排成几行几列，又该如何进行波束成形和 DOA 估计呢？
 我们将从一个简单的矩形阵列入手，推导出导向矢量的表达式，并实现一个 MVDR 波束成形器。
@@ -514,6 +517,7 @@ QUAD-MxFE 的中心频率设置为 2.8 GHz，每个发射机都在我们所观�
 
 .. raw:: html
 
+    <div id="pa-zh">
     <input type="text" id="pa-atten-manual" hidden />
     <input type="text" id="pa-phase-manual" hidden />
     <div class="text-group">
@@ -537,7 +541,10 @@ QUAD-MxFE 的中心频率设置为 2.8 GHz，每个发射机都在我们所观�
                 <h3>加窗</h3>
                 <div class="form-group" id="pa-taper-sampling-div">
                     <label for="pa-taper-sampling">采样方式</label>
-                    <select id="pa-taper-sampling"><option value="X &amp; Y">沿 X 轴和 Y 轴</option><option value="Radial">沿径向</option></select>
+                    <select id="pa-taper-sampling">
+                        <option label="沿 X 轴和 Y 轴">X &amp; Y</option>
+                        <option label="沿径向">Radial</option>
+                    </select>
                 </div>
                 <div id="pa-taper-x-group" style="margin: 5px 0px;"></div>
                 <div id="pa-taper-y-group" style="margin: 5px 0px;"></div>
@@ -667,3 +674,7 @@ QUAD-MxFE 的中心频率设置为 2.8 GHz，每个发射机都在我们所观�
             </div>
         </div>
     </div>
+    </div>
+
+.. raw:: html
+   :file: includes/phased_array.html

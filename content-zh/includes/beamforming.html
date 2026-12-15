@@ -1,0 +1,44 @@
+<style>
+.doa-sliders {
+  display: grid;
+  grid-template-columns: 2.5em repeat(2, minmax(0, 1fr) 3.4em);
+  align-items: center;
+  gap: .35em;
+  max-width: 500px;
+  font: 15px sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.doa-sliders > span:nth-child(2),
+.doa-sliders > span:nth-child(3) { grid-column: span 2; }
+.doa-sliders br { display: none; }
+.doa-sliders .slider-span { width: auto; }
+.doa-sliders input { min-width: 0; width: 100%; margin: 0; }
+.doa-sliders button { grid-column: 1 / -1; justify-self: center; padding: .25em 1.5em; }
+</style>
+
+<div id="rectPlot"></div>
+<div id="sliders" class="doa-sliders">
+    <span>阵元</span><span>幅度（增益）</span><span>相位（弧度）</span>
+</div>
+<script crossorigin="anonymous" src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<script crossorigin="anonymous" src="https://cdn.plot.ly/plotly-locale-zh-cn-2.32.0.js"></script>
+<script>
+(() => {
+  beamforming_slider_app();
+  const controls = document.getElementById("sliders");
+  controls.querySelector("button").textContent = "重置";
+  for (let i = 0; i < 8; i++) {
+    document.getElementById("mag" + i).setAttribute("aria-label", "阵元 " + i + " 的增益");
+    document.getElementById("phase" + i).setAttribute("aria-label", "阵元 " + i + " 的相位（弧度）");
+  }
+
+  // Keep the trace used by the sliders when reconfiguring the chart.
+  const plot = document.getElementById("rectPlot");
+  plot.data[0].hovertemplate = "角度 %{x:.1f}°<br>相对增益 %{y:.1f} dB<extra></extra>";
+  plot.layout.xaxis.title.text = "角度（度）";
+  plot.layout.yaxis.title.text = "阵列方向图（dB）";
+  plot.layout.autosize = true;
+  delete plot.layout.width;
+  Plotly.react(plot, plot.data, plot.layout, {responsive: true, locale: "zh-CN"});
+})();
+</script>

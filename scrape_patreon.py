@@ -112,18 +112,12 @@ def scrape_patreon():
         names = [name for _, name in patrons]
         # Patreon Supporters
         html_string = ''
-        html_string += '''<div style="font-size: 120%; margin-top: 5px;">
-{% if master_doc == 'index-zh' %}
-感谢以下通过 <a href="https://www.patreon.com/PySDR" target="_blank">Patreon</a> 支持 PySDR 的朋友！
-{% else %}
-A big thanks to all PySDR<br><a href="https://www.patreon.com/PySDR" target="_blank">Patreon</a> supporters:
-{% endif %}
-</div>'''
+        html_string += '<div style="font-size: 120%; margin-top: 5px;">A big thanks to all PySDR<br><a href="https://www.patreon.com/PySDR" target="_blank">Patreon</a> supporters:</div>'
         html_string += '<div style="font-size: 120%; margin-bottom: 80px; margin-top: 0px;">'
         for name in names:
             html_string += '&#9900; ' + name + "<br />"
         # Organizations that are sponsoring (Manually added to get logo included)
-        html_string += '''<div style="margin-top: 5px;">{{ '也感谢以下机构的支持！' if master_doc == 'index-zh' else 'and organization-level supporters:' }}</div>'''
+        html_string += '<div style="margin-top: 5px;">and organization-level supporters:</div>'
         html_string += '<img width="16px" height="16px" style="vertical-align: middle;" src="https://pysdr.org/_static/adi.svg">' + ' <a target="_blank" href="https://www.analog.com/en/design-center/reference-designs/circuits-from-the-lab/cn0566.html">Analog Devices, Inc.</a>' + "<br />"
         html_string += '<img width="16px" height="16px" style="vertical-align: middle;" src="https://pysdr.org/_static/captivation.svg">' + ' <a target="_blank" href="https://captivation.us/">Captivation</a>' + "<br />"
         html_string += "</div>"

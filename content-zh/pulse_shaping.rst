@@ -4,6 +4,9 @@
 脉冲整形
 #######################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 在本章中我们将介绍脉冲整形（Pulse Shaping），符号间干扰（Inter-Symbol-Interference, ISI），匹配滤波器（Matched Filter）和升余弦滤波器（Raised-Cosine Filter）。
 最后我们将使用 Python 为 BPSK 符号添加脉冲整形。
 你可以把本章节视为滤波器章节的后续章节，在此我们将深入讨论脉冲整形。
@@ -321,11 +324,7 @@ Python 练习
 这样一来，前后多个脉冲叠加在一起时，可能的取值组合也就更多了。
 
 .. raw:: html
-
-    <div id="eyeApp"></div>
-    <script>
-    eye_diagram_app("eyeApp")
-    </script>
+   :file: includes/eye_diagram.html
 
 *************
 OQPSK 和 MSK

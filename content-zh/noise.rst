@@ -4,6 +4,9 @@
 噪声与随机变量
 ##########################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 本章将详细讨论噪声的相关主题，特别是噪声在无线通信系统中的建模和处理方式。
 涉及的概念包括加性高斯白噪声（AWGN）、复数噪声、信噪比（SNR）、信干噪比（SINR）。
 同时，我们还会介绍在无线通信和软件定义无线电（SDR）中广泛使用的分贝（dB）单位。
@@ -691,7 +694,7 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
  print(f"I 和 Q 的相关系数为 {correlation:.4f}")  # ~ 0
 
 ***************************
-拓展阅读
+噪声与随机变量的拓展阅读
 ***************************
 
 1. Papoulis, A., & Pillai, S. U. (2002). *Probability, Random Variables, and Stochastic Processes*. McGraw-Hill.

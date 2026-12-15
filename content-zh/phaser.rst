@@ -4,6 +4,9 @@
 相控阵开发平台实战
 ####################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 在本章中，我们将学习如何使用 Analog Devices（ADI）推出的 `Phaser 相控阵开发平台 <https://wiki.analog.com/resources/eval/user-guides/circuits-from-the-lab/cn0566>`_ （CN0566，也称 ADALM-PHASER）。
 Phaser 是一款低成本的 8 通道相控阵 SDR，工作频率在 10.25 GHz 左右，主要由一台 PlutoSDR、一块树莓派（Raspberry Pi）和两片 ADAR1000 波束成形器组成。
 我们会先介绍如何配置和校准 Phaser，然后通过几个例子来学习如何使用 Python 进行波束成形。
@@ -275,7 +278,7 @@ HB100 上贴有条形码的那一面是发射信号的一面，所以请在距�
 注意看 0 Hz 附近那个很高的尖峰。旁边还有一个小尖峰，比前者低了大约 40 dB，可以忽略不计。
 上面的时域图画出了两个通道接收到的 IQ 采样点的实部。你手里 HB100 的位置稍有变化，两路信号的相对幅度也会随之发生变化。
 
-波束成形
+使用 Phaser 进行波束成形
 ##############################
 
 接下来，我们来扫描一下相位！

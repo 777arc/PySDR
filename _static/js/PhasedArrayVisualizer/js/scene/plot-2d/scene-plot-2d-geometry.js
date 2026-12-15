@@ -1,4 +1,3 @@
-import {zh} from "../../labels.js";
 import {ScenePlotABC} from "../scene-plot-abc.js"
 /** @import { SceneControlPhasedArray } from "../../index-scenes.js"*/
 /** @import { PhasedArray } from "../../phasedarray/phasedarray.js"*/
@@ -31,8 +30,7 @@ export class ScenePlot2DGeometryABC extends ScenePlotABC{
 			if (i !== null){
 				const geo = this.pa.geometry;
 				const t = callback(i);
-				const pos = `(${geo.x[i].toFixed(2)}, ${geo.y[i].toFixed(2)})`;
-				text = zh ? `阵元 ${i} ${pos}　${t}` : `Element[${i}] ${pos}: ${t}`;
+				text = `Element[${i}] (${geo.x[i].toFixed(2)}, ${geo.y[i].toFixed(2)}): ${t}`
 			}
 			this.canvas.hover_container.innerHTML = text;
 		});
@@ -173,8 +171,7 @@ export class ScenePlot2DGeometryABC extends ScenePlotABC{
 				this.parent.build_queue();
 			});
 			popup.add_note(
-				zh ? '请勾选“启用手动设置”，再输入所需的相位或衰减量。'
-				: 'To override phase/attenuation, select "Enable Override" '
+				'To override phase/attenuation, select "Enable Override" '
 				+ 'and enter the desired value.', 'popup-note');
 			_update();
 			popup.show_from_event(e);
@@ -204,7 +201,7 @@ export class ScenePlot2DGeometryPhase extends ScenePlot2DGeometryABC{
 		if (max === undefined) max = 180;
 		this.min = min;
 		this.max = max;
-		this.install_hover_item((i) => (this.pa.vectorPhase[i]*180/Math.PI).toFixed(2) + (zh ? '°' : ' deg'));
+		this.install_hover_item((i) => `${(this.pa.vectorPhase[i]*180/Math.PI).toFixed(2)} deg`);
 		this._needsRescale = false;
 		this.install_popup('Phase', [{
 			'label': `Manual Phase (deg)`,
@@ -224,7 +221,7 @@ export class ScenePlot2DGeometryPhase extends ScenePlot2DGeometryABC{
 			return {
 				'value': nv,
 				'override': this.pa.vectorPhaseIsManual[i],
-				'current-value': nv + (zh ? '°' : ' deg')
+				'current-value': `${nv} deg`
 			}
 		}, () => { this.pa.clear_all_manual_phase();})
 	}

@@ -1,5 +1,4 @@
 {%- extends "basic/layout.html" %}
-{%- set is_zh = master_doc == 'index-zh' %}
 
 <!-- this block modifies the html titles to use a pipe and edits the title of the root page -->
 {%- set customtitlesuffix = " | "|safe + docstitle|e %}
@@ -17,7 +16,7 @@
 <link rel="stylesheet" href="{{ pathto('_static/custom.css', 1) }}" type="text/css" />
 
 {# Description used for search-engine snippets and social link previews. #}
-{%- set pysdr_description = "PySDR 是一本免费的在线教科书。通过丰富的图表、动画和 Python 代码示例，带你了解无线通信、软件定义无线电（SDR）和数字信号处理（DSP）。" if is_zh else "PySDR is a free online textbook (not a Python library!) that provides a gentle introduction to wireless communications and software-defined radio (SDR) using an abundance of diagrams, animations, and Python code examples." %}
+{%- set pysdr_description = "PySDR is a free online textbook (not a Python library!) that provides a gentle introduction to wireless communications and software-defined radio (SDR) using an abundance of diagrams, animations, and Python code examples." %}
 <meta name="description" content="{{ pysdr_description }}" />
 <meta property="og:title" content="{% if 'no title' in title %}{{ docstitle }}{% else %}{{ title|striptags|e }}{{ customtitlesuffix }}{% endif %}" />
 <meta property="og:description" content="{{ pysdr_description }}" />
@@ -40,16 +39,12 @@
 <div id="topBanner" class="modal">
   <div class="modal-content">
     <div class="modal-header" style="background-color: rgb(255, 240, 129); text-align:center;">
-      <i>🎺 {{ 'Marc 的公告' if is_zh else 'Announcement from Marc' }} 🎺</i>
+      <i>🎺 Announcement from Marc 🎺</i>
       <br>
       <!--
       I'm leading a new education-oriented open-source project called <a target="_blank" href="https://iqengine.org">IQEngine</a>!<br>It's a web-based SDR toolkit for analyzing, processing, and sharing RF recordings.  Checkout out our <a target="_blank" href="https://github.com/IQEngine/IQEngine">GitHub</a> and <a target="_blank" href="https://discord.gg/k7C8kp3b76">Discord</a>
       //-->
-      {% if is_zh %}
-      现在你可以通过 <a target="_blank" href="https://www.patreon.com/pysdr">Patreon 支持 PySDR</a> 了！你的名字会出现在本站每一页的左下角，我也会优先回复你的问题。
-      {% else %}
       PySDR now has a Patreon! <a target="_blank" href="https://www.patreon.com/pysdr">Support the project</a> and have your name added to the textbook on the bottom left of every page, plus get priority when emailing questions!
-      {% endif %}
       <div class="closeButton">
         <span style="font-size:30px; position:absolute; top:0px; right:5px; cursor:pointer; ">&times;</span>
       </div>
@@ -91,17 +86,13 @@
 
   &nbsp;|&nbsp;
 
-  {% for path, flag, name, zh_name in [
-    ('index.html', 'us', 'English', '英语'),
-    ('nl/index-nl.html', 'nl', 'Dutch', '荷兰语'),
-    ('fr/index-fr.html', 'fr', 'French', '法语'),
-    ('ukraine/index-ukraine.html', 'ukrain', 'Ukrainian', '乌克兰语'),
-    ('zh/index-zh.html', 'cn', 'Chinese', '中文'),
-    ('es/index-es.html', 'es', 'Spanish', '西班牙语'),
-    ('ja/index-ja.html', 'ja', 'Japanese', '日语')
-  ] %}
-  <a style="text-decoration:none" href="https://pysdr.org/{{ path }}"><img src="{{ pathto('_static/' ~ flag ~ '.svg', 1) }}" alt="" width="20">{{ zh_name if is_zh else name }}</a>{% if not loop.last %}&nbsp;&nbsp;{% endif %}
-  {% endfor %}
+  <a style="text-decoration:none" href="https://pysdr.org/index.html"><img src="https://pysdr.org/_static/us.svg" alt="English" width="20">English</a>&nbsp;&nbsp;
+  <a style="text-decoration:none" href="https://pysdr.org/nl/index-nl.html"><img src="https://pysdr.org/_static/nl.svg" alt="Dutch" width="20">Dutch</a>&nbsp;&nbsp;
+  <a style="text-decoration:none" href="https://pysdr.org/fr/index-fr.html"><img src="https://pysdr.org/_static/fr.svg" alt="French" width="20">French</a>&nbsp;&nbsp;
+  <a style="text-decoration:none" href="https://pysdr.org/ukraine/index-ukraine.html"><img src="https://pysdr.org/_static/ukrain.svg" alt="Ukrainian" width="20">Ukrainian</a>&nbsp;&nbsp;
+  <a style="text-decoration:none" href="https://pysdr.org/zh/index-zh.html"><img src="https://pysdr.org/_static/cn.svg" alt="Chinese" width="20">Chinese</a>&nbsp;&nbsp;
+  <a style="text-decoration:none" href="https://pysdr.org/es/index-es.html"><img src="https://pysdr.org/_static/es.svg" alt="Spanish" width="20">Spanish</a>&nbsp;&nbsp;
+  <a style="text-decoration:none" href="https://pysdr.org/ja/index-ja.html"><img src="https://pysdr.org/_static/ja.svg" alt="Japanese" width="20">Japanese</a>
 </div>
 {% endblock %}
 
@@ -112,15 +103,15 @@
     <ul>
       {%- if prev %}
         <li>
-          <a target="_blank" style="text-decoration:none;" href="https://github.com/777arc/PySDR/edit/master/{{ pagename }}.rst">✏️{{ '建议修改' if is_zh else 'Suggest an Edit' }}✏️</a>
+          <a target="_blank" style="text-decoration:none;" href="https://github.com/777arc/PySDR/edit/master/{{ pagename }}.rst">✏️Suggest an Edit✏️</a>
           &nbsp;&nbsp;&nbsp;&nbsp;
           &larr;
-          <a href="{{ prev.link|e }}" title="{{ '上一章' if is_zh else 'Previous document' }}">{{ prev.title }}</a>
+          <a href="{{ prev.link|e }}" title="Previous document">{{ prev.title }}</a>
         </li>
       {%- endif %}
       {%- if next %}
         <li>
-          <a href="{{ next.link|e }}" title="{{ '下一章' if is_zh else 'Next document' }}">{{ next.title }}</a>
+          <a href="{{ next.link|e }}" title="Next document">{{ next.title }}</a>
           &rarr;
         </li>
       {%- endif %}
@@ -139,7 +130,7 @@
 {%- block content %}
 {%- if theme_fixed_sidebar|lower == 'true' %}
   <div class="document">
-    {{ sidebar()|replace('aria-label="Main"'|safe, 'aria-label="主导航"'|safe, 1) if is_zh else sidebar() }}
+    {{ sidebar() }}
     {%- block document %}
       <div class="documentwrapper">
       {%- if render_sidebar %}
@@ -187,14 +178,14 @@
       {%- if show_source and has_source and sourcename %}
       {% if show_copyright or show_sphinx %}|{% endif %}
       <a href="{{ pathto('_sources/' + sourcename, true)|e }}"
-          rel="nofollow">{{ '查看本页源码' if is_zh else _('Page source') }}</a>
+          rel="nofollow">{{ _('Page source') }}</a>
       {%- endif %}
     
       <br />
-      {{ 'PySDR 采用以下许可协议' if is_zh else 'PySDR is licensed under' }}
+      PySDR is licensed under
       <a rel="license" href="http://creativecommons.org/licenses/by-nc-sa/4.0/">
         CC BY-NC-SA 4.0
-        <img alt="{{ '知识共享许可协议' if is_zh else 'Creative Commons License' }}" width="40px" src="{{ pathto('_static/cc-by-nc-sa-88x31.png', 1) }}" />
+        <img alt="Creative Commons License" width="40px" src="{{ pathto('_static/cc-by-nc-sa-88x31.png', 1) }}" />
       </a>
   </div>
 

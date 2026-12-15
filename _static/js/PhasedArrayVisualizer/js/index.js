@@ -1,4 +1,3 @@
-import {zh} from "./labels.js";
 import {SceneControlPhasedArray, SceneControlFarfieldDomain, SceneTaperCuts} from "./index-scenes.js";
 import {ScenePlotFarfieldCuts} from "./scene/plot-1d/scene-plot-farfield-cuts.js";
 import {ScenePlotFarfield2D} from "./scene/plot-2d/scene-plot-2d-farfield.js";
@@ -7,7 +6,6 @@ import {SceneParent} from "./scene/scene-abc.js"
 import {SceneTheme} from "./scene/scene-util.js";
 
 document.addEventListener('DOMContentLoaded', () => {
-	if (!document.getElementById('pa-refresh')) return;
 	new SceneTheme();
 	const scene = new PhasedArrayScene('pa');
 	scene.build_queue();
@@ -40,8 +38,7 @@ export class PhasedArrayScene extends SceneParent{
 		this.plot1D.install_scale_control('farfield-1d-scale');
 		this.plotFF.install_scale_control('farfield-2d-scale');
 		this.farfieldControl.add_max_monitor('directivity', (v) => {
-			const peak = (10*Math.log10(v)).toFixed(2);
-			this.find_element('directivity-max').textContent = zh ? `最大方向性系数 ${peak} dBi` : `Directivity: ${peak} dB`;
+			this.find_element('directivity-max').innerHTML = `Directivity: ${(10*Math.log10(v)).toFixed(2)} dB`
 		});
 
 		this.find_element('refresh').addEventListener('click', () => {

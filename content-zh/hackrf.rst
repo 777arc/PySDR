@@ -4,6 +4,9 @@
 Python 玩转 HackRF One
 ########################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 Great Scott Gadgets 推出的 `HackRF One <https://greatscottgadgets.com/hackrf/one/>`_ 是一款基于 USB 2.0 的 SDR，能够在 1 MHz 到 6 GHz 之间进行发射或接收，采样率范围为 2 到 20 MHz。
 它于 2014 年发布，并在这些年里经历了几次小幅改进。
 它是少数能够下探到 1 MHz 的低成本可发射 SDR 之一，因此除了更高频段的玩法之外，也非常适合 HF 应用（例如业余无线电）。

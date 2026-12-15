@@ -2,6 +2,7 @@
 // Expanded by default; the reader can expand/collapse in place without navigating away
 // State is remembered across pages via localStorage.
 (function () {
+  var GROUP_LABEL = 'Specific SDR Hardware';
   var FILES = ['pluto.html', 'usrp.html', 'bladerf.html', 'rtlsdr.html', 'hackrf.html'];
 
   function fileName(url) {
@@ -33,10 +34,6 @@
 
     var firstLi = lis[0];
     var parentUl = firstLi.parentElement;
-    // The Chinese edition also uses lang="en", so check the resolved chapter link.
-    var groupLabel = firstLi.querySelector('a').pathname.includes('/content-zh/')
-      ? 'Python 玩转各款 SDR'
-      : 'Specific SDR Hardware';
 
     // Build the collapsible group header and its (initially empty) child list.
     var groupLi = document.createElement('li');
@@ -46,7 +43,7 @@
     toggle.href = '#';
     toggle.className = 'sdr-group-toggle';
     toggle.setAttribute('role', 'button');
-    toggle.innerHTML = '<span class="sdr-caret"></span>' + groupLabel;
+    toggle.innerHTML = '<span class="sdr-caret"></span>' + GROUP_LABEL;
 
     var childUl = document.createElement('ul');
     childUl.className = 'sdr-group-children';

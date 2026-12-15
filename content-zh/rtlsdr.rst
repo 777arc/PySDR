@@ -4,6 +4,9 @@
 Python 玩转 RTL-SDR
 ######################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 RTL-SDR 是目前为止最便宜的 SDR，价格大约在 30 美元左右，也是非常适合入门的一款 SDR。
 虽然它只能接收、最高只能调谐到约 1.75 GHz，但依然有大量应用场景可以使用它。
 本章中，我们将学习如何配置 RTL-SDR 软件，并使用它的 Python API。

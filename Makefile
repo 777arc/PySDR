@@ -130,10 +130,9 @@ html-ukraine:
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/ukraine/html."
 
-ZH_TITLE = PySDR：使用 Python 玩转 SDR 和 DSP
 .PHONY: html-zh
 html-zh:
-	$(SPHINXBUILD) -b html -D project="$(ZH_TITLE)" -D html_title="$(ZH_TITLE)" -D language=zh_CN -D autosectionlabel_prefix_document=1 -D exclude_patterns=_build,index.rst,content/*,index-fr.rst,content-fr/*,index-nl.rst,content-nl/*,index-ukraine.rst,content-ukraine/*,index-es.rst,content-es/*,index-ja.rst,content-ja/* -D master_doc=index-zh $(EXTENSIONS) . $(BUILDDIR)/zh/
+	$(SPHINXBUILD) -b html -D project="PySDR：使用 Python 玩转 SDR 和 DSP" -D exclude_patterns=_build,index.rst,content/*,index-fr.rst,content-fr/*,index-nl.rst,content-nl/*,index-ukraine.rst,content-ukraine/*,index-es.rst,content-es/*,index-ja.rst,content-ja/* -D master_doc=index-zh $(EXTENSIONS) . $(BUILDDIR)/zh/
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/zh/html."
 

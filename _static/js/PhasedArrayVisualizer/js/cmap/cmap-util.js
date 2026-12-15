@@ -1,4 +1,3 @@
-import {label, zh} from "../labels.js";
 export class ColormapControl{
 	constructor(selector, defaultSelection){
 		this.changed = true;
@@ -8,7 +7,7 @@ export class ColormapControl{
 		this.constructor.Colormaps.forEach((cm) => {
 			const ele = document.createElement('option');
 			ele.value = cm;
-			ele.textContent = zh && cm.endsWith('_r') ? label(cm.slice(0, -2)) + '（反向）' : label(cm);
+			ele.innerHTML = cm;
 			selector.appendChild(ele);
 			if (defaultSelection == cm) ele.selected = true;
 		});

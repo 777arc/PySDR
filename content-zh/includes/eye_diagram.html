@@ -1,0 +1,75 @@
+<div id="eyeApp" lang="zh-CN"></div>
+<script>
+(() => {
+  const app = document.getElementById("eyeApp");
+  const $ = selector => app.querySelector(selector);
+
+  // In reduced-motion mode the app draws its only frame during initialization.
+  // Translate this canvas as soon as it is attached, before the first draw.
+  const append = app.appendChild.bind(app);
+  app.appendChild = root => {
+    const ctx = root.querySelector("#ed-eye").getContext("2d");
+    const drawText = ctx.fillText.bind(ctx);
+    ctx.fillText = (text, ...args) => drawText(text === "sample here" ? "在此采样" : text, ...args);
+    return append(root);
+  };
+  try {
+    eye_diagram_app(app.id);
+  } finally {
+    delete app.appendChild;
+  }
+
+  const [baseband, eye] = app.querySelectorAll(".screen-label .dot");
+  baseband.nextSibling.textContent = "发射端的基带信号";
+  eye.nextSibling.textContent = "眼图（波形叠加）";
+  $("#ed-m-height").previousElementSibling.textContent = "眼高";
+  $("#ed-m-width").previousElementSibling.textContent = "眼宽（1 UI 为一个符号周期）";
+  $(".panel h2").textContent = "信道与显示设置";
+  $("#ed-reset").textContent = "重置";
+
+  function group(selector, label, hint) {
+    const buttons = $(selector);
+    buttons.setAttribute("aria-label", label);
+    buttons.nextElementSibling.textContent = hint;
+  }
+  group("#ed-levels", "调制方式",
+    "BPSK 用 2 个电平表示 0 和 1，每个符号携带 1 比特。4-ASK 则使用 4 个电平，每个符号携带 2 比特。这时你会看到上下排列的三只眼睛，每只眼睛的高度只有原来的 1/3 左右，因而需要更高的信噪比。");
+  group("#ed-shape", "脉冲整形滤波器",
+    "使用升余弦滤波器时，在理想的采样时刻没有符号间干扰（ISI）。换成根升余弦滤波器后呢？我们还得在接收端再用一个与之匹配的滤波器。");
+  group("#ed-view", "眼图的显示方式",
+    "你可以将波形一条条地叠加起来，也可以用颜色表示波形经过各点的次数。试试切换到热力图，越接近红色的地方，经过的波形就越多。");
+  $('[data-shape="rc"]').textContent = "升余弦（RC）";
+  $('[data-shape="rrc"]').textContent = "根升余弦（RRC）";
+  $('[data-view="lines"]').textContent = "曲线";
+  $('[data-view="heat"]').textContent = "热力图";
+
+  function slider(selector, label, hint) {
+    const control = $(selector).closest(".ctrl");
+    control.querySelector("label").textContent = label;
+    control.querySelector(".hint").innerHTML = hint;
+  }
+  slider("#ed-rolloff", "滚降因子 β",
+    "基带信号的单边带宽为 (1 + β)R<sub>S</sub>/2。β 越小，信号占用的带宽就越窄，但时域中的振铃也就越明显。");
+  slider("#ed-snr", "信噪比（SNR）",
+    "试着降低信噪比，看看高斯噪声是如何使曲线变粗、眼高变小的。");
+  slider("#ed-jitter", "定时抖动",
+    "比如，5% 表示时钟抖动的均方根值为一个符号周期的 5%。试着增大抖动，你会发现曲线的交叉点散开了，眼睛也变窄了。");
+  slider("#ed-persist", "余辉时间",
+    "就像示波器上的余辉一样，余辉时间越长，之前画出的波形消失得就越慢。");
+
+  // The shared app updates these labels on interaction, including reset.
+  const run = $("#ed-run");
+  const duration = $("#ed-persist-v");
+  const durations = { Short: "短", Medium: "中", Long: "长", "Very long": "很长" };
+  function updateRun() {
+    run.textContent = run.getAttribute("aria-pressed") === "true" ? "暂停" : "继续";
+  }
+  function updateDuration() {
+    duration.textContent = durations[duration.textContent] ?? duration.textContent;
+  }
+  run.addEventListener("click", updateRun);
+  $("#ed-persist").addEventListener("input", updateDuration);
+  updateRun();
+  updateDuration();
+})();
+</script>

@@ -1,6 +1,9 @@
 .. title:: 首页
 
 .. raw:: html
+   :file: content-zh/includes/navigation.html
+
+.. raw:: html
    :file: _templates/homepage_zh.html
 
 .. raw:: html

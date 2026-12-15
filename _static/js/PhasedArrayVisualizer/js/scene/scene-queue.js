@@ -1,4 +1,3 @@
-import {label} from "../labels.js";
 /**
  * Queue iterator object.
  *
@@ -78,7 +77,7 @@ export class SceneQueue{
 	log(string, toConsole){
 		if (string !== undefined){
 			if (toConsole !== false) console.log(string)
-			this.status.innerHTML = label(string);
+			this.status.innerHTML = string;
 		}
 	}
 	process_queue(){

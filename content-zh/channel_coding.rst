@@ -211,7 +211,7 @@ QPSK 每个符号携带 2 比特的信息，而 16-QAM 每个符号携带 4 比�
 
 如果你在其他地方看到的香农极限图有所不同，可能是它们使用了“每比特能量”或 :math:`E_b/N_0` 作为横坐标，这只是另一种表示 SNR 的方式。
 
-当信噪比相当高（例如，10 dB 或更高）时，香农极限可以简化为 :math:`log_2 \left( \mathrm{SNR} \right)` ，这大约等于 :math:`\mathrm{SNR_{dB}}/3` （解释在 `这里 <https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem#Bandwidth-limited_case>`_ ）。 
+当信噪比相当高（例如，10 dB 或更高）时，香农极限可以简化为 :math:`log_2 \left( \mathrm{SNR} \right)` ，这大约等于 :math:`\mathrm{SNR_{dB}}/3` （解释在 `这里 <https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem#Bandwidth-limited_case>`__ ）。
 例如，在 24 dB 的信噪比下，每赫兹每秒可以传输 8 比特，所以如果你有 1 MHz 的带宽，那就是 8 Mbps。
 你可能会想，“这只是理论上的极限”，但现代通信技术已经非常接近这个极限，因此至少它可以给你一个大致的概念。 
 你也可以把这个数字减半，以考虑数据包/帧开销和非理想的 MCS。
@@ -232,7 +232,7 @@ QPSK 每个符号携带 2 比特的信息，而 16-QAM 每个符号携带 4 比�
    :align: center
    :alt: 证明香农极限时用到的一些数学公式。
 
-更多信息可以参考 `这里 <https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem>`_.
+更多信息可以参考 `这里 <https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem>`__.
 
 ***************************
 当前最先进的编码技术

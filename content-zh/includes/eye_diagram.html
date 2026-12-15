@@ -8,7 +8,8 @@
   // Translate this canvas as soon as it is attached, before the first draw.
   const append = app.appendChild.bind(app);
   app.appendChild = root => {
-    const ctx = root.querySelector("#ed-eye").getContext("2d");
+    const ctx = root.querySelector?.("#ed-eye")?.getContext("2d");
+    if (!ctx) return append(root);
     const drawText = ctx.fillText.bind(ctx);
     ctx.fillText = (text, ...args) => drawText(text === "sample here" ? "在此采样" : text, ...args);
     return append(root);

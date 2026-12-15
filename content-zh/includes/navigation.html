@@ -12,7 +12,10 @@
 // Included only by the Chinese pages. Let the theme build the sidebar first.
 document.documentElement.lang = "zh-CN";
 document.addEventListener("DOMContentLoaded", () => {
-  const root = document.documentElement.dataset.content_root || "./";
+  // Sphinx 4 stores this on the options script, newer releases on <html>.
+  const root = document.documentElement.dataset.content_root
+    || document.getElementById("documentation_options")?.dataset.url_root
+    || "./";
   const title = document.querySelector(".sphinxsidebar .logo-name")?.textContent;
   if (title) document.title = document.title.replace(/PySDR: A Guide to SDR and DSP using Python$/, title);
 

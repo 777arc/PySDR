@@ -31,22 +31,6 @@
 #popup-overlay ~ .popup .popup-note { font-size: .85em; }
 </style>
 
-<script type="module">
-  import { SceneTaperCuts } from "../_static/js/PhasedArrayVisualizer/js/index-scenes.js";
-  import { Bohman } from "../_static/js/PhasedArrayVisualizer/js/phasedarray/tapers.js";
-
-  // The simulator uses the title as its URL key. Disambiguate the two
-  // windows on this page before the controls are built on DOMContentLoaded.
-  if (Bohman.title === "Parzen Cosine") Bohman.title = "Bohman";
-
-  // A reset or change can request a redraw before the new windows exist.
-  // Limit the guard to the taper plot in this document.
-  const draw = SceneTaperCuts.prototype.draw;
-  SceneTaperCuts.prototype.draw = function () {
-    const controls = this.arrayScene?.taperControl;
-    if (controls?.xControl.activeTaper && controls.yControl.activeTaper) draw.call(this);
-  };
-</script>
 <script>
 (() => {
   const labels = {
@@ -214,20 +198,27 @@
       .replace(/ deg$/, '°');
   }
 
-  // The visualizer saves and restores option.innerHTML in the URL. Keep both
-  // the text and the value in English, using only the label for display.
-  function translateOption(option) {
-    const name = option.value;
-    if (name.endsWith('_r')) {
-      option.label = label(name.slice(0, -2)) + '（反向）';
-    } else {
-      option.label = label(name);
-    }
-  }
+  const app = document.getElementById('pa-zh');
+  const axes = [...app.querySelectorAll('.legend-item[data-axis]')].map(item => [item, item.dataset.axis]);
+  app.addEventListener('change', ({ target }) => {
+    if (!target.closest('#pa-taper-x-group, #pa-taper-y-group')) return;
+    // Stop the legend requesting samples while the windows are being rebuilt.
+    for (const [item] of axes) delete item.dataset.axis;
+
+    // The two windows share a name upstream. Give the second option its
+    // own URL key before the simulator processes the initial selection.
+    const bohman = target.querySelectorAll('option[value="Parzen Cosine"]')[1];
+    if (!bohman) return;
+    bohman.value = bohman.firstChild.data = 'Bohman';
+    const key = target.id.replace(/^pa-/, '');
+    if (new URLSearchParams(location.search).get(key) === 'Bohman') bohman.selected = true;
+  }, true);
 
   function translate(node) {
     if (node instanceof HTMLOptionElement) {
-      translateOption(node);
+      // Keep URL keys in English and translate only the visible labels.
+      const name = node.value;
+      node.label = name.endsWith('_r') ? label(name.slice(0, -2)) + '（反向）' : label(name);
     } else if (node.nodeType === Node.TEXT_NODE) {
       node.data = displayText(node.data);
     } else {
@@ -241,6 +232,10 @@
   const observer = new MutationObserver(records => {
     for (const record of records) {
       for (const node of record.addedNodes) {
+        if (record.target.id === 'pa-status' &&
+            (node.data === 'Calculating X taper...' || node.data === 'Calculating taper...')) {
+          for (const [item, axis] of axes) item.dataset.axis = axis;
+        }
         if (record.target === document.body) {
           if (!node.matches?.('#popup-overlay ~ .popup')) continue;
           observer.observe(node, changes);
@@ -249,7 +244,7 @@
       }
     }
   });
-  observer.observe(document.getElementById('pa-zh'), changes);
+  observer.observe(app, changes);
   observer.observe(document.body, {childList: true});
 
   // Axis titles are drawn on these two canvases, outside the DOM.

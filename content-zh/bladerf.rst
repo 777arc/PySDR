@@ -30,10 +30,10 @@ bladeRF 2.0 的方框图如下所示：
    :alt: bladeRF 2.0 方框图
 
 FPGA 负责控制 RFIC、执行数字滤波、将数据打包后通过 USB 传输（以及其他一些工作）。
-FPGA 镜像的 `源代码 <https://github.com/Nuand/bladeRF/tree/master/hdl>`_ 使用 VHDL 编写，如果你想编译自定义镜像，则需要使用免费的 Quartus Prime Lite 设计软件。
+FPGA 镜像的 `源代码 <https://github.com/Nuand/bladeRF/tree/master/hdl>`__ 使用 VHDL 编写，如果你想编译自定义镜像，则需要使用免费的 Quartus Prime Lite 设计软件。
 预编译镜像可以在 `这里 <https://www.nuand.com/fpga_images/>`_ 获取。
 
-Cypress FX3 固件的 `源代码 <https://github.com/Nuand/bladeRF/tree/master/fx3_firmware>`_ 也是开源的，其中包含以下功能代码：
+Cypress FX3 固件的 `源代码 <https://github.com/Nuand/bladeRF/tree/master/fx3_firmware>`__ 也是开源的，其中包含以下功能代码：
 
 1. 加载 FPGA 镜像
 2. 通过 USB 3.0 在 FPGA 与主机之间传输 IQ 采样点

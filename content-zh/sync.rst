@@ -7,6 +7,9 @@
 .. raw:: html
    :file: includes/navigation.html
 
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 在本章中，我们将学习如何对接收到的无线信号进行定时同步和频率同步。
 具体而言，我们需要校正载波频率偏移（Carrier Frequency Offset，后文简称频偏），确定每个符号的采样时刻以及每一帧的起始位置。
 我们将使用 Python 来实现 Mueller and Muller 时钟恢复算法和科斯塔斯环（Costas Loop）。
@@ -745,21 +748,13 @@
 
 到这里，定时同步、频率粗同步和频率细同步我们都已经亲手实现过一遍了。接下来看看，使用 GNU Radio 自带的模块如何完成这些工作。
 
-下面这个交互式的 GNU Radio 流图让 BPSK 信号通过一个可以调整噪声大小、频偏和定时偏差的信道，然后 `先使用 Polyphase Clock Sync 模块进行定时同步，再使用科斯塔斯环进行频率和相位同步 <https://gnuradioworld.com/examples/digital/synchronization-bpsk-recovery/>`_ 。
+下面这个交互式的 GNU Radio 流图让 BPSK 信号通过一个可以调整噪声大小、频偏和定时偏差的信道，然后先使用 Polyphase Clock Sync 模块进行定时同步，再使用科斯塔斯环进行频率和相位同步。
 三幅星座图分别对应刚接收到的信号、完成时钟恢复后的信号和完全同步后的信号。
 你可以先把几个参数都调小一些，看看顺利锁定时星座图是什么样的。然后慢慢调大频偏，看看调到多大的时候科斯塔斯环就跟不上了，星座点又开始转起圈来。
 
-.. raw:: html
+.. container:: grw-example
 
-   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
-   <iframe
-             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=digital/synchronization_bpsk_recovery"
-             title="PySDR：BPSK 信号的定时同步和频率同步"
-             loading="lazy"
-             allow="cross-origin-isolated; fullscreen"
-             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
-           ></iframe>
-   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
+   在 GNU Radio World 中打开 `BPSK 信号的定时同步和频率同步 <https://gnuradioworld.com/examples/digital/synchronization-bpsk-recovery/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 ***************************
 帧同步

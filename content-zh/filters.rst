@@ -7,6 +7,9 @@
 .. raw:: html
    :file: includes/navigation.html
 
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 在本章中，我们将学习使用 Python 实现数字滤波器（Digital Filter）。
 本章将涵盖不同类别的滤波器（FIR/IIR, 低通/高通/带通/带阻）的设计和实现。
 最后，我们将介绍脉冲整形（Pulse Shaping），并在之后的 :ref:`pulse-shaping-chapter` 章节中进一步探讨。
@@ -149,22 +152,14 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 通常我们会使用设计工具设计一个滤波器，然后查看它输出了多少抽头，如果太多（例如，超过 100 个），我们会增加过渡带宽。
 当然，具体的取舍取决于应用场景和运行滤波器的硬件。
 
-你可以直接在浏览器中运行下面这个 `交互式的 GNU Radio 流图 <https://gnuradioworld.com/examples/filter/filters-lowpass-interference/>`_ ，重现刚才的例子。
+你可以直接在浏览器中运行下面这个交互式的 GNU Radio 流图，重现刚才的例子。
 我们感兴趣的信号以 0 Hz 为中心，干扰信号位于 10 kHz 处。我们将这两个信号连同背景噪声一起送入低通滤波器，并用两个滑块分别调整截止频率和过渡带宽。
 试着将截止频率调到 10 kHz 以下，看看干扰信号的功率是如何降到原来的噪声基底以下的。
 接下来，慢慢减小过渡带宽，同时留意滑块旁显示的抽头数。这下你就能看到刚才所说的取舍了。过渡带越窄，滤波器的频率响应就越陡峭，所需的抽头数也就越多。
 
-.. raw:: html
+.. container:: grw-example
 
-   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
-   <iframe
-             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=filter/filters_lowpass_interference"
-             title="PySDR：使用低通滤波器滤除干扰信号"
-             loading="lazy"
-             allow="cross-origin-isolated; fullscreen"
-             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
-           ></iframe>
-   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
+   在 GNU Radio World 中打开 `使用低通滤波器滤除干扰信号 <https://gnuradioworld.com/examples/filter/filters-lowpass-interference/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 在上面的滤波示例中，我们使用了 3 kHz 的截止频率和 1 kHz 的过渡带宽（仅通过截图其实不容易看出来）。最终的滤波器有 77 个抽头。
 

@@ -7,6 +7,9 @@
 .. raw:: html
    :file: includes/navigation.html
 
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 在本章中我们将介绍脉冲整形（Pulse Shaping），符号间干扰（Inter-Symbol-Interference, ISI），匹配滤波器（Matched Filter）和升余弦滤波器（Raised-Cosine Filter）。
 最后我们将使用 Python 为 BPSK 符号添加脉冲整形。
 你可以把本章节视为滤波器章节的后续章节，在此我们将深入讨论脉冲整形。
@@ -272,22 +275,14 @@ Python 练习
 
 请记住，时域图中没有显示 Q 值，因为它们近似为零，所以 IQ 图仅在水平方向上展开。
 
-如果你想自己动手试试，可以使用下面这个交互式的 GNU Radio 流图。它会生成一个 `经过 RRC 脉冲整形的 BPSK 信号 <https://gnuradioworld.com/examples/filter/pulse-shaping-rrc-eye/>`_ ，让它依次通过一个有噪声的信道和一个匹配滤波器，然后对它进行采样。
+如果你想自己动手试试，可以使用下面这个交互式的 GNU Radio 流图。它会生成一个经过 RRC 脉冲整形的 BPSK 信号，让它依次通过一个有噪声的信道和一个匹配滤波器，然后对它进行采样。
 你可以通过滑块来调整采样时刻（以采样点为单位）。
 先将滑块保持在 0，此时星座图上的点会紧紧地聚成两簇。现在让采样时刻慢慢偏离脉冲的峰值，看看这些点是如何向原点靠拢的。是不是和上面几幅图一样？
 你还可以调整滚降因子，看看 β 是如何同时影响信号占用的带宽和眼图（我们下一节要讨论的内容）的。
 
-.. raw:: html
+.. container:: grw-example
 
-   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
-   <iframe
-             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=filter/pulse_shaping_rrc_eye"
-             title="PySDR：RRC 脉冲整形、眼图与采样时刻"
-             loading="lazy"
-             allow="cross-origin-isolated; fullscreen"
-             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
-           ></iframe>
-   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
+   在 GNU Radio World 中打开 `RRC 脉冲整形、眼图与采样时刻 <https://gnuradioworld.com/examples/filter/pulse-shaping-rrc-eye/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 **********************************
 眼图

@@ -7,6 +7,9 @@ IQ 采样
 .. raw:: html
    :file: includes/navigation.html
 
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 在本章中，我们将介绍 IQ 采样（也称复数采样或正交采样）。
 我们还将涉及奈奎斯特采样（Nyquist Sampling）、复数、射频载波（RF Carriers）、
 下变频（Downconversion）、以及功率谱密度（Power Spectral Density）等概念。
@@ -109,23 +112,15 @@ SDR 设备以及大多数接收机都会在采样之前滤掉超过 :math:`Fs/2`
 不过，SDR 中的抗混叠滤波器并不能一下子从通带过渡到阻带，中间还需要留出一小段过渡带。
 因此，我们通常只把采样率所覆盖的频谱中间的 4/5 当作可用带宽。这就是所谓的 “Sean 的 4/5 法则”。
 
-如果你想自己制造一点混叠，可以试试下面这个直接在浏览器中运行的 `GNU Radio 流图 <https://gnuradioworld.com/examples/analog/sampling-aliasing/>`__ 。
+如果你想自己制造一点混叠，可以试试下面这个 GNU Radio 流图。
 我们以 100 kHz 的采样率对一个余弦波进行采样，因此奈奎斯特频率（采样率的一半）是 50 kHz。
-点击运行，然后拖动滑块，慢慢调高余弦波的频率。
+运行流图后，拖动滑块，慢慢调高余弦波的频率。
 在 50 kHz 以下，频谱图中的峰值会像你预想的那样向右移动。可是，一旦超过了 50 kHz，它怎么又掉头往左走了呢？
 再看看时域图，将这些采样点连起来，你得到的竟然是一个频率更低的正弦波。这不就是上面几幅图中用红色虚线画出来的那个 “错误” 的信号吗？
 
-.. raw:: html
+.. container:: grw-example
 
-   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
-   <iframe
-             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=analog/sampling_aliasing"
-             title="PySDR：奈奎斯特采样和混叠"
-             loading="lazy"
-             allow="cross-origin-isolated; fullscreen"
-             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
-           ></iframe>
-   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
+   在 GNU Radio World 中打开 `奈奎斯特采样和混叠 <https://gnuradioworld.com/examples/analog/sampling-aliasing/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 *************************
 正交采样
@@ -495,22 +490,14 @@ LO 泄漏是通过频率组合产生的额外能量，但是消除这种额外�
 本小节关于直流偏移的讨论很好地体现了本书与其他教材的侧重点不同。
 一般的 DSP 教材虽然会讨论采样，但往往不会提及直流偏移这样的真实问题，尽管它们在实践中很常见。
 
-下面这个 `GNU Radio 流图 <https://gnuradioworld.com/examples/filter/sampling-dc-spike-offset-tuning/>`__ 模拟了刚才讨论的整个过程。为了让它能在浏览器中流畅地运行，我们将上面例子中 20 MHz 的采样率降到了 1 MHz。
+下面这个 GNU Radio 流图模拟了刚才讨论的整个过程。为了让它能在浏览器中流畅地运行，我们将上面例子中 20 MHz 的采样率降到了 1 MHz。
 上面那幅频谱图是 SDR 直接给我们的结果。注意本振频率处那个很大的直流峰值，我们真正想要的信号在它旁边。
 下面那幅频谱图是经过频移和滤波之后的结果。这时我们想要的信号已经移到了正中间，直流峰值也不见了！
 试着拖动滑块，将直流偏置调到 0，看看如果接收机没有本振泄漏，频谱图会是什么样子。
 
-.. raw:: html
+.. container:: grw-example
 
-   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
-   <iframe
-             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=filter/sampling_dc_spike_offset_tuning"
-             title="PySDR：直流峰值和偏移调节"
-             loading="lazy"
-             allow="cross-origin-isolated; fullscreen"
-             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
-           ></iframe>
-   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
+   在 GNU Radio World 中打开 `直流峰值和偏移调节 <https://gnuradioworld.com/examples/filter/sampling-dc-spike-offset-tuning/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 ****************************
 使用 SDR 采样

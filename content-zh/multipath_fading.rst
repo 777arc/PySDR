@@ -7,6 +7,9 @@
 .. raw:: html
    :file: includes/navigation.html
 
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 在本章中，我们将学习多径（Multipath），它指的是信号从发射端 “经由两条或更多路径” 传播到接收端。
 这种现象才是真实场景中多见的，而我们之前所讨论的 “AWGN 信道” 只是一种简单地将信号加到噪声上的模型，基本上只适用于有线通信和一些卫星通信系统。
 
@@ -84,21 +87,13 @@
    :align: center
    :alt: 频率选择性衰落的频谱图（又称瀑布图）示例，可以看到深衰落导致的空洞。
    
-你可以通过下面这个 GNU Radio 流图来观察 `频率选择性衰落 <https://gnuradioworld.com/examples/channels/multipath-fading-flat-vs-selective/>`_ 。
+你可以通过下面这个 GNU Radio 流图来观察频率选择性衰落。
 让一个宽带信号通过一个有三条传播路径的信道。注意看，频谱上出现了好几个凹陷，而且这些凹陷还会随着信道的变化来回移动。这就是我们刚才所说的频率选择性衰落。
 试着拖动滑块，增大多普勒频移（相当于让发射机和接收机的相对运动速度变快），看看这些凹陷是不是也移动得更快了？
 
-.. raw:: html
+.. container:: grw-example
 
-   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
-   <iframe
-             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=channels/multipath_fading_flat_vs_selective"
-             title="PySDR：平坦衰落与频率选择性衰落"
-             loading="lazy"
-             allow="cross-origin-isolated; fullscreen"
-             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
-           ></iframe>
-   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
+   在 GNU Radio World 中打开 `平坦衰落与频率选择性衰落 <https://gnuradioworld.com/examples/channels/multipath-fading-flat-vs-selective/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 ********************************
 模拟瑞利衰落

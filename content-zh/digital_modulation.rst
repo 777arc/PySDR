@@ -7,6 +7,9 @@
 .. raw:: html
    :file: includes/navigation.html
 
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 在本章中，我们将学习使用数字调制（Digital Modulation）和无线符号（Wireless Symbols）去 *实际传输数据* ！
 我们将使用 ASK、PSK、QAM、FSK 等调制方案去设计一些能传达 “信息” 的无线信号，例如 1 和 0。
 我们还将讨论 IQ 图和星座图（Constellation），并以一个 Python 示例收尾本章。
@@ -281,23 +284,15 @@ QAM 的星座图通常看起来像这样：
 但是偶尔当存在特定的数据包结构或者符号序列需要阐明时，我们也会展示时域信号。
 
 现在我们可以把刚才学习的几种调制方案放在一起比较一下。
-下面这个交互式的 GNU Radio 流图使用 `BPSK、QPSK 和 16-QAM <https://gnuradioworld.com/examples/digital/digital-modulation-constellations/>`_ 分别对同一串随机比特进行调制，让三路信号通过相同的噪声信道，然后同时绘制出它们的星座图。
+下面这个交互式的 GNU Radio 流图分别使用 BPSK、QPSK 和 16-QAM 对同一串随机比特进行调制，让三路信号通过相同的噪声信道，然后同时绘制出它们的星座图。
 
 先将噪声调到接近 0，再慢慢增大噪声。你最先分不清的是哪幅星座图上的点呢？
 16-QAM 的每个符号虽说可以携带 4 比特的信息，但星座图上的点也挤得更紧了。因此，接收机需要更高的信噪比才能将它们区分开来。
 再看看最下面的频谱图，这三种信号占用的带宽竟然是一样的！这是因为它们使用了相同的符号速率和脉冲整形滤波器。
 
-.. raw:: html
+.. container:: grw-example
 
-   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
-   <iframe
-             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=digital/digital_modulation_constellations"
-             title="PySDR：BPSK、QPSK 和 16-QAM 的星座图对比"
-             loading="lazy"
-             allow="cross-origin-isolated; fullscreen"
-             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
-           ></iframe>
-   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
+   在 GNU Radio World 中打开 `BPSK、QPSK 和 16-QAM 的星座图对比 <https://gnuradioworld.com/examples/digital/digital-modulation-constellations/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 ***************
 频移键控（FSK）
@@ -335,21 +330,13 @@ IQ 图无法展示不同的频率，它们展示的是幅度和相位。
    :alt: 2FSK 的时域示例图。
 
 那么，有没有一种办法能让我们一眼就看出发射机在什么时刻使用了哪个频率呢？还记得我们在 :ref:`freq-domain-chapter` 章节中学过的瀑布图吗？
-在下面这个 `4-FSK 的例子 <https://gnuradioworld.com/examples/digital/digital-modulation-fsk/>`_ 中，我们每秒向调频器送入 2000 个符号，每个符号有 4 种可能的取值。你可以通过滑块来调整频率间隔。
+在下面这个 4-FSK 的例子中，我们每秒向调频器送入 2000 个符号，每个符号有 4 种可能的取值。你可以通过滑块来调整频率间隔。
 注意看瀑布图，你可以很清楚地看到信号在 4 个频率之间跳来跳去，这一点在 IQ 图和时域图中都很难看出来。
 现在试着慢慢减小 :math:`\Delta f` ，看看这 4 个频率上的信号是如何逐渐重叠，最后连成一片的。到了这个时候，接收机也就分辨不出发射机用的是哪个频率了。
 
-.. raw:: html
+.. container:: grw-example
 
-   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
-   <iframe
-             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=digital/digital_modulation_fsk"
-             title="PySDR：4-FSK 和频率间隔"
-             loading="lazy"
-             allow="cross-origin-isolated; fullscreen"
-             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
-           ></iframe>
-   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
+   在 GNU Radio World 中打开 `4-FSK 和频率间隔 <https://gnuradioworld.com/examples/digital/digital-modulation-fsk/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 另外，需要注意的是，FM 广播使用的是频率调制（Frequency Modulation，FM），这种调制方法可以当作是 FSK 的模拟信号版本。
 不同于 FSK 中不同符号所使用的离散频率，FM 广播使用连续的音频信号来调制载波频率。

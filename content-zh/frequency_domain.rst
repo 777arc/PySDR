@@ -7,6 +7,9 @@
 .. raw:: html
    :file: includes/navigation.html
 
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 在本章中，我们将学习频率域（Frequency Domain， 后文简称 **频域** ）、傅里叶级数、傅里叶变换、傅里叶性质、快速傅里叶变换（FFT）、窗函数处理（Windowing）和时频谱/瀑布图（Spectrogram/Waterfall），
 同时还将学习 Python 实例分析。
 
@@ -545,25 +548,17 @@ FFT 函数的行为有点像将输入从时域上压扁然后吐出一个频域�
 Hamming 窗、Hanning 窗、Blackman 窗和 Kaiser 窗之间的区别与完全不使用窗函数的代价相比是非常小的，
 因为它们都在两侧逐渐趋于零，都解决了最主要的问题。
 
-如果你想亲眼看看什么是频谱泄漏（Spectral Leakage），可以试试下面这个 GNU Radio 流图。有了 `GNU Radio World <https://gnuradioworld.com/examples/analog/frequency-domain-windowing/>`_ ，我们就可以直接在浏览器中运行它了。
+如果你想亲眼看看什么是频谱泄漏（Spectral Leakage），可以试试下面这个 GNU Radio 流图。有了 GNU Radio World，我们就可以直接在浏览器中运行它了。
 它会生成两个频率非常接近的正弦波，其中一个比另一个弱了大约 50 dB，然后将它们的频谱画出来。
 
-点击运行，你能找到那个较弱的信号吗？怎么只有一个峰值呢？
+运行流图后，你能找到那个较弱的信号吗？怎么只有一个峰值呢？
 回忆一下，我们现在还没有加窗（也就相当于使用了矩形窗），较强的信号发生了频谱泄漏，把旁边那个较弱的信号给淹没了。
 在流图运行的过程中，用鼠标中键点击频谱图，将 “FFT Window” 设置为 Blackman，看看那个较弱的信号是不是一下子就冒出来了？
 你还可以试试其他的窗函数，或者改变 FFT 窗口的大小，看看会发生什么。
 
-.. raw:: html
+.. container:: grw-example
 
-   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
-   <iframe
-             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=analog/frequency_domain_windowing"
-             title="PySDR：窗函数、FFT 窗口大小和瀑布图"
-             loading="lazy"
-             allow="cross-origin-isolated; fullscreen"
-             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
-           ></iframe>
-   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
+   在 GNU Radio World 中打开 `窗函数、FFT 窗口大小和瀑布图 <https://gnuradioworld.com/examples/analog/frequency-domain-windowing/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 *********************************
 FFT 窗口大小设置

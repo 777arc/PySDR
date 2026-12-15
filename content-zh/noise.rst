@@ -7,6 +7,9 @@
 .. raw:: html
    :file: includes/navigation.html
 
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 本章将详细讨论噪声的相关主题，特别是噪声在无线通信系统中的建模和处理方式。
 涉及的概念包括加性高斯白噪声（AWGN）、复数噪声、信噪比（SNR）、信干噪比（SINR）。
 同时，我们还会介绍在无线通信和软件定义无线电（SDR）中广泛使用的分贝（dB）单位。
@@ -206,23 +209,13 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
 再看看直方图，样本的分布是不是我们熟悉的钟形曲线？
 流图中还叠加了一个幅度可调的单音信号。你可以分别调整信号和噪声的幅度，直观地感受一下信噪比（SNR）的变化。
 
-.. raw:: html
+.. container:: grw-example
 
-   <!-- ════════ GNU RADIO WORLD EMBED ════════ -->
-   <iframe
-             src="https://gnuradioworld.com/?embed=1&zoom=60%#example=analog/noise_awgn_psd"
-             title="PySDR：加性高斯白噪声的时域波形、频谱和概率分布"
-             loading="lazy"
-             allow="cross-origin-isolated; fullscreen"
-             style="display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;"
-           ></iframe>
-   <!-- ════════ /GNU RADIO WORLD EMBED ════════ -->
+   在 GNU Radio World 中打开 `加性高斯白噪声的时域波形、频谱和概率分布 <https://gnuradioworld.com/examples/analog/noise-awgn-psd/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 回到前面的 Python 示例。只需对 FFT 的输出取对数并进行平均，你就可以复现上文来自 GNU Radio 的那张平坦的 PSD 图像。
 我们在 Python 中生成并进行 FFT 的是实信号。任何实信号的频谱在正负频率处都是共轭对称的，所以我们只保留了 FFT 输出中对应正频率的部分（后半部分）。
 你可能会问，为什么？难道不能生成复数噪声吗？诶，别急，马上见分晓。
-
-关于这个 GNU Radio World 示例的更多细节，可以参考 `这里 <https://gnuradioworld.com/examples/analog/noise-awgn-psd/>`_ 。
 
 *************************
 复数噪声

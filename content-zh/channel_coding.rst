@@ -4,8 +4,11 @@
 信道编码
 #####################
 
+.. raw:: html
+   :file: includes/navigation.html
 
-在本章中，我们介绍信道编码（Channel Coding）的基础知识，包含前向纠错（Forwad Error Correction，FEC）、香农极限（Shannon Limit）、汉明码（Hamming Code）、涡轮码（Turbo Code）和低密度奇偶校验码（LDPC Code）等。
+
+在本章中，我们介绍信道编码（Channel Coding）的基础知识，包含前向纠错（Forward Error Correction，FEC）、香农极限（Shannon Limit）、汉明码（Hamming Code）、涡轮码（Turbo Code）和低密度奇偶校验码（LDPC Code）等。
 信道编码是无线通信中的一个巨大领域，是“信息论”的一个分支，信息论研究信息的量化、存储和传输。
 
 
@@ -17,7 +20,7 @@
 信道编码的目的是在接收端检测以及 **纠正** 错误。
 带有差错允许的编码可以让我们在更高阶的调制方案下进行传输而不断链。
 以下星座图是一个很好的可视化案例，显示在相同噪声下的 QPSK（左）和 16-QAM（右）调制。
-QPSK 每个符号编码 2 bits 的信息，而 16-QAM 每个符号编码 4 bits（传输数据率是 QPSK 的两倍）。
+QPSK 每个符号携带 2 比特的信息，而 16-QAM 每个符号携带 4 比特（传输数据率是 QPSK 的两倍）。
 如果我们把接收到的 QPSK 信号可视化在星座图中，当且仅当符号没有越过符号决策边界、或 x 轴 y 轴时，符号才能被正确解码。
 对于 16-QAM 而言，其簇与簇之间间隙更小，更容易重叠，因此符号解码更容易出错。
 
@@ -25,17 +28,17 @@ QPSK 每个符号编码 2 bits 的信息，而 16-QAM 每个符号编码 4 bits�
 .. image:: ../_images/qpsk_vs_16qam.png
    :scale: 90 % 
    :align: center
-   :alt: Comparing noisy QPSK and 16QAM to demonstrate why forward error correction, a.k.a. channel coding, is needed
+   :alt: 相同噪声下 QPSK 和 16-QAM 的星座图对比，说明了为什么我们需要前向纠错（FEC）。
 
 使用 CRC 时，我们只能检测错误，而不能纠正错误，因此出错后只能重传。
 信道编码的目的是通过多传输一些精心设计的 **冗余** 信息，让接收端能够纠正错误。
 
 在上文中，我们讨论了为何需要信道编码，接下来我们看看信道编码在发射-接收链路中的位置：
 
-.. image:: ../_images/tx_rx_chain.svg
+.. image:: images/tx_rx_chain_zh.svg
    :align: center 
-   :target: ../_images/tx_rx_chain.svg
-   :alt: The wireless communications transmit receive chain showing both sides of a transceiver
+   :target: ../_images/tx_rx_chain_zh.svg
+   :alt: 无线通信系统中的发射和接收链路。
 
 
 在发射-接收链路中有多步编码过程。
@@ -75,7 +78,7 @@ QPSK 每个符号编码 2 bits 的信息，而 16-QAM 每个符号编码 4 bits�
 
 - 300 比特被发送
 - 仅 100 比特表示信息
-- Code-rate = 100/300 = 1/3
+- 编码率 = 100/300 = 1/3
 
 纠错码的编码率将始终小于 1。它代表了冗余程度和吞吐量的权衡，较低的编码率意味着更多的冗余和更少的吞吐量。
 
@@ -98,15 +101,15 @@ QPSK 每个符号编码 2 bits 的信息，而 16-QAM 每个符号编码 4 bits�
 .. image:: ../_images/adaptive_mcs.svg
    :align: center 
    :target: ../_images/adaptive_mcs.svg
-   :alt: Modulation and coding scheme (MCS) visualized using a cellular base station where each ring represents the boundary of a MCS scheme to operate without error
+   :alt: 蜂窝基站采用的不同调制与编码方案（MCS）。每个圆圈表示采用相应 MCS 时能够无差错传输的范围。
 
 使用自适应 MCS 时，如果你绘制吞吐量与 SNR 的关系图，你会得到一个阶梯形的曲线，如下图所示。
 像 LTE 这样的协议通常有一个表格，指示在什么 SNR 下应该使用哪种调制和编码。
 
-.. image:: ../_images/adaptive_mcs2.svg
+.. image:: images/adaptive_mcs2_zh.svg
    :align: center 
-   :target: ../_images/adaptive_mcs2.svg
-   :alt: Plot of throughput over SNR for various modulation and coding schemes (MCS), leading to a staircase or step shape
+   :target: ../_images/adaptive_mcs2_zh.svg
+   :alt: 使用自适应 MCS 时，吞吐量随信噪比的增加呈阶梯状上升。
 
 ***************************
 汉明码
@@ -129,17 +132,17 @@ QPSK 每个符号编码 2 bits 的信息，而 16-QAM 每个符号编码 4 bits�
 这个表格可以帮助我们确定对于特定数量的数据位，需要多少个奇偶校验位。
 这种模式可以无限扩展。
 
-.. image:: ../_images/hamming.svg
+.. image:: images/hamming_zh.svg
    :align: center 
-   :target: ../_images/hamming.svg
-   :alt: Hamming code pattern showing how parity bit coverage works
+   :target: ../_images/hamming_zh.svg
+   :alt: 汉明码中各个奇偶校验位所覆盖的数据位。
 
 汉明码是一种块编码方式，它每次处理 N 个数据位。 通过使用三个校验位，我们可以每次处理四个数据位的块。 这种错误编码方法被称为 Hamming(7,4)，其中第一个数字表示传输的总位数，第二个数字表示实际的数据位数。
 
-.. image:: ../_images/hamming2.svg
+.. image:: images/hamming2_zh.svg
    :align: center 
-   :target: ../_images/hamming2.svg
-   :alt: Example of Hamming 7,4 which has three parity bits
+   :target: ../_images/hamming2_zh.svg
+   :alt: 包含 4 个数据位和 3 个奇偶校验位的 (7, 4) 汉明码。
 
 以下是汉明码的三个重要特点：
 
@@ -154,20 +157,20 @@ QPSK 每个符号编码 2 bits 的信息，而 16-QAM 每个符号编码 4 bits�
 .. image:: ../_images/hamming3.png
    :scale: 60 % 
    :align: center
-   :alt: Matrix multiplication used to encode bits with a generator matrix, using Hamming codes
+   :alt: 将数据向量 1011 与生成矩阵相乘，得到要传输的汉明码码字。
 
 我们深入探讨汉明码的目的，是为了让大家对错误编码的工作原理有一个初步的了解。
 块码通常遵循类似的模式。
 虽然卷积码的工作方式有所不同，但这里不作详细讨论。
-卷积码通常使用 Trellis 风格的解码方法，这种方法可以用一个类似下图的形式来表示：
+对卷积码进行解码时，我们通常会用到如下图所示的网格图（Trellis Diagram）。
 
-.. image:: ../_images/trellis.svg
+.. image:: images/trellis_zh.svg
    :align: center
    :scale: 80% 
-   :alt: A trellis diagram or graph is used within convolutional coding to show connection between nodes
+   :alt: 卷积码的网格图，图中的连线表示各个状态之间可能发生的转移。
 
 ***************************
-软判决解码 vs 硬判决解码
+软判决解码与硬判决解码
 ***************************
 
 回想一下，在接收端，信号先经过解调再进行解码。解调器可以告诉我们它认为发送的是哪个符号，也可以输出一个“软”值。
@@ -201,15 +204,15 @@ QPSK 每个符号编码 2 bits 的信息，而 16-QAM 每个符号编码 4 bits�
 
 这里 SNR 用线性单位表示（而不是 dB）。 但在绘图时，为了方便，我们通常用 dB 表示 SNR：
 
-.. image:: ../_images/shannon_limit.svg
+.. image:: images/shannon_limit_zh.svg
    :align: center
-   :target: ../_images/shannon_limit.svg
-   :alt: Plot of the Shannon Limit in bits per second per Hz over SNR in dB
+   :target: ../_images/shannon_limit_zh.svg
+   :alt: 香农极限随信噪比的变化。横轴是信噪比（dB），纵轴是每赫兹每秒可传输的比特数。
 
 如果你在其他地方看到的香农极限图有所不同，可能是它们使用了“每比特能量”或 :math:`E_b/N_0` 作为横坐标，这只是另一种表示 SNR 的方式。
 
-当信噪比相当高（例如，10 dB 或更高）时，香农极限可以简化为 :math:`log_2 \left( \mathrm{SNR} \right)` ，这大约等于 :math:`\mathrm{SNR_{dB}}/3` （解释在 `这里 <https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem#Bandwidth-limited_case>`_ ）。 
-例如，在 24 dB 的信噪比下，每赫兹每秒可以传输 8 bits，所以如果你有 1 MHz 的带宽，那就是 8 Mbps。 
+当信噪比相当高（例如，10 dB 或更高）时，香农极限可以简化为 :math:`log_2 \left( \mathrm{SNR} \right)` ，这大约等于 :math:`\mathrm{SNR_{dB}}/3` （解释在 `这里 <https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem#Bandwidth-limited_case>`__ ）。
+例如，在 24 dB 的信噪比下，每赫兹每秒可以传输 8 比特，所以如果你有 1 MHz 的带宽，那就是 8 Mbps。
 你可能会想，“这只是理论上的极限”，但现代通信技术已经非常接近这个极限，因此至少它可以给你一个大致的概念。 
 你也可以把这个数字减半，以考虑数据包/帧开销和非理想的 MCS。
 
@@ -224,12 +227,12 @@ QPSK 每个符号编码 2 bits 的信息，而 16-QAM 每个符号编码 4 bits�
 
 香农极限背后的证明相当复杂，它涉及的数学公式看起来像这样：
 
-.. image:: ../_images/shannon_limit_proof.png
+.. image:: images/shannon_limit_proof_zh.svg
    :scale: 70 % 
    :align: center
-   :alt: Example of the math involved in the Shannon Limit proof
+   :alt: 证明香农极限时用到的一些数学公式。
 
-更多信息可以参考 `这里 <https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem>`_.
+更多信息可以参考 `这里 <https://en.wikipedia.org/wiki/Shannon%E2%80%93Hartley_theorem>`__.
 
 ***************************
 当前最先进的编码技术

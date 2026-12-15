@@ -4,6 +4,9 @@
 Python 玩转 HackRF One
 ########################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 Great Scott Gadgets 推出的 `HackRF One <https://greatscottgadgets.com/hackrf/one/>`_ 是一款基于 USB 2.0 的 SDR，能够在 1 MHz 到 6 GHz 之间进行发射或接收，采样率范围为 2 到 20 MHz。
 它于 2014 年发布，并在这些年里经历了几次小幅改进。
 它是少数能够下探到 1 MHz 的低成本可发射 SDR 之一，因此除了更高频段的玩法之外，也非常适合 HF 应用（例如业余无线电）。
@@ -13,7 +16,7 @@ Great Scott Gadgets 推出的 `HackRF One <https://greatscottgadgets.com/hackrf/
 .. image:: ../_images/hackrf1.jpeg
    :scale: 60 %
    :align: center
-   :alt: HackRF One
+   :alt: HackRF One 实物图
 
 ********************************
 HackRF 架构
@@ -23,13 +26,13 @@ HackRF 的核心是 Analog Devices 的 MAX2839 芯片，它本质上是一颗 2.
 它还搭配了一颗 MAX5864 射频前端芯片（本质上就是 ADC 和 DAC），以及一颗 RFFC5072 宽带合成器/VCO（用于在频率上对信号进行上变频和下变频）。
 这与大多数其他低成本 SDR 不同，因为后者通常会使用一颗被称为 RFIC 的单芯片方案。
 除了设置 RFFC5072 内部生成的频率之外，我们后续会调整的其他参数，比如衰减和模拟滤波，基本都发生在 MAX2839 中。
-HackRF 没有像许多 SDR 那样使用 FPGA 或片上系统（SoC），而是使用了一颗复杂可编程逻辑器件（CPLD）作为简单的胶合逻辑，以及一颗基于 ARM 的 LPC4320 微控制器来完成所有板载 DSP 和通过 USB 与主机的交互（包括双向 IQ 样本传输以及 SDR 参数控制）。
+HackRF 没有像许多 SDR 那样使用 FPGA 或片上系统（SoC），而是使用了一颗复杂可编程逻辑器件（CPLD）作为简单的胶合逻辑，以及一颗基于 ARM 的 LPC4320 微控制器来完成所有板载 DSP 和通过 USB 与主机的交互（包括双向 IQ 采样点传输以及 SDR 参数控制）。
 下面这张来自 Great Scott Gadgets 的精美方框图展示了最新版 HackRF One 的架构：
 
-.. image:: ../_images/hackrf_block_diagram.webp
+.. image:: images/hackrf_block_diagram_zh.svg
    :align: center
    :alt: HackRF One 方框图
-   :target: ../_images/hackrf_block_diagram.webp
+   :target: ../_images/hackrf_block_diagram_zh.svg
 
 HackRF One 具有很强的可扩展性，也很适合拿来折腾。
 塑料外壳内部有四组排针（P9、P20、P22 和 P28），具体说明可以 `在这里查看 <https://hackrf.readthedocs.io/en/latest/expansion_interface.html>`_ 。
@@ -39,7 +42,7 @@ P28 排针则可以通过触发输入和输出，与其他设备（例如 TR 开
 .. image:: ../_images/hackrf2.jpeg
    :scale: 50 %
    :align: center
-   :alt: HackRF One PCB
+   :alt: HackRF One 的印刷电路板（PCB）
 
 HackRF 用于本振和 ADC/DAC 的时钟，既可以来自板上的 25 MHz 振荡器，也可以来自通过 SMA 输入的外部 10 MHz 参考时钟。
 无论使用哪一种时钟源，HackRF 都会在 CLKOUT 上输出一个 10 MHz 时钟信号；这是一个标准的 3.3V、10 MHz 方波，面向高阻抗负载。
@@ -54,7 +57,7 @@ HackRF 的软件与硬件配置
 安装 HackRF 主库
 #############################
 
-以下步骤已经在 Ubuntu 22.04 上验证可用（使用的是 2025 年 3 月的 commit hash `17f3943`）：
+以下步骤已经在 Ubuntu 22.04 上验证可用（使用的是 2025 年 3 月的版本，提交编号为 :code:`17f3943`）：
 
 .. code-block:: bash
 
@@ -81,7 +84,7 @@ HackRF 的软件与硬件配置
 * :code:`hackrf_debug` - 用于读取和写入寄存器以及其他底层调试配置。
 
 如果你是通过 WSL 使用 Ubuntu，那么在 Windows 侧需要先把 HackRF 的 USB 设备转发到 WSL。
-首先安装最新版本的 `usbipd utility msi <https://github.com/dorssel/usbipd-win/releases>`_ （本文默认你使用的是 usbipd-win 4.0.0 或更高版本），然后以管理员模式打开 PowerShell 并运行：
+首先下载并运行最新版的 `usbipd-win 安装包（.msi） <https://github.com/dorssel/usbipd-win/releases>`_ （本文默认你使用的是 usbipd-win 4.0.0 或更高版本），然后以管理员模式打开 PowerShell 并运行：
 
 .. code-block:: bash
 
@@ -118,13 +121,13 @@ HackRF 的软件与硬件配置
     Hardware appears to have been manufactured by Great Scott Gadgets.
     Hardware supported by installed firmware: HackRF One
 
-我们再顺手录制一段 FM 频段的 IQ 数据，带宽设为 10 MHz、中心频率设为 100 MHz，并抓取 100 万个样本：
+我们再顺手录制一段 FM 频段的 IQ 数据，带宽设为 10 MHz、中心频率设为 100 MHz，并抓取 100 万个采样点：
 
 .. code-block:: bash
 
     hackrf_transfer -r out.iq -f 100000000 -s 10000000 -n 1000000 -a 0 -l 30 -g 50
 
-这个工具会生成一个 int8 格式的二进制 IQ 文件（每个 IQ 样本占 2 字节），在我们的这个例子里文件应当是 2 MB。
+这个工具会生成一个 int8 格式的二进制 IQ 文件（每个 IQ 采样点占 2 字节），在我们的这个例子里文件应当是 2 MB。
 如果你感兴趣，这个录制下来的信号可以通过下面的 Python 代码读入：
 
 .. code-block:: python
@@ -164,7 +167,7 @@ HackRF 的软件与硬件配置
     sdr.pyhackrf_set_vga_gain(50) # VGA 增益 - 0 到 62 dB，步进为 2 dB
     sdr.pyhackrf_close()
 
-至于真正接收样本的测试，请看下文给出的示例代码。
+至于真正接收采样点的测试，请看下文给出的示例代码。
 
 ********************************
 HackRF 收发增益
@@ -194,16 +197,16 @@ HackRF 发射端增益
 你大概率会希望打开 RF 放大器，然后再根据实际需求调整 IF 增益。
 
 **************************************************
-在 Python 中通过 HackRF 接收 IQ 样本
+在 Python 中通过 HackRF 接收 IQ 采样点
 **************************************************
 
-目前 :code:`python_hackrf` 这个 Python 包并没有提供用于接收样本的便捷函数；它本质上只是把 HackRF 的 C++ API 映射成了一组 Python 绑定。
-这意味着，如果我们要接收 IQ 样本，就必须写不少代码。
-这个 Python 包是通过回调函数来接收更多样本的，也就是说，我们必须自己准备一个回调函数；但一旦设置好，只要 HackRF 有更多样本可读，这个函数就会被自动调用。
-这个回调函数始终必须接收四个特定参数，并且如果我们还想继续接收下一批样本，它就必须返回 :code:`0`。
-在下面的代码中，每次回调函数被调用时，我们都会把样本转换成 NumPy 的复数类型，缩放到 -1 到 +1，然后存入一个更大的 :code:`samples` 数组中。
+目前 :code:`python_hackrf` 这个 Python 包并没有提供用于接收采样点的便捷函数；它本质上只是把 HackRF 的 C++ API 映射成了一组 Python 绑定。
+这意味着，如果我们要接收 IQ 采样点，就必须写不少代码。
+这个 Python 包通过回调函数来接收采样点。我们需要自己写一个回调函数，一旦设置好，只要 HackRF 有新的采样点可读，这个函数就会被自动调用。
+这个回调函数始终必须接收四个特定参数，并且如果我们还想继续接收下一批采样点，它就必须返回 :code:`0`。
+在下面的代码中，每次调用回调函数时，我们都会把接收到的 IQ 采样点转换成 NumPy 的复数类型，将实部和虚部缩放到 -1 到 +1 之间，然后存入一个更大的 :code:`samples` 数组中。
 
-运行下面这段代码之后，如果你在时域图中看到样本已经碰到了 ADC 的上下限 -1 和 +1，那么就应当把 :code:`lna_gain` 每次减少 8 dB，直到它明显不再打到边界为止。
+运行下面这段代码之后，如果你在时域图中看到采样值已经碰到了 ADC 的上下限 -1 和 +1，就应当把 :code:`lna_gain` 每次减小 8 dB，直到采样值明显不再触及上下限为止。
 
 .. code-block:: python
 
@@ -234,7 +237,7 @@ HackRF 发射端增益
     sdr.pyhackrf_set_lna_gain(lna_gain)  # LNA 增益 - 0 到 40 dB，步进为 8 dB
     sdr.pyhackrf_set_vga_gain(vga_gain)  # VGA 增益 - 0 到 62 dB，步进为 2 dB
 
-    print(f'center_freq: {center_freq} sample_rate: {sample_rate} baseband_filter: {allowed_baseband_filter}')
+    print(f'中心频率：{center_freq} 采样率：{sample_rate} 基带滤波器带宽：{allowed_baseband_filter}')
 
     num_samples = int(recording_time * sample_rate)
     samples = np.zeros(num_samples, dtype=np.complex64)
@@ -255,7 +258,7 @@ HackRF 发射端增益
 
     sdr.set_rx_callback(rx_callback)
     sdr.pyhackrf_start_rx()
-    print('is_streaming', sdr.pyhackrf_is_streaming())
+    print('是否正在接收数据：', sdr.pyhackrf_is_streaming())
 
     time.sleep(recording_time)
 
@@ -263,7 +266,7 @@ HackRF 发射端增益
     sdr.pyhackrf_close()
     pyhackrf.pyhackrf_exit()
 
-    samples = samples[100000:] # 为了稳妥起见，丢弃最前面的 100k 样本，因为它们可能包含瞬态
+    samples = samples[100000:] # 为了稳妥起见，丢弃最前面的 100k 个采样点，因为它们可能包含瞬态
 
     fft_size = 2048
     num_rows = len(samples) // fft_size
@@ -274,26 +277,26 @@ HackRF 发射端增益
 
     plt.figure(0)
     plt.imshow(spectrogram, aspect='auto', extent=extent) # type: ignore
-    plt.xlabel("Frequency [MHz]")
-    plt.ylabel("Time [s]")
+    plt.xlabel("频率 [MHz]")
+    plt.ylabel("时间 [s]")
 
     plt.figure(1)
     plt.plot(np.real(samples[0:10000]))
     plt.plot(np.imag(samples[0:10000]))
-    plt.xlabel("Samples")
-    plt.ylabel("Amplitude")
-    plt.legend(["Real", "Imaginary"])
+    plt.xlabel("采样点序号")
+    plt.ylabel("幅度")
+    plt.legend(["实部", "虚部"])
 
     plt.show()
 
 如果你使用的是能够接收 FM 频段的天线，那么应当会得到类似下面这样的结果，瀑布图里能看到多个 FM 广播电台：
 
-.. image:: ../_images/hackrf_time_screenshot.png
+.. image:: images/hackrf_time_screenshot_zh.svg
    :align: center
    :scale: 50 %
-   :alt: 从 HackRF 抓取样本后的时域图
+   :alt: 用 HackRF 接收到的 IQ 采样点绘制的时域图
 
-.. image:: ../_images/hackrf_freq_screenshot.png
+.. image:: images/hackrf_freq_screenshot_zh.svg
    :align: center
    :scale: 50 %
-   :alt: 从 HackRF 抓取样本后的时频谱图
+   :alt: 用 HackRF 接收到的 IQ 采样点绘制的时频谱图

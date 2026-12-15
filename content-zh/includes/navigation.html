@@ -1,0 +1,84 @@
+<style>
+/* Keep the fixed sidebar from squeezing the examples on narrow screens. */
+@media screen and (max-width: 680px) {
+  div.sphinxsidebar { position: static; float: none; clear: both; width: auto; max-height: 30vh; }
+  div.sphinxsidebar img.logo { display: none; }
+  div.bodywrapper { margin: 0; }
+  div.body { padding: 0 12px; }
+}
+</style>
+
+<script>
+// Included only by the Chinese pages. Let the theme build the sidebar first.
+document.documentElement.lang = "zh-CN";
+document.addEventListener("DOMContentLoaded", () => {
+  // Sphinx 4 stores this on the options script, newer releases on <html>.
+  const root = document.documentElement.dataset.content_root
+    || document.getElementById("documentation_options")?.dataset.url_root
+    || "./";
+  const title = document.querySelector(".sphinxsidebar .logo-name")?.textContent;
+  if (title) document.title = document.title.replace(/PySDR: A Guide to SDR and DSP using Python$/, title);
+
+  // Translate just the theme's text nodes, keeping icons, links and handlers.
+  const translations = {
+    "Specific SDR Hardware": "Python 玩转各款 SDR",
+    "By": "作者", "Dr. Marc Lichtman": "马克·利希特曼博士",
+    "GitHub Link": "GitHub 仓库",
+    "Online Python Console": "在线 Python 控制台",
+    "One-time Donation": "一次性捐款",
+    "✏️Suggest an Edit✏️": "✏️建议修改✏️",
+    "Page source": "查看本页源码",
+    "PySDR is licensed under": "PySDR 采用以下许可协议",
+    "🎺 Announcement from Marc 🎺": "🎺 Marc 的公告 🎺",
+    "PySDR now has a Patreon!": "现在你可以通过",
+    "Support the project": "Patreon 支持 PySDR",
+    "and have your name added to the textbook on the bottom left of every page, plus get priority when emailing questions!":
+      "了！你的名字会出现在本站每一页的左下角，我也会优先回复你的问题。",
+    "A big thanks to all PySDR": "感谢以下通过",
+    "supporters:": "支持 PySDR 的朋友！",
+    "and organization-level supporters:": "也感谢以下机构的支持！"
+  };
+  const theme = [
+    ".sphinxsidebar a", ".sphinxsidebar .blurb", ".sphinxsidebar div",
+    "#topBanner .modal-header", "#topBanner i", "#topBanner a",
+    ".related a", ".footer", ".footer a"
+  ];
+  for (const element of document.querySelectorAll(theme.join(", "))) {
+    for (const node of element.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE) continue;
+      const text = node.data.trim();
+      if (Object.hasOwn(translations, text)) node.data = node.data.replace(text, translations[text]);
+    }
+  }
+
+  const sidebar = document.querySelector(".sphinxsidebar");
+  sidebar?.setAttribute("aria-label", "主导航");
+  sidebar?.querySelector("img.logo")?.setAttribute("alt", "PySDR 标志");
+  sidebar?.querySelector(".blurb a")?.setAttribute("href", root + "content-zh/about_author.html");
+  const search = document.querySelector('#rtd-search-form input[name="q"]');
+  if (search) {
+    search.placeholder = "搜索 PySDR";
+    search.setAttribute("aria-label", search.placeholder);
+  }
+  for (const link of document.querySelectorAll('.related a[title="Previous document"]')) link.title = "上一章";
+  for (const link of document.querySelectorAll('.related a[title="Next document"]')) link.title = "下一章";
+  document.querySelector('.footer a[rel="license"] img')?.setAttribute("alt", "知识共享许可协议");
+
+  // Resolve the language switch and the theme icons against this build, including local previews.
+  const languages = {
+    English: "英语", Dutch: "荷兰语", French: "法语", Ukrainian: "乌克兰语",
+    Chinese: "中文", Spanish: "西班牙语", Japanese: "日语"
+  };
+  for (const icon of document.querySelectorAll('a > img[src*="_static/"]')) {
+    const link = icon.parentElement;
+    if (Object.hasOwn(languages, icon.alt)) {
+      link.replaceChildren(icon, languages[icon.alt]);
+      if (icon.alt === "Chinese") link.href = root + "index-zh.html";
+    } else if (!link.closest(".sphinxsidebar") || icon.alt) {
+      continue;
+    }
+    icon.src = root + "_static/" + icon.src.split("/").pop();
+    icon.alt = "";
+  }
+});
+</script>

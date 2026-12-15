@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="128" viewBox="0 0 700 128">
+  <title>滤波器的输入和输出都是时域信号</title>
+  <path d="M152 64H265 M435 64H548" fill="none" stroke="#222" stroke-width="2"/>
+  <path d="M265 64l-12-5v10z M548 64l-12-5v10z" fill="#222"/>
+  <rect x="265" y="12" width="170" height="104" fill="#5c9cd4"/>
+  <g font-family="sans-serif" font-size="21" text-anchor="middle" fill="#222">
+    <text x="78" y="55">输入信号<tspan x="78" dy="32">（时域）</tspan></text>
+    <text x="350" y="72" font-size="24" fill="white">滤波器</text>
+    <text x="622" y="55">输出信号<tspan x="622" dy="32">（时域）</tspan></text>
+  </g>
+</svg>

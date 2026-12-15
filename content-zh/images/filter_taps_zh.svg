@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
+  <title>实数抽头与复数抽头的低通滤波器的频率响应</title>
+  <defs>
+    <g id="axes">
+      <path d="M22 146H378 M200 159V108" fill="none" stroke="#222" stroke-width="1.5"/>
+      <path d="M380 146l-10-4v8z M200 106l-4 10h8z" fill="#222"/>
+      <text x="24" y="182">−f<tspan baseline-shift="sub" font-size="13">s</tspan>/2</text>
+      <text x="200" y="182">0 Hz</text>
+      <text x="375" y="182">f<tspan baseline-shift="sub" font-size="13">s</tspan>/2</text>
+    </g>
+  </defs>
+  <g font-family="sans-serif" font-size="17" text-anchor="middle" fill="#222">
+    <use href="#axes"/>
+    <use href="#axes" x="400"/>
+    <g font-size="20" font-weight="bold">
+      <text x="200" y="33">使用实数抽头的低通滤波器</text>
+      <text x="600" y="33">使用复数抽头的低通滤波器</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#5c9cd4" stroke-width="4" stroke-linejoin="round">
+    <path d="M22 146H162C167 146 177 68 182 68H218C223 68 233 146 238 146H378"/>
+    <path d="M422 146H600V68H618L636 146H778"/>
+  </g>
+</svg>

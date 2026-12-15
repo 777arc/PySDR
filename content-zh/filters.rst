@@ -4,6 +4,12 @@
 滤波器
 #############
 
+.. raw:: html
+   :file: includes/navigation.html
+
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 在本章中，我们将学习使用 Python 实现数字滤波器（Digital Filter）。
 本章将涵盖不同类别的滤波器（FIR/IIR, 低通/高通/带通/带阻）的设计和实现。
 最后，我们将介绍脉冲整形（Pulse Shaping），并在之后的 :ref:`pulse-shaping-chapter` 章节中进一步探讨。
@@ -27,25 +33,18 @@
 但实际上很多滤波器都是模拟（Analog）的，比如我们的 SDR 中位于接收端模数转换器（ADC）之前的那些滤波器。
 下图并列显示了模拟滤波器的电路原理图和数字滤波算法的流程图。
 
-.. image:: ../_images/analog_digital_filter.png
+.. image:: images/analog_digital_filter_zh.svg
    :scale: 70 %
    :align: center
-   :alt: Analog vs digital filters
+   :alt: 模拟滤波器的电路原理图和数字滤波器的算法流程图。
 
 在数字信号处理中，输入和输出都是信号，每个滤波器都有一个输入信号和一个输出信号：
 
-.. tikz:: [font=\sffamily\Large, scale=2]
-   \definecolor{babyblueeyes}{rgb}{0.36, 0.61, 0.83}
-   \node [draw,
-    color=white,
-    fill=babyblueeyes,
-    minimum width=4cm,
-    minimum height=2.4cm
-   ]  (filter) {Filter};
-   \draw[<-, very thick] (filter.west) -- ++(-2,0) node[left,align=center]{Input\\(time domain)} ;
-   \draw[->, very thick] (filter.east) -- ++(2,0) node[right,align=center]{Output\\(time domain)};
-   :libs: positioning
-   :xscale: 80
+.. image:: images/filter_block_zh.svg
+   :width: 700
+   :align: center
+   :target: ../_images/filter_block_zh.svg
+   :alt: 滤波器有一个输入信号和一个输出信号，两者都是时域信号。
 
 所以，一个滤波器不能输入两个不同的信号，除非先将这两个信号相加或进行其他操作。
 同样，输出始终是一个信号，即一维数组。
@@ -53,63 +52,17 @@
 滤波器有四种基本类型：低通、高通、带通和带阻。每种类型的滤波器都会改变信号，使其集中在不同的频率范围内。
 下面的图展示了每种类型的滤波器会怎样滤除信号中的频率，首先展示的是对正频率区间的处理（这更容易理解），然后是对负频率区间的处理。
 
-.. image:: ../_images/filter_types.png
+.. image:: images/filter_types_zh.svg
    :scale: 70 %
    :align: center
-   :alt: Filter types, including low-pass, high-pass, band-pass, and band-stop filtering in the frequency domain
+   :alt: 低通、高通、带通和带阻这四种滤波器在频域中的作用。
 
 
-.. START OF FILTER TYPES TIKZ
-.. raw:: html
-
-   <table><tbody><tr><td>
-
-.. This draw the lowpass filter
-.. tikz:: [font=\sffamily\large]
-   \draw[->, thick] (-5,0) -- (5,0) node[below]{Frequency};
-   \draw[->, thick] (0,-0.5) node[below]{0 Hz} -- (0,5) node[left=1cm]{\textbf{Low-Pass}};
-   \draw[red, thick, smooth] plot[tension=0.5] coordinates{(-5,0) (-2.5,0.5) (-1.5,3) (1.5,3) (2.5,0.5) (5,0)};
-   :xscale: 100
-
-.. raw:: html
-
-   </td><td  style="padding: 0px">
-
-.. this draws the highpass filter
-.. tikz:: [font=\sffamily\large]
-   \draw[->, thick] (-5,0) -- (5,0) node[below]{Frequency};
-   \draw[->, thick] (0,-0.5) node[below]{0 Hz} -- (0,5) node[left=1cm]{\textbf{High-Pass}};
-   \draw[red, thick, smooth] plot[tension=0.5] coordinates{(-5,3) (-2.5,2.5) (-1.5,0.3) (1.5,0.3) (2.5,2.5) (5,3)};
-   :xscale: 100
-
-.. raw:: html
-
-   </td></tr><tr><td>
-
-.. this draws the bandpass filter
-.. tikz:: [font=\sffamily\large]
-   \draw[->, thick] (-5,0) -- (5,0) node[below]{Frequency};
-   \draw[->, thick] (0,-0.5) node[below]{0 Hz} -- (0,5) node[left=1cm]{\textbf{Band-Pass}};
-   \draw[red, thick, smooth] plot[tension=0.5] coordinates{(-5,0) (-4.5,0.3) (-3.5,3) (-2.5,3) (-1.5,0.3) (1.5, 0.3) (2.5,3) (3.5, 3) (4.5,0.3) (5,0)};
-   :xscale: 100
-
-.. raw:: html
-
-   </td><td>
-
-.. and finally the bandstop filter
-.. tikz:: [font=\sffamily\large]
-   \draw[->, thick] (-5,0) -- (5,0) node[below]{Frequency};
-   \draw[->, thick] (0,-0.5) node[below]{0 Hz} -- (0,5) node[left=1cm]{\textbf{Band-Stop}};
-   \draw[red, thick, smooth] plot[tension=0.5] coordinates{(-5,3) (-4.5,2.7) (-3.5,0.3) (-2.5,0.3) (-1.5,2.7) (1.5, 2.7) (2.5,0.3) (3.5, 0.3) (4.5,2.7) (5,3)};
-   :xscale: 100
-
-.. raw:: html
-
-   </td></tr></tbody></table>
-
-.. .......................... end of filter plots in tikz
-
+.. image:: images/filter_responses_zh.svg
+   :width: 740
+   :align: center
+   :target: ../_images/filter_responses_zh.svg
+   :alt: 低通、高通、带通和带阻滤波器在正频率和负频率处的频率响应。
 
 每个滤波器都允许在信号中保留某些频率，同时阻断其他频率。
 滤波器允许通过的频率范围称为 “通带”，而 “阻带” 指的是被阻断的频率范围。
@@ -148,35 +101,37 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 ########################
 
 为了了解滤波器是如何使用的，让我们看一个例子，假设我们将我们的 SDR 调谐到一个现有信号的频率，并且我们想将其与其他信号隔离。
-请记住，SDR 捕获的样本是在基带的，这意味着信号将以 0 Hz 为中心显示。
+请记住，SDR 捕获的是基带信号的 IQ 采样点，因此我们看到的信号将以 0 Hz 为中心。
 以下是可能接收到的信号：
 
-.. image:: ../_images/filter_use_case.png
+.. image:: images/filter_use_case_zh.svg
    :scale: 70 %
    :align: center
-   :alt: GNU Radio frequency domain plot of signal of interest and an interfering signal and noise floor
+   :alt: GNU Radio 中的频谱图，图中可以看到我们感兴趣的信号、干扰信号和噪声基底。
 
 因为我们的信号已经集中在直流（0 Hz）上，所以需要一个低通滤波器。
-选择滤波器就必须确定一个 “截止频率（Cutoff Frequency）”（也称为转折频率 Conor Frequency），这将决定通带在频谱的哪里过渡到阻带。
+选择滤波器就必须确定一个 “截止频率（Cutoff Frequency）”（也称为转折频率 Corner Frequency），这将决定通带在频谱的哪里过渡到阻带。
 截止频率的单位始终是 Hz，在这个例子中，3 kHz 似乎是一个不错的值：
 
-.. image:: ../_images/filter_use_case2.png
+.. image:: images/filter_use_case2_zh.svg
    :scale: 70 %
    :align: center
+   :alt: 在频谱图上将低通滤波器的截止频率标在 3 kHz 处。
 
 然而，按照大多数低通滤波器的工作方式，在负频率处也会有一个 -3 kHz 的边界，即它关于直流会表现出对称性（稍后你会明白为什么）。
 所以，我们的截止频率看起来像这样（两者之间的区域就是通带）：
 
-.. image:: ../_images/filter_use_case3.png
+.. image:: images/filter_use_case3_zh.svg
    :scale: 70 %
    :align: center
+   :alt: 低通滤波器的通带从 -3 kHz 一直延伸到 3 kHz，关于 0 Hz 对称。
 
 在创建并应用截止频率为 3 kHz 的滤波器后，我们将得到：
 
-.. image:: ../_images/filter_use_case4.png
+.. image:: images/filter_use_case4_zh.svg
    :scale: 70 %
    :align: center
-   :alt: GNU Radio frequency domain plot of signal of interest and an interfering signal and noise floor, with interference filtered out
+   :alt: 使用低通滤波器后，从 GNU Radio 的频谱图中可以看到，10 kHz 处的干扰信号已被大幅衰减。
 
 这个滤波后的信号看起来可能仍然让人有些困惑。但是，如果你回看原信号，你会发现噪音功率 *原本* 在 -65 dB 左右（图中绿色虚线），而现在已经被大大降低（滤除）。
 尽管在 10 kHz 处的干扰信号仍然部分存在，但是我们已经 *大幅* 降低了它的功率，使其低于背景噪音功率（绿色虚线）。
@@ -187,15 +142,24 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 
 让我们可视化过渡带宽。在下图中，:green:`绿色` 线代表了在通带和阻带之间过渡的理想响应，它基本上具有零的过渡带宽。:red:`红色` 线展示了一个现实滤波器的结果，它有一些波纹（Ripple）和一定的过渡带宽。
 
-.. image:: ../_images/realistic_filter.png
+.. image:: images/realistic_filter_zh.svg
    :scale: 100 %
    :align: center
-   :alt: Frequency response of a low-pass filter, showing ripple and transition width
+   :alt: 低通滤波器的频率响应，图中标出了波纹和过渡带宽。
 
-你可以会好奇，我们能否把这个过渡带宽控制的尽可能窄呢？实际上是困难的，因为更小的过渡带宽需要更长的滤波器抽头 --- 更多的计算量。
+你可能会好奇，为什么不把过渡带宽设得尽可能小呢？这是因为过渡带越窄，滤波器所需的抽头数就越多，计算量也就越大。
 举一个具体的例子：一个 50 抽头的滤波器可以在树莓派上运行一整天而只占用 1% 的 CPU，然而一个 50,000 抽头的滤波器则会让你的 CPU 爆满！
 通常我们会使用设计工具设计一个滤波器，然后查看它输出了多少抽头，如果太多（例如，超过 100 个），我们会增加过渡带宽。
 当然，具体的取舍取决于应用场景和运行滤波器的硬件。
+
+你可以直接在浏览器中运行下面这个交互式的 GNU Radio 流图，重现刚才的例子。
+我们感兴趣的信号以 0 Hz 为中心，干扰信号位于 10 kHz 处。我们将这两个信号连同背景噪声一起送入低通滤波器，并用两个滑块分别调整截止频率和过渡带宽。
+试着将截止频率调到 10 kHz 以下，看看干扰信号的功率是如何降到原来的噪声基底以下的。
+接下来，慢慢减小过渡带宽，同时留意滑块旁显示的抽头数。这下你就能看到刚才所说的取舍了。过渡带越窄，滤波器的频率响应就越陡峭，所需的抽头数也就越多。
+
+.. container:: grw-example
+
+   在 GNU Radio World 中打开 `使用低通滤波器滤除干扰信号 <https://gnuradioworld.com/examples/filter/filters-lowpass-interference/>`__ 后，先点击 “Load”，再点击 “Run”。
 
 在上面的滤波示例中，我们使用了 3 kHz 的截止频率和 1 kHz 的过渡带宽（仅通过截图其实不容易看出来）。最终的滤波器有 77 个抽头。
 
@@ -203,9 +167,10 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 我们称之为滤波器的 “频率响应（Frequency Response）”，它展示了滤波器对不同频率的行为。
 以下是我们刚刚使用的滤波器的频率响应：
 
-.. image:: ../_images/filter_use_case5.png
+.. image:: images/filter_use_case5_zh.svg
    :scale: 100 %
    :align: center
+   :alt: 截止频率为 3 kHz、过渡带宽为 1 kHz 的低通滤波器的频率响应。
 
 请注意，上图并不是一个信号，而是滤波器的频域表示。这可能一开始有点难以理解，但随着我们深入后文的示例和代码，它会变得清晰。
 
@@ -262,10 +227,10 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 
 只需把这个浮点数组绘制出来，就得到了这个滤波器的脉冲响应：
 
-.. image:: ../_images/impulse_response.png
+.. image:: images/impulse_response_zh.svg
    :scale: 100 %
    :align: center
-   :alt: Example of impulse response of a filter, plotting the taps in the time domain
+   :alt: 将滤波器的抽头在时域中画出来，得到的就是它的脉冲响应。
 
 这里是用于生成之前显示的频率响应的代码。它稍微复杂一些，因为我们需要创建以频率为 x 轴的数组。
 
@@ -286,25 +251,20 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 当抽头是实数时，滤波器的频率响应将在直流（0 Hz）周围对称。
 一般而言我们只在需要不对称性时才使用复数抽头，但这种情况并不常见。
 
-.. draw real vs complex filter
-.. tikz:: [font=\sffamily\Large,scale=2]
-   \definecolor{babyblueeyes}{rgb}{0.36, 0.61, 0.83}
-   \draw[->, thick] (-5,0) node[below]{$-\frac{f_s}{2}$} -- (5,0) node[below]{$\frac{f_s}{2}$};
-   \draw[->, thick] (0,-0.5) node[below]{0 Hz} -- (0,1);
-   \draw[babyblueeyes, smooth, line width=3pt] plot[tension=0.1] coordinates{(-5,0) (-1,0) (-0.5,2) (0.5,2) (1,0) (5,0)};
-   \draw[->,thick] (6,0) node[below]{$-\frac{f_s}{2}$} -- (16,0) node[below]{$\frac{f_s}{2}$};
-   \draw[->,thick] (11,-0.5) node[below]{0 Hz} -- (11,1);
-   \draw[babyblueeyes, smooth, line width=3pt] plot[tension=0] coordinates{(6,0) (11,0) (11,2) (11.5,2) (12,0) (16,0)};
-   \draw[font=\huge\bfseries] (0,2.5) node[above,align=center]{Example Low-Pass Filter\\with Real Taps};
-   \draw[font=\huge\bfseries] (11,2.5) node[above,align=center]{Example Low-Pass Filter\\with Complex Taps};
+.. image:: images/filter_taps_zh.svg
+   :width: 800
+   :align: center
+   :target: ../_images/filter_taps_zh.svg
+   :alt: 使用实数抽头时，低通滤波器的频率响应关于 0 Hz 对称，使用复数抽头时则不一定对称。
 
 作为复数抽头滤波器的例子，让我们回到之前的滤波使用案例，这次我们想接收另一个干扰信号（而不必重新调谐收音机）。
 这意味着我们需要一个带通滤波器，但是它并不是关于直流对称的。
 我们只想保留（即 “通过”）大约 7 kHz 到 13 kHz 之间的频率（同时不希望通过 -13 kHz 到 -7 kHz 的频率）：
 
-.. image:: ../_images/filter_use_case6.png
+.. image:: images/filter_use_case6_zh.svg
    :scale: 70 %
    :align: center
+   :alt: 我们想让 7 kHz 到 13 kHz 之间的信号通过，同时滤除负频率部分。
 
 一种设计方法是首先建立一个截止频率为 3 kHz 的低通滤波器，然后将它频移。
 如果你还记得，我们可以将 :math:`x(t)` 乘以 :math:`e^{j2\pi f_0t}` 来频移 :math:`f_0` 。
@@ -325,25 +285,26 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
     h_band_pass = h * exponential # 将低通滤波器进行频移，得到带通滤波器
 
     # 绘制脉冲响应
-    plt.figure('impulse')
+    plt.figure('脉冲响应')
     plt.plot(np.real(h_band_pass), '.-')
     plt.plot(np.imag(h_band_pass), '.-')
-    plt.legend(['real', 'imag'], loc=1)
+    plt.legend(['实部', '虚部'], loc=1)
 
     # 绘制频率响应
     H = np.abs(np.fft.fft(h_band_pass, 1024)) # 进行窗口长度为 1024 的 FFT，记录幅度
     H = np.fft.fftshift(H) # 将 0 Hz 移到中间
     w = np.linspace(-sample_rate/2, sample_rate/2, len(H)) # x 轴
-    plt.figure('freq')
+    plt.figure('频率响应')
     plt.plot(w, H, '.-')
-    plt.xlabel('Frequency [Hz]')
+    plt.xlabel('频率 [Hz]')
     plt.show()
 
 脉冲响应和频率响应图如下所示：
 
-.. image:: ../_images/shifted_filter.png
+.. image:: images/shifted_filter_zh.svg
    :scale: 60 %
    :align: center
+   :alt: 将低通滤波器频移 10 kHz 后的脉冲响应（左）和频率响应（右）。
 
 此时，我们的滤波器不再是关于 0 Hz 对称的，因此其抽头必然为复数。
 在左图（脉冲响应）中，我们需要分别用两条线绘制实部和虚部。
@@ -372,6 +333,7 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 .. image:: ../_images/rect_rect_conv.gif
    :scale: 90 %
    :align: center
+   :alt: 两个等宽的矩形脉冲进行卷积，得到一个三角形脉冲。
 
 我们有两个输入信号（一个红色，一个蓝色），其卷积的输出显示为黑色。
 你可以看到，当一个信号滑过另一个信号时，输出是两个信号的积分。
@@ -382,30 +344,34 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 .. image:: ../_images/rect_fat_rect_conv.gif
    :scale: 90 %
    :align: center
+   :alt: 两个宽度不同的矩形脉冲进行卷积，得到一个梯形脉冲。
 
 |
 
 .. image:: ../_images/rect_exp_conv.gif
    :scale: 90 %
    :align: center
+   :alt: 矩形脉冲与指数衰减信号的卷积过程。
 
 |
 
 .. image:: ../_images/gaussian_gaussian_conv.gif
    :scale: 90 %
    :align: center
+   :alt: 两个高斯脉冲进行卷积，得到一个更宽的高斯脉冲。
 
 注意，高斯与高斯的卷积仍然是一个高斯函数，但具有更宽的脉冲和更低的幅度。
 
-由于这种 “滑动” 特性，输出的长度实际上比输入的长度更长。如果一个信号是 :code:`M` 个样本，另一个信号是 :code:`N` 个样本，这两个信号的卷积可以产生 :code:`N+M-1` 个样本。
-像 :code:`numpy.convolve()` 这样的函数可以指定您想要整个输出（ :code:`max(M, N)` 个样本）还是仅仅是信号完全重叠的样本（ :code:`max(M, N) - min(M, N) + 1` ）。
+由于这种 “滑动” 特性，卷积的输出通常比输入长。如果两个信号分别有 :code:`M` 和 :code:`N` 个采样点，那么完整的卷积结果就有 :code:`N+M-1` 个采样点。
+使用 :code:`numpy.convolve()` 时，你可以选择返回完整的卷积结果（:code:`full`），也可以只取中间的 :code:`max(M, N)` 个采样点（:code:`same`），或者只保留较短的信号完全落在较长的信号范围内时的 :code:`max(M, N) - min(M, N) + 1` 个采样点（:code:`valid`）。
 有点复杂，但是你其实不需要纠结于这个细节，只需知道卷积的输出长度不仅仅是输入的长度。
 
 那么卷积在数字信号处理（DSP）中为什么重要呢？首先，要对信号进行滤波，我们可以简单地取该滤波器的脉冲响应并与信号进行卷积。FIR 滤波实际上就是一个卷积操作。
 
-.. image:: ../_images/filter_convolve.png
+.. image:: images/filter_convolve_zh.svg
    :scale: 70 %
    :align: center
+   :alt: 将输入信号与滤波器的脉冲响应进行卷积，得到滤波后的信号。
 
 说滤波器是卷积操作可能有点不好理解，因为我们在前面提到，卷积计算要输入两个信号并输出一个信号。
 可以试着这么理解：我们将滤波器的脉冲响应视为一个信号，而卷积就是一个数学运算符，它对两个一维数组进行运算。
@@ -416,6 +382,7 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 .. image:: ../_images/convolution.gif
    :scale: 70 %
    :align: center
+   :alt: 将绿色的方波与三角形脉冲进行卷积，得到红色的、较为平滑的信号。
 
 :red:`红色` 是滤波后的信号。
 
@@ -424,7 +391,7 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 .. raw:: html
 
    <details>
-   <summary>Answers</summary>
+   <summary>查看答案</summary>
 
 它平滑了绿色信号的高频成分（即方波的急剧变化的部分），因此起到了低通滤波器的作用。
 
@@ -456,7 +423,7 @@ LPF 允许我们滤除信号 “周围” 的其它东西，包括多余的噪�
 .. image:: ../_images/discrete_convolution.png
    :scale: 80 %
    :align: center
-   :alt: Implementation of a finite impulse response (FIR) filter with delays and taps and summations
+   :alt: 用延时、抽头和求和运算实现有限脉冲响应（FIR）滤波器。
 
 从这个图里也许你能理解为什么叫滤波器的 “抽头（taps）”，与图里所示的滤波器的实现方式有关。
 
@@ -475,10 +442,10 @@ IIR 滤波器更为复杂，有可能不稳定，但效率更高（对于给定�
 下面是一个频率响应示例，比较的是两个效果几乎一样的 FIR 和 IIR 滤波器；它们具有相似的过渡带宽，而我们前面讲过过渡带宽将决定需要多少个抽头。
 这个 FIR 滤波器有 50 个抽头，而 IIR 滤波器有 12 个极点，就所消耗的计算资源而言，这就相当于12个抽头。
 
-.. image:: ../_images/FIR_IIR.png
+.. image:: images/FIR_IIR_zh.svg
    :scale: 70 %
    :align: center
-   :alt: Comparing finite impulse response (FIR) and infinite impulse response (IIR) filters by observing frequency response
+   :alt: 有限脉冲响应（FIR）滤波器与无限脉冲响应（IIR）滤波器的频率响应对比。
 
 经验告诉我们，要执行大致相同的滤波操作，FIR 滤波器所需的计算资源要比IIR滤波器多得多。
 
@@ -490,7 +457,7 @@ IIR 滤波器更为复杂，有可能不稳定，但效率更高（对于给定�
 .. raw:: html
 
    <details>
-   <summary>Answers</summary>
+   <summary>查看答案</summary>
 
 滑动平均滤波器是一种低通滤波器，因为它能平滑掉 “高频” 变化，这通常也是人们使用这种滤波器的原因。
 使用两端衰减到零的抽头是为了避免输出突然变化，比如被滤波的信号在一段时间内为零，然后突然跃升这种情况。
@@ -570,7 +537,7 @@ Python 代码
 
     # 创建一个信号用于测试，我们在这里采用高斯噪音
     sample_rate = 1e6 # Hz
-    N = 1000 # samples to simulate
+    N = 1000 # 仿真的采样点数
     x = np.random.randn(N) + 1j * np.random.randn(N)
 
     # 创建一个 FIR 滤波器，与上文第二个示例相同
@@ -580,9 +547,9 @@ Python 代码
 
     # 使用四种方法应用滤波器
     x_numpy = np.convolve(h2, x)
-    x_scipy = convolve(h2, x) # scipys convolve
+    x_scipy = convolve(h2, x) # SciPy 中的 convolve() 函数
     x_fft_convolve = fftconvolve(h2, x)
-    x_lfilter = lfilter(h2, 1, x) # 2nd arg is always 1 for FIR filters
+    x_lfilter = lfilter(h2, 1, x) # 对于 FIR 滤波器，第二个参数始终为 1
 
     # 验证它们的输出均相同
     print(x_numpy[0:2])
@@ -593,13 +560,15 @@ Python 代码
 上述代码展示了这四个函数的基本用法，但你可能想知道哪种方法最好。
 当这四种方法在英特尔酷睿 i9-10900K 上运行时，下面的图显示了使用不同数量的抽头时所耗费的计算时间，两个图分别是处理 1k 个和 100k 个采样点的情况。
 
-.. image:: ../_images/convolve_comparison_1000.svg
+.. image:: images/convolve_comparison_1000_zh.svg
    :align: center
-   :target: ../_images/convolve_comparison_1000.svg
+   :target: ../_images/convolve_comparison_1000_zh.svg
+   :alt: 处理 1,000 个采样点时，四种滤波方法的计算时间随抽头数的变化。
 
-.. image:: ../_images/convolve_comparison_100000.svg
+.. image:: images/convolve_comparison_100000_zh.svg
    :align: center
-   :target: ../_images/convolve_comparison_100000.svg
+   :target: ../_images/convolve_comparison_100000_zh.svg
+   :alt: 处理 100,000 个采样点时，四种滤波方法的计算时间随抽头数的变化。
 
 可以看到，:code:`scipy.signal.convolve` 实际上是在输入数据达到一定大小时自动切换为基于 FFT 的方法。
 总的来说，对于给定的抽头和输入数据量（代表射频应用中相当典型的数据量大小）， :code:`fftconvolve` 都是明显的赢家。
@@ -624,19 +593,20 @@ PySDR 中的许多代码实际上都使用 :code:`np.convolve:` ，这只是因�
     f = np.linspace(-sample_rate/2/1e6, sample_rate/2/1e6, len(PSD_output))
     plt.plot(f, PSD_input, alpha=0.8)
     plt.plot(f, PSD_output, alpha=0.8)
-    plt.xlabel('Frequency [MHz]')
-    plt.ylabel('PSD [dB]')
+    plt.xlabel('频率 [MHz]')
+    plt.ylabel('功率谱密度 [dB]')
     plt.axis([sample_rate/-2/1e6, sample_rate/2/1e6, -40, 20])
-    plt.legend(['Input', 'Output'], loc=1)
+    plt.legend(['输入信号', '输出信号'], loc=1)
     plt.grid()
     plt.savefig('../_images/fftconvolve.svg', bbox_inches='tight')
     plt.show()
 
 我们可以看到，带通部分比低通部分低 3 dB ：
 
-.. image:: ../_images/fftconvolve.svg
+.. image:: images/fftconvolve_zh.svg
    :align: center
-   :target: ../_images/fftconvolve.svg
+   :target: ../_images/fftconvolve_zh.svg
+   :alt: 使用 fftconvolve() 滤波前后信号的功率谱密度对比。
 
 另外，还有一个不起眼的函数用于对信号进行滤波，叫做 :code:`scipy.signal.filtfilt`。
 它实现的是 “零相位滤波”，有助于保留时域波形中的一些特征，使这些特征在滤波后和滤波前的信号中出现的位置保持不变。
@@ -673,18 +643,21 @@ PySDR 中的许多代码实际上都使用 :code:`np.convolve:` ，这只是因�
 .. image:: ../_images/filter_designer1.png
    :scale: 70 %
    :align: center
+   :alt: 滤波器设计工具的默认参数。通带为 0 至 400 Hz，阻带从 500 Hz 开始。
 
 点击 “设计滤波器” 按钮，创建抽头并绘制频率响应图。
 
 .. image:: ../_images/filter_designer2.png
    :scale: 70 %
    :align: center
+   :alt: 使用默认参数设计出的低通滤波器的频率响应。
 
 单击图上方的 “脉冲响应” 标签，查看脉冲响应，因为这是一个 FIR 滤波器，所以这里显示的是抽头的图。
 
 .. image:: ../_images/filter_designer3.png
    :scale: 70 %
    :align: center
+   :alt: 低通滤波器的脉冲响应，图中的每个点都对应一个抽头。
 
 该应用程序甚至包括实现和使用该滤波器的 C++ 源代码。网络应用程序不包括任何设计 IIR 滤波器的方法，设计 IIR 滤波器一般要困难得多。
 
@@ -697,9 +670,10 @@ PySDR 中的许多代码实际上都使用 :code:`np.convolve:` ，这只是因�
 首先，创建一个所需的频率响应矢量。让我们设计一个任意形状的低通滤波器，如下图所示：
 
 
-.. image:: ../_images/filter_design1.png
+.. image:: images/filter_design1_zh.svg
    :scale: 70 %
    :align: center
+   :alt: 我们想要的频率响应，在通带内从 0 线性增加，然后迅速降为 0。
 
 用于创建此滤波器的代码相当简单：
 
@@ -718,7 +692,7 @@ PySDR 中的许多代码实际上都使用 :code:`np.convolve:` ，这只是因�
 .. raw:: html
 
    <details>
-   <summary>Answer</summary>
+   <summary>查看答案</summary>
 
 因为我们要求的频率响应并不以 0 Hz 对称。
 
@@ -733,12 +707,13 @@ PySDR 中的许多代码实际上都使用 :code:`np.convolve:` ，这只是因�
     h = np.fft.ifftshift(np.fft.ifft(np.fft.ifftshift(H)))
     plt.plot(np.real(h))
     plt.plot(np.imag(h))
-    plt.legend(['real','imag'], loc=1)
+    plt.legend(['实部', '虚部'], loc=1)
     plt.show()
 
-.. image:: ../_images/filter_design2.png
+.. image:: images/filter_design2_zh.svg
    :scale: 90 %
    :align: center
+   :alt: 对所需的频率响应进行 IFFT，得到复数抽头的实部和虚部。
 
 我们将使用上面显示的抽头作为滤波器。我们知道画出抽头就是脉冲响应，所以我们在上面看到的就是脉冲响应。让我们对抽头进行 FFT，看看频域的情况。进行 1,024 点 FFT，以获得高分辨率：
 
@@ -748,9 +723,10 @@ PySDR 中的许多代码实际上都使用 :code:`np.convolve:` ，这只是因�
     plt.plot(H_fft)
     plt.show()
 
-.. image:: ../_images/filter_design3.png
+.. image:: images/filter_design3_zh.svg
    :scale: 70 %
    :align: center
+   :alt: 对抽头进行 1,024 点 FFT 后得到的频率响应，可以看到明显的波纹。
 
 看，频率响应并不平直。。。如果你还记得我们最初设想的滤波器，那么它并不符合我们的期望。其中一个重要原因是我们的脉冲响应没有做到衰减，也就是说，左右两边的频率响应没有达到零。我们有两种方法可以让它衰减为零：
 
@@ -762,9 +738,10 @@ PySDR 中的许多代码实际上都使用 :code:`np.convolve:` ，这只是因�
     window = np.hamming(len(h))
     h = h * window
 
-.. image:: ../_images/filter_design4.png
+.. image:: images/filter_design4_zh.svg
    :scale: 70 %
    :align: center
+   :alt: 加窗后的脉冲响应（左）和频率响应（右）。注意脉冲响应的两端已经衰减到接近 0。
 
 
 **方法 2：** 我们使用更多的点重新生成脉冲响应，使其有时间衰减。我们需要在原始频域数组中增加分辨率（称为内插）。
@@ -777,18 +754,21 @@ PySDR 中的许多代码实际上都使用 :code:`np.convolve:` ，这只是因�
     plt.show()
     # (剩下代码同上文示例）
 
-.. image:: ../_images/filter_design5.png
+.. image:: images/filter_design5_zh.svg
    :scale: 60 %
    :align: center
+   :alt: 我们想要的频率响应。看起来和之前差不多，但这次的点数是原来的 10 倍。
 
-.. image:: ../_images/filter_design6.png
+.. image:: images/filter_design6_zh.svg
    :scale: 70 %
    :align: center
+   :alt: 增加点数后得到的脉冲响应，实部和虚部都逐渐向两端衰减。
 
 
-.. image:: ../_images/filter_design7.png
+.. image:: images/filter_design7_zh.svg
    :scale: 50 %
    :align: center
+   :alt: 增加抽头数后得到的频率响应，下降沿比之前陡峭了很多。
 
 两种方法都可行。你会选择哪一种？第二种方法产生了更多的抽头，但第一种方法产生的频率响应不是很尖锐，下降沿也不是很陡峭。可见，设计滤波器的方法有很多，每种方法都有自己的取舍。许多人认为滤波器设计是一门艺术。
 
@@ -800,37 +780,41 @@ PySDR 中的许多代码实际上都使用 :code:`np.convolve:` ，这只是因�
 
 前面我们讲到过，数字信号使用符号来表示一个或多个比特的信息。
 我们使用 ASK、PSK、QAM、FSK 等数字调制方案对载波进行调制，从而以无线方式发送信息。
-当我们在 :ref:`modulation-chapter` 一章中模拟 QPSK 时，我们只模拟了每个符号对应一个采样的情况，也就是说，我们创建的每个复数就是星座上的一个点 --- 它就是一个符号。
-实际上，我们通常会为每个符号生成多个采样，原因就与滤波有关。
+当我们在 :ref:`modulation-chapter` 一章中模拟 QPSK 时，我们只模拟了每个符号对应一个采样点的情况，也就是说，我们创建的每个复数就是星座上的一个点 --- 它就是一个符号。
+实际上，我们通常会为每个符号生成多个采样点，原因就与滤波有关。
 
 我们使用滤波器来修整符号的 “形状”，因为改变时域的形状也就改变了频域的形状。
 信号在频域的形状告诉我们信号将使用多少频谱/带宽，我们通常希望将其最小化。
 需要理解的是，当我们对载波进行调制时，基带符号的频谱特性（频域）并不会改变；它只是将基带的频率上移，而形状保持不变，这意味着它使用的带宽保持不变。
 当我们使用每个符号 1 个采样点时，就像是在传输方形脉冲。
-事实上，使用每个符号 1 个采样的 BPSK 只是一个 1 和 -1 随机出现的方波：
+事实上，如果每个符号只有 1 个采样点，那么 BPSK 信号看起来就像是一个在 1 和 -1 之间随机跳变的方波：
 
-.. image:: ../_images/bpsk.svg
+.. image:: images/bpsk_zh.svg
    :align: center
-   :target: ../_images/bpsk.svg
+   :target: ../_images/bpsk_zh.svg
+   :alt: 每个符号只用一个采样点表示的 BPSK 信号，取值为 1 或 -1。
 
 正如我们已经了解到的，方形脉冲的效率不高，因为它们占用了过量的频谱：
 
-.. image:: ../_images/square-wave.svg
+.. image:: images/square-wave_zh.svg
    :align: center
+   :target: ../_images/square-wave_zh.svg
+   :alt: 方波的频谱。可以看到，方形脉冲占用了很宽的频带。
 
 因此，我们要做的就是对这些块状符号进行 “脉冲整形”，以减少它们在频域中所占的带宽。我们使用低通滤波器进行 “脉冲整形”，因为它能剔除符号中的高频成分。
 下图显示了在应用脉冲整形滤波器之前和之后，符号在时域（上）和频域（下）中的样子：
 
-.. image:: ../_images/pulse_shaping.png
+.. image:: images/pulse_shaping_zh.svg
    :scale: 70 %
    :align: center
+   :alt: 脉冲整形前后信号的波形对比。
 
 |
 
-.. image:: ../_images/pulse_shaping_freq.png
+.. image:: images/pulse_shaping_freq_zh.svg
    :scale: 90 %
    :align: center
-   :alt: Demonstration of pulse shaping of an RF signal to reduce occupied bandwidth
+   :alt: 通过脉冲整形来减小射频信号占用的带宽。
 
 请注意看一些频率上的信号能量下降的有多快。脉冲整形后，边带降低了约 30 dB，相当于降低了 1000 倍！更重要的是，主频带更窄了，因此每秒相同比特数信息使用的频谱更少了。
 
@@ -843,9 +827,10 @@ PySDR 中的许多代码实际上都使用 :code:`np.convolve:` ，这只是因�
 
 这些滤波器一般都有一个参数，调整它可以减小所使用的带宽。下图展示了升余弦滤波器在时域和频域的形状，当 :math:`\beta` 取不同值的时候，改变了滚降的陡峭程度。
 
-.. image:: ../_images/pulse_shaping_rolloff.png
+.. image:: images/pulse_shaping_rolloff_zh.svg
    :scale: 40 %
    :align: center
+   :alt: 不同滚降因子下，升余弦滤波器的脉冲响应和频率响应。
 
 可以看到，:math:`\beta` 的值越小（对于相同的数据量），使用的频谱就越少。但是，如果该值太低，时域符号衰减为零的时间会更长。实际上，当 :math:`\beta=0` 时，符号永远不会完全衰减为零，这意味着我们实际上无法传输这样的符号。常用的 :math:`\beta` 值为 0.35 左右。
 

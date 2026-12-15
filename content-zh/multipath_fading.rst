@@ -4,6 +4,12 @@
 多径衰落
 #######################
 
+.. raw:: html
+   :file: includes/navigation.html
+
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 在本章中，我们将学习多径（Multipath），它指的是信号从发射端 “经由两条或更多路径” 传播到接收端。
 这种现象才是真实场景中多见的，而我们之前所讨论的 “AWGN 信道” 只是一种简单地将信号加到噪声上的模型，基本上只适用于有线通信和一些卫星通信系统。
 
@@ -18,9 +24,9 @@
 在多径中，有一个路径是视线（Line-of-Sight, LOS）路径，而其他都是非视线路径。
 在下面的示例中，我们展示了一条 LOS 路径和一条非 LOS 路径：
 
-.. image:: ../_images/multipath.svg
+.. image:: images/multipath_zh.svg
    :align: center 
-   :target: ../_images/multipath.svg
+   :target: ../_images/multipath_zh.svg
    :alt: 多径的简单描绘，展示了视线路径和一条非视线路径。
 
 在一些情况下，多径之间会产生相消性干涉。考虑上面的示例（其中只有两条路径），当载波频率或者路径距离变化时，来自这两条路径的信号可能以相似的幅度但是 180 度的相位差到达，这时它们会相互抵消（如下图所示）。当多径之间严重相消时，我们称之为 “深衰落（Deep Fade）”，此时接收端收到的信号会短暂消失。
@@ -28,12 +34,13 @@
 .. image:: ../_images/destructive_interference.svg
    :align: center 
    :target: ../_images/destructive_interference.svg
+   :alt: 两路信号的幅度相同、相位相差 180 度，叠加后相互抵消。
 
 多径之间的信号干涉也可以是相加性的，此时接收端信号相对于来自 LOS 路径的直射信号会得到增强。每条路径都有不同的相位偏移和幅度偏移，我们可以在时间域上的 “功率时延谱（Power Delay Profile）” 中可视化这些路径：
 
-.. image:: ../_images/multipath2.svg
+.. image:: images/multipath2_zh.svg
    :align: center 
-   :target: ../_images/multipath2.svg
+   :target: ../_images/multipath2_zh.svg
    :alt: 多径以及功率延迟分布的可视化。
 
 在功率时延谱中，最靠近 y 轴的箭头始终描述的是 LOS 路径（假设有的话），因为没有其他路径能比 LOS 路径更快到达接收端。通常，随着时延的增加功率会减小，因为信号到达接收端的路径距离会更远。
@@ -49,7 +56,7 @@
 这种变化的时间粒度通常在毫秒甚至微秒的量级上，具体取决于发射端/接收端移动的速度。
 下面是一个以毫秒为单位的时间轴上 SNR 随时间变化的图，展示了多径衰落的效果。
 
-.. image:: ../_images/multipath_fading.png
+.. image:: images/multipath_fading_zh.svg
    :scale: 100 % 
    :align: center
    :alt: 多径衰落有时候会导致 “深衰落（零值）” 现象，此时 SNR 会急剧下降。
@@ -67,7 +74,7 @@
 
 在下面的图中，:red:`红色` 形状显示了我们在频域中的信号，黑色曲线显示了不同频率下的信道条件。窄带信号的整个频谱体验到的是类似的信道条件，所以它经历的是平坦衰落。宽带信号则经历的是频率选择性衰落。
 
-.. image:: ../_images/flat_vs_freq_selective.png
+.. image:: images/flat_vs_freq_selective_zh.svg
    :scale: 70 % 
    :align: center
    :alt: 平坦衰落对比频率选择性衰落。
@@ -75,11 +82,19 @@
 下图展示了一个频率选择性衰落的示例。图中，一个带宽为 16 MHz 的信号被传输，在某些时刻出现了因衰落导致的信号缺失。
 可以注意到，这些缺失是 “部分” 的，即在一些频率上导致了空洞但是没影响其他频率。
 
-.. image:: ../_images/fading_example.jpg
+.. image:: images/fading_example_zh.svg
    :scale: 60 % 
    :align: center
    :alt: 频率选择性衰落的频谱图（又称瀑布图）示例，可以看到深衰落导致的空洞。
    
+你可以通过下面这个 GNU Radio 流图来观察频率选择性衰落。
+让一个宽带信号通过一个有三条传播路径的信道。注意看，频谱上出现了好几个凹陷，而且这些凹陷还会随着信道的变化来回移动。这就是我们刚才所说的频率选择性衰落。
+试着拖动滑块，增大多普勒频移（相当于让发射机和接收机的相对运动速度变快），看看这些凹陷是不是也移动得更快了？
+
+.. container:: grw-example
+
+   在 GNU Radio World 中打开 `平坦衰落与频率选择性衰落 <https://gnuradioworld.com/examples/channels/multipath-fading-flat-vs-selective/>`__ 后，先点击 “Load”，再点击 “Run”。
+
 ********************************
 模拟瑞利衰落
 ********************************
@@ -120,7 +135,7 @@
 
     v = v_mph * 0.44704 # 将 mile/h 转换为 m/s
     fd = v*center_freq/3e8 # 最大多普勒频移
-    print("max Doppler shift:", fd)
+    print("最大多普勒频移（Hz）", fd)
     t = np.arange(0, 1, 1/Fs) # 仿真时隙的数组 (start, stop, step)
     x = np.zeros(len(t))
     y = np.zeros(len(t))
@@ -138,7 +153,7 @@
     # 绘制 衰落-时间 变化图
     plt.plot(t, z_mag_dB)
     plt.plot([0, 1], [0, 0], ':r') # 0 dB
-    plt.legend(['Rayleigh Fading', 'No Fading'])
+    plt.legend(['瑞利衰落', '无衰落'])
     plt.axis([0, 1, -15, 5])
     plt.show()
 
@@ -147,9 +162,9 @@
 仿真频率选择性衰落至少需要一个多时隙信道冲激响应，我们在本章暂不讨论。
 查看 :code:`z` 的幅度变化，我们可以得到随时间变化的瑞利衰落：
 
-.. image:: ../_images/rayleigh.svg
+.. image:: images/rayleigh_zh.svg
    :align: center 
-   :target: ../_images/rayleigh.svg
+   :target: ../_images/rayleigh_zh.svg
    :alt: 对瑞利衰落的模拟。
 
 从上图中可以看到两个有意思的点：一是深衰落会短暂出现，二是多径信道在某些时刻得到的接收信号甚至会比没有衰落的直射信号更好。
@@ -160,20 +175,21 @@
 
 在现代通信系统中，人们已经研究出了多种方法来对抗多径衰落的负面影响。
 
-CDMA
-#####
+码分多址（CDMA）
+#########################
 
 3G 蜂窝使用一种称为码分多址（CDMA）的技术。通过 CDMA，频谱较窄的原始信号在发送之前会使用直接序列扩频技术（DSSS）在更宽的频谱上进行扩展。
 在接收端，扩频过程被反转以恢复原始信号。
 如此一来，哪怕存在频率选择性衰落，多个不同的频率也不太可能同时出现深衰减。
 因此这种扩频-去扩频的过程能极大地避免深衰减造成信号丢失。
 
-.. image:: ../_images/cdma.png
+.. image:: images/cdma_zh.svg
    :scale: 100 % 
    :align: center 
+   :alt: 扩频前后的频谱对比。扩频后，信号占用的带宽变宽了，功率谱密度也随之降低。
 
-OFDM 
-#####
+正交频分复用（OFDM）
+#########################
 
 正交频分复用（OFDM）是 4G 蜂窝、WiFi 等许多技术所使用的一种方案。
 OFDM 使用所谓的 “子载波”（Subcarrier）在频域中将信号分成一堆互相存在交叉的窄信号。

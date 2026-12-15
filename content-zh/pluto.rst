@@ -4,6 +4,9 @@
 Python 玩转 PlutoSDR
 ####################################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 .. image:: ../_images/pluto.png
    :scale: 50 %
    :align: center
@@ -19,46 +22,46 @@ PlutoSDR 概述
 
 PlutoSDR（也叫 ADALM-PLUTO）是一款低成本 SDR（售价略高于 200 美元），能够收发 70 MHz 到 6 GHz 之间的信号。
 如果你已经不满足于 20 美元级别的 RTL-SDR，那么它会是一个很不错的升级选择。
-Pluto 使用 USB 2.0 接口，因此如果你想长期以 100% 占空比接收全部样本，采样率大约会被限制在 5 MHz 左右。
-不过，它本身最高可以采样到 61 MHz，并且一次能够抓取长度约为 1000 万个样本的连续数据块，这使得 Pluto 能够一次覆盖非常宽的频谱范围。
+Pluto 使用 USB 2.0 接口，因此如果你想长期以 100% 占空比接收全部采样点，采样率大约会被限制在 5 MHz 左右。
+不过，它本身最高可以采样到 61 MHz，并且一次能够抓取长度约为 1000 万个采样点的连续数据块，这使得 Pluto 能够一次覆盖非常宽的频谱范围。
 严格来说，它是一台 2x2 设备，但第二路发射和第二路接收通道只能通过机壳内部的 U.FL 接头访问，而且它们共用同一组本振，因此你无法同时在两个不同频率上接收。
 下图展示了 Pluto 的方框图，以及 Pluto 内部使用的 AD936x 射频集成电路（RFIC）的方框图。
 
-.. image:: ../_images/adi-adalm-pluto-diagram-large.jpg
+.. image:: images/adi-adalm-pluto-diagram-large_zh.svg
    :scale: 60 %
    :align: center
    :alt: PlutoSDR 方框图
 
-.. image:: ../_images/ad9361.svg
+.. image:: images/ad9361_zh.svg
    :align: center
-   :target: ../_images/ad9361.svg
+   :target: ../_images/ad9361_zh.svg
    :alt: PlutoSDR 内部 AD9361/AD9363 RFIC 的方框图
 
 ********************************
 PlutoSDR 的软件与驱动安装
 ********************************
 
-为 PlutoSDR 搭建 Ubuntu 22 VM
-####################################
+为 PlutoSDR 搭建 Ubuntu 22 虚拟机（VM）
+############################################
 
 虽然本书提供的 Python 代码应当可以在 Windows、Mac 和 Linux 下运行，但下面的安装说明是针对 Ubuntu 22 编写的。
 如果你按照 `Analog Devices 提供的说明 <https://wiki.analog.com/university/tools/pluto/users/quick_start>`_ 在自己的操作系统上安装软件时遇到困难，我建议安装一个 Ubuntu 22 的虚拟机（VM），然后按照下面的步骤操作。
-另一种选择是，如果你使用的是 Windows 11，那么 Windows Subsystem for Linux（WSL）里的 Ubuntu 22 通常运行良好，并且开箱即用地支持图形界面。
+如果你使用的是 Windows 11，另一个选择是在 Windows Linux 子系统（WSL）中运行 Ubuntu 22，通常也能运行得很好，而且开箱即用地支持图形界面。
 
 1. 安装并打开 `VirtualBox <https://www.virtualbox.org/wiki/Downloads>`_ 。
 2. 创建一个新的 VM。内存大小建议设置为你电脑总内存的 50%。
 3. 创建虚拟硬盘时，选择 VDI，并使用动态分配。15 GB 通常就够了；如果你想更稳妥一些，也可以分配更大的空间。
-4. 下载 Ubuntu 22 Desktop 的 .iso 文件 - https://ubuntu.com/download/desktop
-5. 启动 VM。它会要求你选择安装介质，请选择 Ubuntu 22 Desktop 的 .iso 文件。选择 “install Ubuntu”，使用默认选项，期间会弹出一个提醒你即将进行更改的窗口，点击继续即可。然后设置用户名和密码，等待 VM 完成初始化。安装结束后 VM 会重启，但请在重启之后先让 VM 关机。
+4. 下载 Ubuntu 22 桌面版的 .iso 文件 - https://ubuntu.com/download/desktop
+5. 启动 VM。它会要求你选择安装介质，请选择刚才下载的 .iso 文件。选择 “安装 Ubuntu”（Install Ubuntu），使用默认选项，期间会弹出一个提醒你即将进行更改的窗口，点击继续即可。然后设置用户名和密码，等待 VM 完成初始化。安装结束后 VM 会重启，但请在重启之后先让 VM 关机。
 6. 进入 VM 设置（齿轮图标）。
-7. 在 system > processor 中至少选择 3 个 CPU。如果你的电脑有独立显卡，那么在 display > video memory 中可以把显存设得更高一些。
+7. 在 “系统 > 处理器” 中至少选择 3 个 CPU。如果你的电脑有独立显卡，那么在 “显示 > 显存” 中可以把显存设得更高一些。
 8. 启动你的 VM。
-9. 建议你安装 VM Guest Additions。在 VM 内选择 Devices > Insert Guest Additions CD，弹窗出现时点击运行。按照提示完成安装后重启 VM。共享剪贴板可以通过 Devices > Shared Clipboard > Bidirectional 开启。
+9. 建议你安装 VirtualBox 的增强功能（Guest Additions）。在 VM 中选择 “设备 > 插入增强功能光盘”，弹窗出现时点击运行。按照提示完成安装后重启 VM。你还可以通过 “设备 > 共享剪贴板 > 双向” 在宿主机和 VM 之间共享剪贴板。
 
 连接 PlutoSDR
 ###################
 
-1. 如果你使用的是 OSX，请在宿主机的 OSX 中而不是 VM 内，在系统偏好设置中启用 “kernel extensions”，然后安装 HoRNDIS（可能需要重启）。
+1. 如果你使用的是 OS X，请在宿主机（不是 VM）的系统偏好设置中启用 “内核扩展”（Kernel Extensions），然后安装 HoRNDIS（可能需要重启）。
 2. 如果你使用的是 Windows，请安装这个驱动： https://github.com/analogdevicesinc/plutosdr-m2k-drivers-win/releases/download/v0.7/PlutoSDR-M2k-USB-Drivers.exe
 3. 如果你使用的是 Linux，通常不需要做任何额外处理。
 4. 通过 USB 把 Pluto 连接到宿主机。注意一定要使用 Pluto 中间的那个 USB 接口，因为另一个接口只负责供电。连接之后，Pluto 会表现为一个虚拟网卡，也就是说，它会像一个 USB 以太网适配器那样出现在系统里。
@@ -133,7 +136,9 @@ PlutoSDR 的软件与驱动安装
 
 需要注意的是，这个流程也同样用于给 Pluto 刷入不同的固件镜像。更多细节请参见 https://wiki.analog.com/university/tools/pluto/users/firmware 。
 
-“Hack” PlutoSDR 以扩展射频范围
+.. _hack-plutosdr:
+
+扩展 PlutoSDR 的射频范围
 ####################################
 
 PlutoSDR 出厂时的中心频率范围和采样率是受限制的，但其底层芯片实际上支持更高的频率。
@@ -142,7 +147,7 @@ PlutoSDR 出厂时的中心频率范围和采样率是受限制的，但其底�
 PlutoSDR 的频率限制与 Analog Devices 对 AD936x 芯片按高频性能要求进行 “分档（binning）” 有关。
 而对于 SDR 爱好者和实验者来说，我们通常并不会过分在意这些更高频率下的严格性能指标。
 
-开始 hack 吧！打开一个终端（宿主机或 VM 都可以）：
+让我们动手试试吧！打开一个终端（宿主机或 VM 都可以）：
 
 .. code-block:: bash
 
@@ -174,16 +179,16 @@ PlutoSDR 接收
 
 使用 PlutoSDR 的 Python API 进行采样是非常直接的。
 对于任何一款 SDR，我们都知道至少要告诉它中心频率、采样率以及增益（或者是否启用自动增益控制）。
-可能还有其他细节参数，但这三项是最基本的，没有它们 SDR 就不知道该如何接收样本。
+可能还有其他细节参数，但这三项是最基本的，没有它们 SDR 就不知道该如何接收采样点。
 有些 SDR 需要你显式发送一条命令才能开始采样，而 Pluto 这样的设备会在初始化完成后立即开始采样。
-当 SDR 内部缓冲区被填满后，最旧的样本就会被丢弃。
-所有 SDR API 基本都会提供某种 “接收样本” 函数，而 Pluto 中对应的就是 :code:`rx()`，它会返回一批样本。
-每一批返回多少样本，则由你事先设置好的缓冲区大小决定。
+当 SDR 内部缓冲区被填满后，最旧的采样点就会被丢弃。
+几乎所有的 SDR API 都会提供一个用来接收采样点的函数。对于 Pluto 来说，这个函数就是 :code:`rx()`，每调用一次，它就会返回一批采样点。
+每一批返回多少个采样点，则由你事先设置好的缓冲区大小决定。
 
 下面的代码假设你已经安装好了 Pluto 的 Python API。
 这段代码会初始化 Pluto，将采样率设置为 1 MHz，中心频率设置为 100 MHz，并将接收增益设置为 70 dB，同时关闭自动增益控制。
 注意，设置中心频率、增益和采样率的顺序通常并不重要。
-在下面的代码片段中，我们告诉 Pluto 每次调用 :code:`rx()` 时返回 10,000 个样本，并打印前 10 个样本。
+在下面的代码片段中，我们告诉 Pluto 每次调用 :code:`rx()` 时返回 10,000 个采样点，并打印前 10 个采样点。
 
 .. code-block:: python
 
@@ -192,7 +197,7 @@ PlutoSDR 接收
 
     sample_rate = 1e6 # Hz
     center_freq = 100e6 # Hz
-    num_samps = 10000 # 每次调用 rx() 返回的样本数
+    num_samps = 10000 # 每次调用 rx() 返回的采样点数
 
     sdr = adi.Pluto('ip:192.168.2.1')
     sdr.gain_control_mode_chan0 = 'manual'
@@ -202,11 +207,11 @@ PlutoSDR 接收
     sdr.rx_rf_bandwidth = int(sample_rate) # 滤波器带宽，这里先直接设成和采样率一样
     sdr.rx_buffer_size = num_samps
 
-    samples = sdr.rx() # 从 Pluto 接收样本
+    samples = sdr.rx() # 从 Pluto 接收采样点
     print(samples[0:10])
 
 
-目前我们还不会对这些样本做什么特别有趣的处理，但本书剩下的大部分内容都围绕这类 IQ 样本展开，并使用 Python 对它们进行处理。
+目前我们还不会对这些 IQ 采样点做什么特别有趣的处理。不过，接下来本书的大部分内容都会围绕如何用 Python 处理这些采样点展开。
 
 
 PlutoSDR 接收增益（Receive Gain）
@@ -237,11 +242,10 @@ PlutoSDR 内部的射频集成电路（RFIC）包含一个支持多种设置的 
 
 启用 AGC 后，你就不需要再给 :code:`rx_hardwaregain_chan0` 赋值了。
 因为 Pluto 会自行调节增益，所以这个值会被忽略。
-Pluto 的 AGC 提供 fast attack 和 slow attack 两种模式，正如上面的代码所示。
-它们之间的差别其实很好理解：fast attack 模式对信号变化反应更快。
-换句话说，当接收信号的强度变化时，增益值也会更快地跟着变化。
+正如上面的代码所示，Pluto 的 AGC 提供了快速响应（Fast Attack）和慢速响应（Slow Attack）两种模式。
+两者有什么区别呢？顾名思义，在快速响应模式下，一旦接收信号的强度发生变化，增益值也会更快地跟着变化。
 这种对信号功率变化的快速适应在时分双工（TDD）系统中尤其重要，因为 TDD 系统会在同一个频率上轮流发射和接收。
-在这种场景下，把增益控制设为 fast attack 模式，可以减小信号被过度压低的程度。
+在这种场景下，把增益控制设为快速响应模式，可以减小信号被过度压低的程度。
 无论使用哪种模式，如果当前没有信号、只有噪声，那么 AGC 都会把增益顶到最大；一旦信号突然出现，接收机会短暂饱和，直到 AGC 反应过来并把增益拉低。
 你也可以通过下面的代码实时查看当前的增益值：
 
@@ -249,7 +253,7 @@ Pluto 的 AGC 提供 fast attack 和 slow attack 两种模式，正如上面的�
 
  sdr._get_iio_attr('voltage0','hardwaregain', False)
 
-关于 Pluto 的 AGC 的更多细节，例如如何修改更高级的 AGC 设置，请参考 `这个页面中的 “RX Gain Control” 部分 <https://wiki.analog.com/resources/tools-software/linux-drivers/iio-transceiver/ad9361>`_ 。
+关于 Pluto 的 AGC 的更多细节，例如如何修改更高级的 AGC 设置，请参考 `这个页面中的 “接收增益控制”（RX Gain Control）部分 <https://wiki.analog.com/resources/tools-software/linux-drivers/iio-transceiver/ad9361>`_ 。
 
 ************************
 PlutoSDR 发射
@@ -262,12 +266,12 @@ PlutoSDR 发射
 如果你没有另一台 SDR 或频谱分析仪来充当接收机，理论上可以用同一台 Pluto 的 RX 端口来接收，但那会变得有些复杂。
 我更建议你买一个 10 美元级别的 RTL-SDR 作为接收端 SDR。
 
-发射和接收非常相似，只不过这一次不再是告诉 SDR 要接收多少样本，而是把一批要发射的样本交给它。
+发射和接收非常相似，只不过这一次不再是告诉 SDR 要接收多少个采样点，而是把一批要发射的采样点交给它。
 我们不再设置 :code:`rx_lo`，而是设置 :code:`tx_lo`，用于指定载波发射频率。
 采样率是 RX 和 TX 共用的，因此仍然像平常一样设置即可。
 下面给出了一个完整的发射示例：我们生成一个 +100 kHz 的正弦，然后在 915 MHz 的载波频率上发射这组复信号，因此接收端会在 915.1 MHz 看到一个载波。
 这在工程上其实没有什么实际意义，因为我们完全可以直接把 :code:`center_freq` 设为 :code:`915.1e6`，再发射一个全 1 的数组。
-这里只是为了演示如何生成复数样本。
+这里只是为了演示如何生成复数采样点。
 
 .. code-block:: python
 
@@ -283,33 +287,36 @@ PlutoSDR 发射
     sdr.tx_lo = int(center_freq)
     sdr.tx_hardwaregain_chan0 = -50 # 增大该值可以增大发射功率，有效范围是 -90 到 0 dB
 
-    N = 10000 # 一次要发射的样本数
+    N = 10000 # 一次要发射的采样点数
     t = np.arange(N)/sample_rate
     samples = 0.5*np.exp(2.0j*np.pi*100e3*t) # 模拟一个 100 kHz 正弦，因此接收端应在 915.1 MHz 看到它
-    samples *= 2**14 # PlutoSDR 要求样本范围在 -2^14 到 +2^14 之间，而不是某些 SDR 使用的 -1 到 +1
+    samples *= 2**14 # PlutoSDR 要求采样值在 -2^14 到 +2^14 之间，而不是某些 SDR 使用的 -1 到 +1
 
-    # 将这一批样本发射 100 次，如果 USB 跟得上，总共就相当于 1 秒的信号
+    # 将这一批采样点发射 100 次，如果 USB 跟得上，总共就相当于 1 秒的信号
     for i in range(100):
-        sdr.tx(samples) # 发射这一批样本一次
+        sdr.tx(samples) # 发射这一批采样点一次
 
 关于这段代码，这里有几点需要说明。
-首先，在仿真 IQ 样本时，你应当让它们的数值位于 -1 到 1 之间；但在真正发射之前，由于 Analog Devices 对 :code:`tx()` 函数的实现方式，我们必须把它们乘以 :math:`2^{14}`。
-如果你不确定样本的最小值和最大值是多少，最简单的方法就是用 :code:`print(np.min(samples), np.max(samples))` 打印出来，或者写一个 if 语句确保它们在乘以 :math:`2^{14}` 之前从不超过 1 或低于 -1。
+首先，在仿真时，我们通常将 IQ 采样点的实部和虚部都限制在 -1 到 1 之间。由于 Analog Devices 对 :code:`tx()` 函数的实现方式，在真正发射之前，我们还得把这些采样点乘以 :math:`2^{14}`。
+如果你不确定采样值的范围，可以用 :code:`print(np.min(samples), np.max(samples))` 打印出来，也可以写一个 if 语句，在乘以 :math:`2^{14}` 之前检查采样值有没有超出 -1 到 1 的范围。
+
+（译者注：这里的 :code:`samples` 是复数数组，直接调用 :code:`np.min` 和 :code:`np.max` 只能保证找到实部的最小值和最大值。要检查 I 和 Q 两路的采样值，请分别对 :code:`samples.real` 和 :code:`samples.imag` 求最小值和最大值。）
+
 至于发射增益，它的范围是 -90 到 0 dB，其中 0 dB 对应最大的发射功率。
 我们总是希望从较低的发射功率开始，必要时再逐步往上调，因此这里默认设置为 -50 dB，属于偏低的一侧。
 不要因为信号没出现就直接把它拉到 0 dB，问题很可能出在别的地方，而你并不想把接收机烧坏。
 
-重复发射样本
+重复发射采样点
 ##############################
 
-如果你想连续重复发射同一组样本，而不是像上面那样在 Python 里用 for/while 循环不断调用，可以只用一行代码告诉 Pluto 这么做：
+如果你想连续重复发射同一组采样点，而不是像上面那样在 Python 里用 for/while 循环不断调用，可以只用一行代码告诉 Pluto 这么做：
 
 .. code-block:: python
 
  sdr.tx_cyclic_buffer = True # 启用循环缓冲区
 
 然后像平常一样调用一次 :code:`sdr.tx(samples)` 即可，Pluto 会无限循环发射这组信号，直到 :code:`sdr` 对象被析构。
-如果你想更换正在循环发射的样本，不能直接再次调用 :code:`sdr.tx(samples)` 传入一组新样本，而必须先调用 :code:`sdr.tx_destroy_buffer()`，然后再调用 :code:`sdr.tx(samples)`。
+如果你想更换正在循环发射的采样点，不能直接再次调用 :code:`sdr.tx(samples)` 传入一组新采样点，而必须先调用 :code:`sdr.tx_destroy_buffer()`，然后再调用 :code:`sdr.tx(samples)`。
 
 如何合法地进行空口发射
 #################################
@@ -331,7 +338,7 @@ Part 15 规定确实为不同频段规定了最大发射功率和接收功率级
 如果你拥有业余无线电（ham radio）执照，那么 FCC 允许你使用专门划分给业余无线电业务的频段。
 这些频段仍然有需要遵守的规则以及最大发射功率限制，但至少这些数值是以有效辐射功率多少瓦来规定的。
 `这张信息图 <https://www.arrl.org/files/file/Regulatory/Band%20Chart/Hambands4_Color_11x8_5.pdf>`_ 展示了不同执照等级（Technician、General 和 Extra）可以使用哪些频段。
-我建议所有想用 SDR 做发射的人都去考一个业余无线电执照，更多信息可参见 `ARRL 的 Getting Licensed 页面 <http://www.arrl.org/getting-licensed>`_ 。
+我建议所有想用 SDR 做发射的人都去考一个业余无线电执照，更多信息可参见 `ARRL 关于如何考取执照的介绍 <http://www.arrl.org/getting-licensed>`_ 。
 
 如果有人对哪些行为被允许、哪些不被允许有更详细的信息，请给我发邮件。
 
@@ -350,7 +357,7 @@ Part 15 规定确实为不同频段规定了最大发射功率和接收功率级
 
     sample_rate = 1e6 # Hz
     center_freq = 915e6 # Hz
-    num_samps = 100000 # 每次调用 rx() 返回的样本数
+    num_samps = 100000 # 每次调用 rx() 返回的采样点数
 
     sdr = adi.Pluto("ip:192.168.2.1")
     sdr.sample_rate = int(sample_rate)
@@ -367,14 +374,14 @@ Part 15 规定确实为不同频段规定了最大发射功率和接收功率级
     sdr.gain_control_mode_chan0 = 'manual'
     sdr.rx_hardwaregain_chan0 = 0.0 # dB，增大该值可以提高接收增益，但要小心不要让 ADC 饱和
 
-    # 创建发射波形（QPSK，每个符号 16 个样本）
+    # 创建发射波形（QPSK，每个符号 16 个采样点）
     num_symbols = 1000
     x_int = np.random.randint(0, 4, num_symbols) # 0 到 3
     x_degrees = x_int*360/4.0 + 45 # 45、135、225、315 度
     x_radians = x_degrees*np.pi/180.0 # sin() 和 cos() 使用的是弧度
     x_symbols = np.cos(x_radians) + 1j*np.sin(x_radians) # 生成我们的 QPSK 复符号
-    samples = np.repeat(x_symbols, 16) # 每个符号 16 个样本（矩形脉冲）
-    samples *= 2**14 # PlutoSDR 要求样本范围在 -2^14 到 +2^14 之间，而不是某些 SDR 使用的 -1 到 +1
+    samples = np.repeat(x_symbols, 16) # 每个符号 16 个采样点（矩形脉冲）
+    samples *= 2**14 # PlutoSDR 要求采样值在 -2^14 到 +2^14 之间，而不是某些 SDR 使用的 -1 到 +1
 
     # 启动发射机
     sdr.tx_cyclic_buffer = True # 启用循环缓冲区
@@ -384,7 +391,7 @@ Part 15 规定确实为不同频段规定了最大发射功率和接收功率级
     for i in range (0, 10):
         raw_data = sdr.rx()
 
-    # 接收样本
+    # 接收采样点
     rx_samples = sdr.rx()
     print(rx_samples)
 
@@ -400,20 +407,22 @@ Part 15 规定确实为不同频段规定了最大发射功率和接收功率级
     plt.figure(0)
     plt.plot(np.real(rx_samples[::100]))
     plt.plot(np.imag(rx_samples[::100]))
-    plt.xlabel("Time")
+    plt.xlabel("时间")
 
     # 绘制频域图
     plt.figure(1)
     plt.plot(f/1e6, psd_dB)
-    plt.xlabel("Frequency [MHz]")
-    plt.ylabel("PSD")
+    plt.xlabel("频率 [MHz]")
+    plt.ylabel("功率谱密度（PSD）")
     plt.show()
 
 
 如果你的天线或线缆连接正确，你应该会看到类似下图的结果：
 
-.. image:: ../_images/pluto_tx_rx.svg
+.. image:: images/pluto_tx_rx_zh.svg
    :align: center
+   :target: ../_images/pluto_tx_rx_zh.svg
+   :alt: PlutoSDR 同时收发 QPSK 信号时，接收信号的时域波形和功率谱密度。
 
 一个很好的练习是缓慢调整 :code:`sdr.tx_hardwaregain_chan0` 和 :code:`sdr.rx_hardwaregain_chan0`，确认接收到的信号会按预期变强或变弱。
 
@@ -424,12 +433,12 @@ Maia SDR 与 IQEngine
 想把你的 Pluto 变成电脑或手机上的实时频谱分析仪吗？
 开源的 `Maia SDR <https://maia-sdr.org/>`_ 项目为 Pluto 提供了一个修改过的固件镜像，它会在 Pluto 的 FPGA 上运行 FFT，并在 Pluto 的 ARM CPU 上运行一个 Web 服务器！
 这个 Web 界面可以用来设置频率和其他 SDR 参数，并以瀑布图形式查看时频谱。
-你还可以录制最大 400 MB 的原始 IQ 样本，并将它们下载到电脑或手机上，或者直接在 IQEngine 中查看。
+你还可以录制最多 400 MB 的原始 IQ 采样数据，并将它们下载到电脑或手机上，或者直接在 IQEngine 中查看。
 
-安装最新版本的 Maia Pluto 固件时，先下载 `latest release <https://github.com/maia-sdr/plutosdr-fw/releases/>`_，具体要选文件名为 :code:`plutosdr-fw-maia-sdr-vX.Y.Z.zip` 的那个。
+要安装 Maia Pluto 固件，先下载 `最新发布的版本 <https://github.com/maia-sdr/plutosdr-fw/releases/>`_ ，具体要选文件名为 :code:`plutosdr-fw-maia-sdr-vX.Y.Z.zip` 的那个。
 解压后，将其中的 :code:`pluto.frm` 文件复制到 Pluto 的大容量存储设备中（它看起来就像一个 U 盘），然后弹出 Pluto（不要拔线）。
 这和升级 Pluto 固件的过程是一样的；设备会闪烁几分钟，然后自动重启。
-最后，像我们在 “hack Pluto” 一节中那样，通过终端执行 :code:`ssh root@192.168.2.1` 来 SSH 登录 Pluto，默认密码为 :code:`analog`。
+最后，像我们在 :ref:`hack-plutosdr` 一节中那样，在终端中执行 :code:`ssh root@192.168.2.1` 登录 Pluto，默认密码为 :code:`analog`。
 登录之后，你需要按顺序逐条执行下面这三条命令：
 
 .. code-block:: bash
@@ -451,9 +460,9 @@ Maia SDR 与 IQEngine
    :align: center
    :alt: Maia SDR 截图
 
-想测试 Maia 能跑多快，可以尝试把 :code:`Spectrum Rate` 调到 100 Hz 或更高。
-除了频率、采样率和增益等常见 SDR 旋钮之外，你还可以点击底部的 :code:`Record` 按钮，把原始 IQ 样本录制到 Pluto 的板载内存中。
-随后你可以点击 :code:`Recording` 按钮，再点击 :code:`View in IQEngine` 链接，在 IQEngine 中查看录制内容，如下图所示，或者把文件保存到你的设备上。
+想测试 Maia 能跑多快，可以尝试把频谱刷新率（:code:`Spectrum Rate`）调到 100 Hz 或更高。
+除了频率、采样率和增益等常见的 SDR 设置之外，你还可以点击底部的 “录制”（:code:`Record`）按钮，把原始 IQ 采样数据录制到 Pluto 的板载内存中。
+随后你可以点击 “录制内容”（:code:`Recording`）按钮，再点击 “在 IQEngine 中查看”（:code:`View in IQEngine`）链接，就能看到如下图所示的录制内容。你也可以把文件保存到自己的设备上。
 
 .. image:: ../_images/IQEngine_from_Maia.png
    :scale: 40 %
@@ -478,11 +487,11 @@ PlutoSDR Python 练习
 练习 1：测出你的 USB 吞吐量
 #########################################
 
-让我们尝试从 PlutoSDR 接收样本，同时看看通过 USB 2.0 连接，每秒到底能推多少样本到主机上。
+让我们试着从 PlutoSDR 接收采样点，看看通过 USB 2.0 连接，每秒到底能向主机传送多少个采样点。
 
-**你的任务是编写一个 Python 脚本，测量 Python 端每秒实际接收到的样本数。也就是说，要统计接收到的总样本数并记录所花费的时间，然后用它们算出速率。接着，尝试不同的 :code:`sample_rate` 和 :code:`buffer_size`，看看它们会如何影响可达到的最高速率。**
+**你的任务是编写一个 Python 脚本，测量 Python 端每秒实际接收到的采样点数。也就是说，要统计接收到的采样点总数并记录所花费的时间，然后用它们算出速率。接着，尝试不同的 :code:`sample_rate` 和 :code:`buffer_size`，看看它们会如何影响可达到的最高速率。**
 
-请记住，如果你每秒接收到的样本数小于设定的 :code:`sample_rate`，那就说明有一部分样本丢失了，而这在高采样率下很可能发生。
+请记住，如果你每秒接收到的采样点数小于设定的 :code:`sample_rate`，那就说明有一部分采样点丢失了，而这在高采样率下很可能发生。
 Pluto 只使用 USB 2.0。
 
 下面这段代码可以作为起点，并且其中已经包含了完成任务所需的基础设置。
@@ -501,8 +510,8 @@ Pluto 只使用 USB 2.0。
  sdr.sample_rate = int(sample_rate)
  sdr.rx_rf_bandwidth = int(sample_rate) # 滤波器截止频率，这里先直接设成和采样率一样
  sdr.rx_lo = int(center_freq)
- sdr.rx_buffer_size = 1024 # 这是 Pluto 用来缓存样本的缓冲区大小
- samples = sdr.rx() # 从 Pluto 接收样本
+ sdr.rx_buffer_size = 1024 # 这是 Pluto 用来缓存采样点的缓冲区大小
+ samples = sdr.rx() # 从 Pluto 接收采样点
 
 此外，为了测量某段代码执行了多久，你可以使用下面的方式：
 
@@ -511,22 +520,22 @@ Pluto 只使用 USB 2.0。
  start_time = time.time()
  # 做一些事情
  end_time = time.time()
- print('seconds elapsed:', end_time - start_time)
+ print('耗时：', end_time - start_time, '秒')
 
 下面是一些提示，帮助你开始：
 
-提示 1：你需要把 :code:`samples = sdr.rx()` 放进一个循环里反复执行很多次（例如 100 次）。每次调用 :code:`sdr.rx()` 时，都要统计返回了多少样本，同时记录经过了多少时间。
+提示 1：你需要把 :code:`samples = sdr.rx()` 放进一个循环里反复执行很多次（例如 100 次）。每次调用 :code:`sdr.rx()` 时，都要统计返回了多少个采样点，同时记录经过了多少时间。
 
-提示 2：虽然你要计算的是每秒样本数，但这并不意味着你必须刚好采 1 秒。你只需要把接收到的样本总数除以所经过的时间即可。
+提示 2：虽然我们要计算的是每秒接收到的采样点数，但这并不意味着你必须刚好采 1 秒。只需将接收到的采样点总数除以所用的时间（以秒为单位）即可。
 
-提示 3：就像示例里那样，先从 :code:`sample_rate = 10e6` 开始，因为这个速率已经远远超出了 USB 2.0 的承载能力。这样你就能看到究竟有多少数据真的传了过来。然后你可以调整 :code:`rx_buffer_size`，把它调得大很多，看看会发生什么。等你写好了可运行脚本并尝试过不同的 :code:`rx_buffer_size` 后，再去调整 :code:`sample_rate`。最终找出你需要把采样率降到多低，才能在 Python 中 100% 接收所有样本（也就是达到 100% 占空比采样）。
+提示 3：就像示例里那样，先从 :code:`sample_rate = 10e6` 开始，因为这个速率已经远远超出了 USB 2.0 的承载能力。这样你就能看到究竟有多少数据真的传了过来。然后你可以调整 :code:`rx_buffer_size`，把它调得大很多，看看会发生什么。等你写好了可运行脚本并尝试过不同的 :code:`rx_buffer_size` 后，再去调整 :code:`sample_rate`。最终找出你需要把采样率降到多低，才能在 Python 中 100% 接收所有采样点（也就是达到 100% 占空比采样）。
 
 提示 4：在那个循环里调用 :code:`sdr.rx()` 时，尽量少做别的事情，避免额外增加执行延迟。不要在循环内部做昂贵操作，比如反复打印。
 
 通过这个练习，你会对 USB 2.0 的最大吞吐量建立一个直观认识。
 你也可以上网查找资料，验证自己的结果是否合理。
 
-额外挑战：试着修改 :code:`center_freq` 和 :code:`rx_rf_bandwidth`，看看它们是否会影响你从 Pluto 接收样本的速率。
+额外挑战：试着修改 :code:`center_freq` 和 :code:`rx_rf_bandwidth`，看看它们是否会影响你从 Pluto 接收采样点的速率。
 
 
 练习 2：创建时频谱/瀑布图
@@ -557,13 +566,13 @@ Pluto+（也叫 Pluto Plus）是原版 PlutoSDR 的非官方升级版本，主�
 .. image:: ../_images/pluto_plus.png
    :scale: 70 %
    :align: center
-   :alt: Pluto Plus
+   :alt: Pluto Plus 实物图
 
 以太网口是一个非常大的升级，因为它极大提高了你在 100% 占空比接收或发射时能够达到的采样率。
-Pluto 和 Pluto+ 默认都用 16 位来表示 I 和 Q，尽管它实际上只有一个 12 位 ADC，因此每个 IQ 样本总共占 4 个字节。
-按 90% 传输效率估算，千兆以太网约等于 900 Mb/s，也就是 112.5 MB/s，因此若每个 IQ 样本占 4 字节，那么如果你想在较长时间内（例如超过 1 秒）把所有样本都接收下来，对应的最大采样率大约是 28 MHz。
+Pluto 和 Pluto+ 默认都用 16 位来表示 I 和 Q，尽管它实际上只有一个 12 位 ADC，因此每个 IQ 采样点总共占 4 个字节。
+按 90% 的传输效率估算，千兆以太网每秒能传输 900 Mb，也就是 112.5 MB。每个 IQ 采样点占 4 字节，因此，如果你想连续接收一段时间（例如超过 1 秒）又不丢失采样点，最高采样率大约就是 28 MHz。
 作为对比，USB 3.0 大约可以做到 56 MHz，而 USB 2.0 大约是 5 MHz。
-除此之外，你的电脑性能、你打算在这些样本上运行的具体 DSP 应用（或者如果你只是录制到文件中，那么磁盘写入速度）也都会形成额外瓶颈。
+除此之外，你的电脑性能、你打算在这些采样点上运行的具体 DSP 应用（或者如果你只是录制到文件中，那么磁盘写入速度）也都会形成额外瓶颈。
 对于基于 Python 的 SDR 应用来说，通过以太网使用 Pluto+ 时，更现实的采样率通常接近 10 MHz。
 
 .. image:: ../_images/pluto_plus_pcb.jpg
@@ -575,10 +584,10 @@ Pluto 和 Pluto+ 默认都用 16 位来表示 I 和 Q，尽管它实际上只有
 然后给 Pluto+ 重新上电。
 此时你应该就能通过刚刚填入的 IP 地址，经由以太网 SSH 到 Pluto+ 了。
 如果这样可以工作，你就可以把 micro USB 线改插到 5V 供电口，让它只负责给 Pluto+ 供电，而所有通信都通过以太网完成。
-请记住，即使是普通的 PlutoSDR（以及 Pluto+），也能够以最高 61 MHz 的带宽进行采样，并一次抓取大约 1000 万个连续样本，只要你在两次抓取之间稍作等待即可，因此它依然非常适合做强大的频谱感知应用。
+请记住，即使是普通的 PlutoSDR（以及 Pluto+），也能够以最高 61 MHz 的带宽进行采样，并一次抓取大约 1000 万个连续的采样点，只要你在两次抓取之间稍作等待即可，因此它依然非常适合做强大的频谱感知应用。
 
 Pluto+ 的 Python 代码与普通 PlutoSDR 完全一样，只需要把 :code:`192.168.2.1` 替换成你为以太网设置的 IP 地址即可。
-你可以试着在循环中不断接收样本，并统计每秒接收到了多少，从而看看在 Python 端仍然能够每秒接收到接近设定采样率样本数的情况下，采样率究竟能推多高。
+你可以试着在循环中不断接收采样点，并统计每秒收到的采样点数。逐渐调高采样率，看看调到多高时，Python 端每秒收到的采样点数还能接近设定的采样率。
 提示：把 :code:`rx_buffer_size` 调得非常大，会有助于提高吞吐量。
 
 ************
@@ -592,7 +601,7 @@ AntSDR 的独特之处在于，它既可以像 Pluto 一样使用 IIO 库工作�
 这两套固件本质上都是在 Analog Devices/Ettus 原始固件基础上做了极少量修改，以适配 AntSDR 的硬件。
 另一个特别之处是，你可以购买安装了 9363 或 9361 芯片的版本；虽然它们在功能上是同一类芯片，但 9361 在工厂分档时会被归为具有更高高频性能的版本。
 注意，Pluto 和 Pluto+ 都只使用 9363。
-AntSDR 的规格说明声称，基于 9363 的版本最高只能到 3.8 GHz、采样率最高 20 MHz，但事实并非如此；它实际上可以达到完整的 6 GHz，以及大约 60 MHz 的采样率（当然，1 Gb 以太网上无法长期传回 100% 的样本）。
+AntSDR 的规格说明声称，基于 9363 的版本最高只能到 3.8 GHz、采样率最高 20 MHz，但事实并非如此；它实际上可以达到完整的 6 GHz，以及大约 60 MHz 的采样率（当然，1 Gb 以太网上无法长期传回 100% 的采样点）。
 和其他 Pluto 一样，AntSDR 也是一台 2x2 设备，第二路发射和接收通道可以通过板上的 U.FL 接头访问。
 其余射频性能和技术指标则与 Pluto/Pluto+ 相近甚至完全相同。
 它可以从 `Crowd Supply <https://www.crowdsupply.com/microphase-technology/antsdr-e200#products>`_ 和 AliExpress 购买。
@@ -607,7 +616,7 @@ AntSDR 上那个小小的 DIP 开关用于在 SD 卡启动和板载 Quad SPI（Q
 
 下面展示的是 E200 的方框图。
 
-.. image:: ../_images/AntSDR_E200_block_diagram.png
+.. image:: images/AntSDR_E200_block_diagram_zh.svg
    :scale: 80 %
    :align: center
    :alt: AntSDR E200 方框图
@@ -617,7 +626,7 @@ AntSDR 上那个小小的 DIP 开关用于在 SD 卡启动和板载 Quad SPI（Q
 另外，如果你能够 SSH 登录到设备，也可以使用下面这条命令修改设备的 IP 地址： :code:`fw_setenv ipaddr_eth 192.168.2.1` ，只需把这里的 IP 替换成你想要的地址即可。
 Pluto/IIO 固件可以在这里找到： `AntSDR Pluto 固件仓库`_ ，USRP/UHD 固件在这里： `AntSDR UHD 固件仓库`_ 。
 
-如果你的 SD 卡里没有附带 USRP/UHD 驱动，或者你想安装最新版，那么可以参考 `MicroPhase 的 Quick Start Guide`_ ，在 AntSDR 上安装 USRP/UHD 固件，同时在你的主机上安装一份经过轻微修改的 UHD 主机端驱动。
+如果你的 SD 卡里没有附带 USRP/UHD 驱动，或者你想安装最新版，那么可以参考 `MicroPhase 的快速入门指南`_ ，在 AntSDR 上安装 USRP/UHD 固件，同时在你的主机上安装一份经过轻微修改的 UHD 主机端驱动。
 之后你就可以像平常一样使用 ``uhd_find_devices`` 和 ``uhd_usrp_probe`` (更多信息以及适用于 AntSDR 的 USRP 模式示例代码，请参见 USRP 章节)。
 下面这些命令是在 Ubuntu 22 上安装主机端代码时使用的：
 
@@ -787,8 +796,8 @@ Pluto/IIO 固件可以在这里找到： `AntSDR Pluto 固件仓库`_ ，USRP/UH
  samples = usrp.recv_num_samps(10000, 100e6, 1e6, [0], 50)
  print(samples[0:10])
 
-这段代码会在中心频率 100 MHz、采样率 1 MHz、增益 50 dB 的设置下接收 10,000 个样本。
-它会打印前 10 个样本的 IQ 值，以确认一切正常。
+这段代码会在中心频率 100 MHz、采样率 1 MHz、增益 50 dB 的设置下接收 10,000 个采样点。
+它会打印前 10 个采样点的 I 和 Q 值，以确认一切正常。
 后续步骤以及更多示例，请参见 :ref:`usrp-chapter` 章节。
 
 如果 :code:`import uhd` 报出 :code:`ModuleNotFoundError`，你可能需要把下面这一行加入你的 :code:`.bashrc` 文件：
@@ -800,7 +809,7 @@ Pluto/IIO 固件可以在这里找到： `AntSDR Pluto 固件仓库`_ ，USRP/UH
 
 .. _AntSDR Pluto 固件仓库: https://github.com/MicroPhase/antsdr-fw-patch
 .. _AntSDR UHD 固件仓库: https://github.com/MicroPhase/antsdr_uhd
-.. _MicroPhase 的 Quick Start Guide: https://github.com/MicroPhase/antsdr_uhd?tab=readme-ov-file#quick-start-guide
+.. _MicroPhase 的快速入门指南: https://github.com/MicroPhase/antsdr_uhd?tab=readme-ov-file#quick-start-guide
 
 
 

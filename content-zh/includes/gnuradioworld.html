@@ -1,0 +1,24 @@
+<script>
+// Translated pages on pysdr.org do not send the isolation headers required by Run.
+document.addEventListener("DOMContentLoaded", () => {
+  for (const example of document.querySelectorAll(".grw-example")) {
+    const link = example.querySelector("a[href]");
+    if (!link) continue;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    if (!window.crossOriginIsolated || typeof SharedArrayBuffer === "undefined") continue;
+
+    // The example page uses e.g. analog/sampling-aliasing, the editor uses analog/sampling_aliasing.
+    const match = link.pathname.match(/^\/examples\/(\w+\/[\w-]+)\/$/);
+    if (!match) continue;
+    const frame = document.createElement("iframe");
+    frame.title = "PySDR：" + link.textContent;
+    frame.loading = "lazy";
+    frame.allow = "cross-origin-isolated; fullscreen";
+    frame.style.cssText = "display:block; width:100%; aspect-ratio:21/9; min-height:345px; border:0; margin:18px auto 26px;";
+    frame.src = "https://gnuradioworld.com/?embed=1&zoom=60%#example=" + match[1].replaceAll("-", "_");
+    link.textContent = "在新标签页中打开“" + link.textContent + "”";
+    example.replaceChildren(frame, link);
+  }
+});
+</script>

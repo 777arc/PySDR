@@ -4,7 +4,10 @@
 IQ 文件与 SigMF
 ##################
 
-在前文的所有 Python 示例中，我们将信号存储为了类型为 “complex float” 的一维 NumPy 数组。
+.. raw:: html
+   :file: includes/navigation.html
+
+在前面的 Python 示例中，我们一直用一维 NumPy 数组来存储信号，数组中的每个元素都是一个浮点复数（complex float）。
 在这一章中，我们将学习如何将信号存储到文件以及如何读入到 Python 里，同时介绍 SigMF 标准。
 将信号数据存储在文件中是非常有用的：有时你需要对信号做离线分析、与同事分享、或者打包成数据集。
 
@@ -31,6 +34,7 @@ IQ 文件与 SigMF
 .. image:: ../_images/binary_file.png
    :scale: 70 %
    :align: center
+   :alt: IQ 采样点以二进制的形式保存在文件中。
 
 在 Python 中，默认的复数类型是 :code:`np.complex128`，它使用两个 64 位浮点数（:code:`'float64'`）来表示一个复数。
 但是在 DSP/SDR 领域，我们倾向于使用 16 位整数或 32 位浮点数，
@@ -58,7 +62,7 @@ Python 代码示例
     x_int = np.random.randint(0, 4, num_symbols) # 0 到 3
     x_degrees = x_int*360/4.0 + 45 # 45, 135, 225, 315 度
     x_radians = x_degrees*np.pi/180.0 # sin() 和 cos() 以弧度为输入
-    x_symbols = np.cos(x_radians) + 1j*np.sin(x_radians) # 这里创建了 QSPK 复数符号
+    x_symbols = np.cos(x_radians) + 1j*np.sin(x_radians) # 这里创建了 QPSK 复数符号
     n = (np.random.randn(num_symbols) + 1j*np.random.randn(num_symbols))/np.sqrt(2) # 单位功率的 AWGN（加性高斯白噪声）
     r = x_symbols + n * np.sqrt(0.01) # 叠加功率为 0.01 单位的噪声
     print(r)
@@ -111,13 +115,15 @@ Python 代码示例
  samples /= 32768 # 转换到 -1 至 + 1 之间 (此步骤可选)
  samples = samples[::2] + 1j*samples[1::2] # 转换为 IQIQIQ... 格式
 
+（译者注：这里的 :code:`samples` 还是一个 :code:`int16` 数组，直接执行 :code:`samples /= 32768` 会报错。若要对采样值进行归一化，可以写成 :code:`samples = samples / 32768` 。）
+
 *****************************
 从 MATLAB 迁移而来
 *****************************
 
 如果你正在尝试从 MATLAB 迁移到 Python，你可能会想知道如何将 MATLAB 变量和 .mat 文件保存为二进制 IQ 文件。
 首先我们需要选择一个数据类型。
-例如，如果我们的采样点原始数据是介于 -127 和 +127 之间的整数，那么我们可以使用 8 位整数（:code:`'int8'`）。
+例如，如果我们的原始采样值是介于 -127 和 +127 之间的整数，那么我们可以使用 8 位整数（:code:`'int8'`）。
 在这种情况下，我们可以使用以下 MATLAB 代码将采样点保存到二进制 IQ 文件中：
 
 .. code-block:: MATLAB
@@ -136,16 +142,16 @@ Python 代码示例
 
  samples = np.fromfile('samples.iq', np.int8)
  samples = samples[::2] + 1j*samples[1::2]
- print(samples[0:20]) # 检查前 20 个采样点取值是否和 MATLAB 中看到的一致
+ print(samples[0:20]) # 检查前 20 个采样值是否和 MATLAB 中看到的一致
 
-对于 :code:`'float32'` 类型的数据，你可以在 Python 中使用 :code:`np.complex64` （它的实部需部即依次交错的 :code:`'float32'`），这样你就可以跳过 :code:`samples[::2] + 1j*samples[1::2]` 这一步，因为 NumPy 会自动将浮点数两两组合为复数。
+对于 :code:`'float32'` 类型的数据，你可以在 Python 中使用 :code:`np.complex64` （它的实部和虚部以交错的方式存储，每个分量都是 :code:`'float32'`），这样你就可以跳过 :code:`samples[::2] + 1j*samples[1::2]` 这一步，因为 NumPy 会自动将浮点数两两组合为复数。
 
 *********************************
 可视化分析 IQ 文件（RF 记录）
 *********************************
 
 虽然我们在 :ref:`freq-domain-chapter` 章节学习了如何用代码绘制时频谱（瀑布图），但那肯定不如直接用现成的软件快捷简单。
-如果你需要分析 RF 记录（IQ 文件）且不想安装任何软件，那么推荐你使用 `IQEngine <https://iqengine.org>`_ 网站，它是一个用于分析、处理和共享 RF 记录的完整工具包。
+如果你需要分析 RF 记录（IQ 文件）且不想安装任何软件，那么推荐你使用 `IQEngine <https://iqengine.org>`__ 网站，它是一个用于分析、处理和共享 RF 记录的完整工具包。
 
 如果你想安装专门的应用程序，可以使用 `inspectrum <https://github.com/miek/inspectrum>`_ 。inspectrum 是一个相当简单但功能强大的 RF 可视化工具，可以调节色彩映射范围和 FFT 窗口大小。你可以按住 Alt 键并使用滚轮来在时间轴上进行移动。
 还可以用内置的测量光标来定位信号之间的时间差，它还支持导出 RF 中的片段到新文件。在 Ubuntu/Debian 系统上，你可以按照以下步骤安装：
@@ -165,24 +171,25 @@ Python 代码示例
 .. image:: ../_images/inspectrum.jpg
    :scale: 30 %
    :align: center
+   :alt: 使用 Inspectrum 查看 IQ 文件中的信号。
 
 *************************
 最大值与饱和
 *************************
 
-当从 SDR 设备接收采样点数据时，你必须了解这些数据的最大值。
+从 SDR 接收数据时，你必须知道它能输出的最大采样值是多少。
 许多 SDR 设备默认最大值为 1.0，最小值为 -1.0，以浮点数类型输出。
-还有一些 SDR 设备会以整数形式提供样本（通常是 :code:`'int16'` ），在这种情况下，最大和最小值分别会是 +32767 和 -32768（除非另有说明），
+还有一些 SDR 设备会以整数形式输出采样值（通常是 :code:`'int16'` ），在这种情况下，最大值和最小值分别为 +32767 和 -32768（除非另有说明），
 你可以选择除以 32,768 将其归一化为 -1.0 到 1.0 之间的浮点数。
-了解你的 SDR 输出的最大值非常重要：当接收到一个极端响亮的信号（或者接收增益设置得太高）时，接收器将会 “饱和（Saturate）”，此时，超越饱和值的采样点的值将全部被截断（毕竟 ADC 的硬件位数是有限的）。
+为什么要了解 SDR 输出的最大采样值呢？当接收到的信号太强（或者接收增益设置得太高）时，接收机就会 “饱和（Saturate）”，超出范围的采样值都会被截断（毕竟 ADC 的位数是有限的）。
 在开发 SDR 应用时，请时刻警惕饱和的出现。
 
 一个饱和的信号在时域内看起来就像锯齿一样不平滑：
 
-.. image:: ../_images/saturated_time.png
+.. image:: images/saturated_time_zh.svg
    :scale: 30 %
    :align: center
-   :alt: Example of a saturated receiver where the signal is clipped
+   :alt: 接收机饱和时，信号的波峰和波谷都被截断了。
 
 饱和导致的截断会在时域上制造突变，这会让频域看起来很糊。
 换句话说，频域会包含由于截断而引入的错误特征，这些特征并不属于真实信号，并且可能会在我们后续分析信号时导致误解。
@@ -193,12 +200,12 @@ SigMF 与 IQ 文件标注
 
 因为 IQ 文件本身并不包含任何元数据（metadata），所以常见的做法是顺便创建第二个文件（文件名相同但文件扩展名是 :code:`.txt` 或其他类型），
 让这个文件记录信号的相关信息，至少要包括收集信号的采样率，以及 SDR 设备的接收中心频率。
-在分析信号之后，元数据文件还可以包含针对有趣特征采样点的索引范围，例如能量峰值点所在的位置。
-索引是一个从 0 递增的整数，唯一对应到一个位置上递增的采样点（即一个复数）。
-比如，假设你知道从第 492342 个样本点到第 528492 个样本点之间有能量，那么你可以读取文件后直接提取对应数组：:code:`samples[492342:528493]`。
+分析信号之后，我们还可以在元数据文件中记录感兴趣的那段信号所对应的采样点序号范围，比如能量峰值出现在哪一段。
+文件中的每个 IQ 采样点（即一个复数）都有一个序号，从 0 开始依次递增。
+比如，假设你知道能量集中在序号为 492342 到 528492 的采样点之间，那么读入文件后，就可以直接用 :code:`samples[492342:528493]` 取出这段信号。
 
 幸运的是，目前已经有了针对信号记录的元数据格式的开放标准，称为 `SigMF <https://github.com/sigmf/SigMF>`_ 。
-通过使用 SigMF 这样的开放标准，多方可以更轻松地共享 RF 记录，并使用不同的工具来操作相同的数据集，例如 `IQEngine <https://iqengine.org/sigmf>`_ 。
+通过使用 SigMF 这样的开放标准，多方可以更轻松地共享 RF 记录，并使用不同的工具来操作相同的数据集，例如 `IQEngine <https://iqengine.org/sigmf>`__ 。
 它还可以防止 RF 数据集的 “位腐烂（Bitrot）”：随着时间的推移，由于一些细节没有与记录本身放在一起，这些细节就因为遗忘而丢失掉了，只能重新花力气和时间分析。
 
 使用 SigMF 描述你的 IQ 文件的最简单的方式是：将 :code:`.iq` 文件重命名为 :code:`.sigmf-data`，
@@ -213,7 +220,7 @@ SigMF 与 IQ 文件标注
      "global": {
          "core:datatype": "cf32_le",
          "core:sample_rate": 1000000,
-         "core:hw": "PlutoSDR with 915 MHz whip antenna",
+         "core:hw": "配有 915 MHz 鞭状天线的 PlutoSDR",
          "core:author": "Art Vandelay",
          "core:version": "1.0.0"
      },
@@ -259,17 +266,17 @@ SigMF 与 IQ 文件标注
 
  # 创建元数据
  meta = SigMFFile(
-     data_file='qpsk_in_noise.sigmf-data', # extension is optional
+     data_file='qpsk_in_noise.sigmf-data', # 可以省略扩展名
      global_info = {
          SigMFFile.DATATYPE_KEY: 'cf32_le',
          SigMFFile.SAMPLE_RATE_KEY: 8000000,
-         SigMFFile.AUTHOR_KEY: 'Your name and/or email',
-         SigMFFile.DESCRIPTION_KEY: 'Simulation of BPSK with noise',
+         SigMFFile.AUTHOR_KEY: '你的姓名或电子邮箱，也可以两者都填',
+         SigMFFile.DESCRIPTION_KEY: '叠加了噪声的 QPSK 信号仿真',
          SigMFFile.VERSION_KEY: sigmf.__version__,
      }
  )
 
- # 在索引 0 号位记录一个标记信息
+ # 从序号为 0 的采样点开始记录采集信息
  meta.add_capture(0, metadata={
      SigMFFile.FREQUENCY_KEY: 915000000,
      SigMFFile.DATETIME_KEY: dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -277,7 +284,7 @@ SigMF 与 IQ 文件标注
 
  # 检查错误后保存文件
  meta.validate()
- meta.tofile('qpsk_in_noise.sigmf-meta') # 这个后缀可以自定义
+ meta.tofile('qpsk_in_noise.sigmf-meta') # 这里也可以省略扩展名
 
 你仅需将上面代码中的 :code:`8000000` 和 :code:`915000000` 分别替换为你所使用的采样率和中心频率。
 
@@ -306,7 +313,7 @@ SigMF 与 IQ 文件标注
 .. image:: ../_images/sigmf_logo.gif
    :scale: 100 %
    :align: center
-   :alt: The SigMF logo animation
+   :alt: 用 SigMF 文件中的 IQ 采样点绘制的 SigMF 标志动画。
 
 如果你好奇的话，可以自己试试用下面这段 Python 代码读取它们的 `Logo 文件  <https://github.com/sigmf/SigMF/tree/main/logo>`_ 并生成以上的动画。
 
@@ -336,7 +343,7 @@ SigMF 与 IQ 文件标注
     filenames = []
     output_dir = Path(temp_dir)
     for i in range(num_frames):
-        print(f"frame {i} out of {num_frames}")
+        print(f"当前帧的索引为 {i}，总帧数为 {num_frames}")
         # 生成每一帧
         fig, ax = plt.subplots(figsize=(5, 5))
         samples_frame = samples[i*samples_per_frame:(i+1)*samples_per_frame]
@@ -355,12 +362,12 @@ SigMF 与 IQ 文件标注
     iio.imwrite('sigmf_logo.gif', images, fps=20)
 
 **************************************
-面向阵列记录的 SigMF Collection
+使用 SigMF 集合记录多通道信号
 **************************************
 
 如果你拥有相控阵（Phased Array）、MIMO 数字阵列、TDOA 传感器等设备，从而需要记录多通道的 RF 数据，那么你可能想知道如何使用 SigMF 将几个流（Stream）的原始 IQ 存储到文件中。
-SigMF **Collection** 系统专为这些应用程序而设计。
-一个 Collection 由一组 SigMF 记录（Recording）（如上文所介绍，每个都是一个元数据文件和一个数据文件）构成，其中使用顶层 :code:`.sigmf-collection` JSON 文件对这个分组进行记录。
+SigMF 中的 **集合（Collection）** 就是为此设计的。
+一个集合由多条 SigMF 记录（Recording）组成。回忆一下，每条记录都包含一个元数据文件和一个数据文件。我们再用一个扩展名为 :code:`.sigmf-collection` 的 JSON 文件来描述这个集合。
 这个 JSON 文件非常简单：内部包含 SigMF 的版本、一个可选的描述，一个 “streams” 列表（集合中每个 SigMF 记录的基本名称）。
 以下给出了一个 :code:`.sigmf-collection` 文件的示例：
 
@@ -369,7 +376,7 @@ SigMF **Collection** 系统专为这些应用程序而设计。
     {
         "collection": {
             "core:version": "1.2.0",
-            "core:description": "a 4-element phased array recording",
+            "core:description": "使用 4 阵元相控阵记录的信号",
             "core:streams": [
                 {
                     "name": "channel-0"
@@ -401,12 +408,12 @@ SigMF 记录的名称不一定得是 :code:`channel-0` ， :code:`channel-1` 等
 * :code:`channel-3.sigmf-data`
 
 你可能注意到了，这样的 RF 记录会制造大量文件，比如一个 16 通道的阵列就会产生 33 个文件！
-正因如此，SigMF 引入了 **Archive** 系统，其本质上就是由 SigMF 打包（Tarball-ing）这一组文件。
-虽说是打包，但 SigMF Archive 文件使用扩展名 :code:`.sigmf`，而不是常见的 :code:`.tar` ！
+正因如此，SigMF 引入了 **归档（Archive）** ，说白了就是用 tar 将这些文件打包到一起。
+注意，SigMF 归档文件的扩展名是 :code:`.sigmf` ，可别把它写成常见的 :code:`.tar` 了！
 许多人默认 :code:`.tar` 文件是压缩过的，但实际上它们并不是，:code:`.tar` 只是一种将文件组合在一起的方式（本质上是文件串联，没有压缩）。
-你可能也见过 :code:`.tar.gz` 文件，这才一个已经用 gzip 压缩过的 tarball（打包文件）。
-对于 SigMF Archive 文件，我们不会对其进行压缩，因为数据文件本身已是二进制的，压缩效果往往一般。
-如果你想用 Python 创建一个 SigMF Archive，你可以像下面这样将一个目录中的所有文件打包（Tarball-ing）在一起：
+你可能也见过 :code:`.tar.gz` 文件，这才是用 gzip 压缩过的 tar 归档文件。
+我们通常不会压缩 SigMF 归档文件，因为对这些二进制的 IQ 数据进行压缩，往往也节省不了多少空间。
+如果你想用 Python 创建一个 SigMF 归档文件，可以像下面这样将一个目录中的所有文件打包到一起：
 
 .. code-block:: python
 
@@ -453,7 +460,7 @@ SigMF 记录的名称不一定得是 :code:`channel-0` ， :code:`channel-1` 等
 然后，要读取特定数量的字节，你可以使用 :code:`.read(num_bytes)` 。
 请确保字节数是数据类型的字节长度的整数倍！
 
-总结，创建一个新的 SigMF Collection Archive 需要执行以下步骤：
+总结一下，要将一个 SigMF 集合打包成归档文件，我们需要做以下几件事：
 
 1. 为每个通道的数据创建 :code:`.sigmf-meta` 和 :code:`.sigmf-data` 文件
 2. 创建 :code:`.sigmf-collection` 文件
@@ -484,10 +491,10 @@ Blue 文件是二进制文件，按以下顺序包含三个组成部分：
 - 字节 8：数据表示，四个字符，其中 :code:`IEEE` 表示大端序，:code:`EEEI` 表示小端序（最常见）。
 - 字节 24：扩展头开始位置，一个 int32，以 512 字节块为单位。
 - 字节 28：扩展头大小，一个 int32，以字节表示。
-- 字节 264：采样之间的时间间隔，即 1/sample_rate，作为 float64 以秒表示。
+- 字节 264：相邻两个采样点之间的时间间隔，即 1/sample_rate，作为 float64 以秒表示。
 
 例如，:code:`CI` 相当于 SigMF 的 :code:`ci16_le` ， :code:`CF` 是 SigMF 的 :code:`cf32_le` 。
-尽管扩展头（即尾随字节）的长度和起始位置已指定，偷懒的做法是直接忽略文件的最后几千个 IQ 样本，这样就肯定能避开扩展头，从而避免读取错误的 IQ 值。
+尽管扩展头（即尾随字节）的长度和起始位置已指定，偷懒的做法是直接忽略文件的最后几千个 IQ 采样点，这样通常就能避免把扩展头误当成 IQ 数据读进来。
 
 读取上述字段以及 IQ 数据的 Python 代码如下：
 
@@ -497,33 +504,35 @@ Blue 文件是二进制文件，按以下顺序包含三个组成部分：
     import os
     import matplotlib.pyplot as plt
 
-    filename = 'yourfile.blue' # or cdif
+    filename = 'yourfile.blue' # 也可以是 .cdif 文件
 
     filesize = os.path.getsize(filename)
-    print('File size', filesize, 'bytes')
+    print('文件大小为', filesize, '字节')
     with open(filename, 'rb') as f:
         header = f.read(512)
 
     # 解码头部
-    dtype = header[52:54].decode('utf-8') # eg 'CI'
+    dtype = header[52:54].decode('utf-8') # 例如 'CI'
     endianness = header[8:12].decode('utf-8') # 最好是 'EEEI'！从此以后我们假设它是这样的
-    extended_header_start = int.from_bytes(header[24:28], byteorder='little') * 512 # in units of bytes
+    extended_header_start = int.from_bytes(header[24:28], byteorder='little') * 512 # 单位为字节
     extended_header_size = int.from_bytes(header[28:32], byteorder='little')
     if extended_header_size != filesize - extended_header_start:
-        print('Warning: extended header size seems wrong')
+        print('警告，扩展头的大小似乎有误')
     time_interval = np.frombuffer(header[264:272], dtype=np.float64)[0]
     sample_rate = 1/time_interval
-    print('Sample rate', sample_rate/1e6, 'MHz')
+    print('采样率为', sample_rate/1e6, 'MHz')
 
     # 读取 IQ 数据
     if dtype == 'CI':
         samples = np.fromfile(filename, dtype=np.int16, offset=512, count=(filesize-extended_header_size))
         samples = samples[::2] + 1j*samples[1::2] # 转换为 IQIQIQ...
 
-    # 绘制每 1000 个数据点，确保没有错误读入非 IQ 数据部分
+    # 每隔 1000 个采样点画一个点，确保没有误读 IQ 数据以外的内容
     print(len(samples))
     plt.plot(samples.real[::1000])
     plt.show()
+
+（译者注：:code:`np.fromfile` 的 :code:`count` 指的是要读取的元素个数。上面的代码传入了字节数，可能会把扩展头也读进来。对于本例的 :code:`CI` 格式，如果扩展头紧跟在采样数据之后，扣除文件头的 512 字节，再除以每个 :code:`int16` 所占的 2 字节，就得到了 :code:`count = (extended_header_start - 512) // 2` 。）
 
 “扩展头”（也称为尾随字节），以任意键/值对的形式描述，这些格式在 `Blue 文件格式规范 <https://web.archive.org/web/20150413061156/http://nextmidas.techma.com/nm/nxm/sys/docs/MidasBlueFileFormat.pdf>`_ 的第 3.3 节中有描述。
 它通常包含 RF 频率、增益和接收器/SDR 等信息。下面是解码这些键/值对的 Python 代码，修改自 `此代码 <https://github.com/tkzilla/rsa_api_sandbox/blob/master/cdif_reader.py>`_ ：
@@ -536,7 +545,7 @@ Blue 文件是二进制文件，按以下顺序包含三个组成部分：
     with open(filename, 'rb') as f:
         f.seek(filesize-extended_header_size)
         ext_header = f.read(extended_header_size)
-        print("length of extended header", len(ext_header), '\n')
+        print("扩展头的长度为", len(ext_header), '\n')
 
     def parse_extended_header(idx):
         next_offset = np.frombuffer(ext_header[idx:idx+4], dtype=np.int32)[0]

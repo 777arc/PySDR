@@ -4,6 +4,9 @@
 链路预算
 ##################
 
+.. raw:: html
+   :file: includes/navigation.html
+
 在本章中，我们将学习链路预算（Link Budget）这一概念，
 其中主要包含发送/接收功率、路径损耗（Path Loss）、
 天线增益（Antenna Gain）、噪声（Noise）和信噪比（缩写为 SNR 或 S/N）等细节。
@@ -11,7 +14,7 @@
 ADS-B 是商用飞机使用的一种信号系统，用于实时共享飞机的位置和其他信息。
 
 *************************
-简介
+什么是链路预算？
 *************************
 
 链路预算是一种核算过程。它考虑发射机和接收机之间各种增益和损耗因素、描述无线链路中一个方向的性能。
@@ -31,9 +34,10 @@ ADS-B 是商用飞机使用的一种信号系统，用于实时共享飞机的�
 在本章中，我们主要关注从发射机（Tx）到接收机（Rx）的方向。
 假设知道 **发射** 功率（通常由发射机主动设置），如何确定所接收到信号的功率（简称为 **接收功率** ）呢？
 
-.. image:: ../_images/tx_rx_system.svg
+.. image:: images/tx_rx_system_zh.svg
    :align: center
-   :target: ../_images/tx_rx_system.svg
+   :target: ../_images/tx_rx_system_zh.svg
+   :alt: 从发射机（Tx）到接收机（Rx）的无线通信链路。
 
 我们将深入探讨四个参数以确定接收功率，以下是它们的定义和常见缩写：
 
@@ -42,10 +46,10 @@ ADS-B 是商用飞机使用的一种信号系统，用于实时共享飞机的�
 - **Gr** - 接收天线增益
 - **Lp** - 发射机（Tx）和接收机（Rx）之间的距离（即无线路径损耗）
 
-.. image:: ../_images/tx_rx_system_params.svg
+.. image:: images/tx_rx_system_params_zh.svg
    :align: center
-   :target: ../_images/tx_rx_system_params.svg
-   :alt: Parameters within a link budget depicted
+   :target: ../_images/tx_rx_system_params_zh.svg
+   :alt: 链路预算中的发射功率、发射天线增益、接收天线增益和路径损耗。
 
 发射功率
 #####################
@@ -56,7 +60,7 @@ ADS-B 是商用飞机使用的一种信号系统，用于实时共享飞机的�
 以下是不同技术示例的传输功率范围：
 
 ==================  =====  =======
-\                       Power
+\                       发射功率
 ------------------  --------------
 蓝牙                 10mW  -20 dBW
 WiFi                100mW  -10 dBW
@@ -75,16 +79,18 @@ FM 基站              10kW   40 dBW
 天线可以是全向的（Omnidirectional），即功率向各个方向辐射，它们的增益通常在 0 dB 至 3 dB 之间。
 天线也可以是定向的（Directional），即功率在特定方向上辐射。所以它们的增益更高，通常为 5 dB 或更高，最高可以达到 60 dB 左右。
 
-.. image:: ../_images/antenna_gain_patterns.png
+.. image:: images/antenna_gain_patterns_zh.svg
    :scale: 80 %
    :align: center
+   :alt: 不同天线的方向图。天线增益越高，辐射的能量就越集中。
 
 使用定向天线时，必须将其安装在正确的朝向上，或连接到伺服/机械机构以控制方向。
 也可以使用相控阵天线，它以软件定义的方式进行电子定向。
 
-.. image:: ../_images/antenna_steering.png
+.. image:: images/antenna_steering_zh.svg
    :scale: 80 %
    :align: center
+   :alt: 改变定向天线的波束指向。
 
 当无法确定正确的方向时，例如对于手机和笔记本电脑这类设备，我们会采用全向天线。
 然而，在 5G 中，手机可以利用一组天线和电子波束成形技术，在更高的频段（如 Verizon 的 28 GHz 和 AT&T 的 39 GHz）上进行通信。
@@ -103,9 +109,10 @@ FM 基站              10kW   40 dBW
 在我们的情况下，通量指的是进入接收天线的电磁场的数量。
 我们想要知道在给定的距离上会有多少功率损失，因而引出了本小节。
 
-.. image:: ../_images/flux.png
+.. image:: images/flux_zh.svg
    :scale: 80 %
    :align: center
+   :alt: 随着传播距离的增加，同样的功率分散到越来越大的面积上。
 
 自由空间路径损耗（Free Space Path Loss，缩写 FSPL）描述了在没有障碍物的情况下，给定距离上的信号损耗。
 其数学定义为 :math:`\mathrm{FSPL} = (4\pi d / \lambda)^2` 。
@@ -166,10 +173,10 @@ Okumura-Hata 模型是城市和郊区（如蜂窝网络）中常用的模型之�
 如果你仔细观察 y 轴，你会发现在 40 GHz 以下且距离小于 1 公里的短距离通信中，大气损耗通常为 1 dB 或更低，因此我们通常忽略它。
 对于卫星通信而言，大气损耗才变得十分重要，因为信号需要穿越大气层且传播距离很长。
 
-.. image:: ../_images/atmospheric_attenuation.svg
+.. image:: images/atmospheric_attenuation_zh.svg
    :align: center
-   :target: ../_images/atmospheric_attenuation.svg
-   :alt: Plot of atmospheric attenuation in dB/km over frequency showing the spikes from H2O (water) and O2 (oxygen)
+   :target: ../_images/atmospheric_attenuation_zh.svg
+   :alt: 大气损耗（dB/km）随频率的变化，图中的尖峰是由水蒸气（H₂O）和氧气（O₂）吸收电磁波引起的。
 
 信号功率方程
 #####################
@@ -200,8 +207,8 @@ Okumura-Hata 模型是城市和郊区（如蜂窝网络）中常用的模型之�
    * - :math:`P_r`
      - **-143.0 dBW**
 
-EIRP
-#####
+等效全向辐射功率（EIRP）
+############################
 
 等效全向辐射功率（Effective Isotropic Radiated Power，EIRP）是衡量发射端信号实际传输效能的一个指标，
 计算方式是 :math:`P_t + G_t - L_{cable}` ，其单位是分贝瓦（dBW）。
@@ -264,6 +271,7 @@ ADS-B 是自动的，不需要飞行员或外部输入，它依赖于飞机导�
 .. image:: ../_images/adsb.jpg
    :scale: 120 %
    :align: center
+   :alt: 飞机通过 ADS-B 广播位置等信息，地面站和其他飞机都可以接收。
 
 ADS-B 的物理层（PHY）有这些特征：
 

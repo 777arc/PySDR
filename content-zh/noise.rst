@@ -4,6 +4,12 @@
 噪声与随机变量
 ##########################
 
+.. raw:: html
+   :file: includes/navigation.html
+
+.. raw:: html
+   :file: includes/gnuradioworld.html
+
 本章将详细讨论噪声的相关主题，特别是噪声在无线通信系统中的建模和处理方式。
 涉及的概念包括加性高斯白噪声（AWGN）、复数噪声、信噪比（SNR）、信干噪比（SINR）。
 同时，我们还会介绍在无线通信和软件定义无线电（SDR）中广泛使用的分贝（dB）单位。
@@ -17,10 +23,11 @@
 
 噪音的本质是指那些不需要的信号波动，它们会干扰我们所追求的信号，它看起来可能是这样：
 
-.. image:: ../_images/noise.png
+.. image:: images/noise_zh.svg
    :scale: 70 %
    :align: center
-   :target: ../_images/noise.png
+   :target: ../_images/noise_zh.svg
+   :alt: 时域中的噪声。大多数采样点集中在 0 附近，离 0 越远，采样点就越少。
 
 在时间域中，图上的纵坐标的平均值为零。
 如果平均值不为零，我们可以减去平均值来得到一个偏置，从而使剩余部分的平均值为零。
@@ -34,7 +41,7 @@
 .. image:: ../_images/central_limit_theorem.svg
    :align: center
    :target: ../_images/central_limit_theorem.svg
-   :alt: Central limit theorem visualized as the sum of many random processes leading to a normal distribution (a.k.a. gaussian distribution)
+   :alt: 中心极限定理示意图。将许多随机过程相加，得到的结果近似服从正态分布（也称为高斯分布）。
 
 高斯分布也被称为 “正态” 分布（回想一下钟形曲线）。
 
@@ -63,11 +70,11 @@
 为了进一步说明信号处理中的规模问题造成的影响，下面绘制了两张瀑布图，它们包含了相同的三种信号，且使用了相同的颜色映射（蓝色为最低值，黄色为最高值）。
 唯一的区别是，左图使用的是线性坐标，右图使用的是对数坐标（dB）。你会发现，左图对信号的表现能力差很多。
 
-.. image:: ../_images/linear_vs_log.png
+.. image:: images/linear_vs_log_zh.svg
    :scale: 70 %
    :align: center
-   :alt: Depiction of why it's important to understand dB or decibels, showing a spectrogram using linear vs log scale
-   :target: ../_images/linear_vs_log.png
+   :alt: 同一组信号的瀑布图，左图使用线性坐标，右图使用对数坐标（dB）。
+   :target: ../_images/linear_vs_log_zh.svg
 
 给定一个值 x，我们可以使用以下公式将 x 转换为 dB：
 
@@ -106,10 +113,11 @@ dB 的对数刻度使我们能够在表达数字或绘制图形时拥有更大�
 2. 在表达数字或标记坐标轴时忘记包含 dB。如果我们使用的是 dB，我们需要在某处标识它。
 3. 当你使用 dB 时，你需要加减值，而不是乘除，例如：
 
-.. image:: ../_images/db.png
+.. image:: images/db_zh.svg
    :scale: 80 %
    :align: center
-   :target: ../_images/db.png
+   :target: ../_images/db_zh.svg
+   :alt: 三个放大器串联，功率放大了 2 × 13 × 5 = 130 倍。用分贝表示，总增益约为 3 + 11.1 + 7 = 21.1 dB。
 
 还需要记住，dB 并不是严格意义上的 “单位”。
 一个 dB 的数值本身是无单位的，就像说某物体是 “2 倍大” 一样，在上下文告诉你单位之前，它本身是没有单位的。
@@ -159,11 +167,11 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
 那么，高斯噪声在频域中是什么样子呢？下面的图显示了时域中的一些模拟噪声（图的上部）以及该噪声的功率谱密度（PSD）的图（图的下部）。
 这些图是从 GNU Radio 中截取的。
 
-.. image:: ../_images/noise_freq.png
+.. image:: images/noise_freq_zh.svg
    :scale: 110 %
    :align: center
-   :alt: AWGN in the time domain is also Gaussian noise in the frequency domain, although it looks like a flat line when you take the magnitude and perform averaging
-   :target: ../_images/noise_freq.png
+   :alt: 加性高斯白噪声（AWGN）在频域中仍然是高斯噪声。对频谱取幅度并进行多次平均后，你会看到一条近似水平的直线。
+   :target: ../_images/noise_freq_zh.svg
 
 从下方的频谱图可以看到，所有频率上的功率谱密度都大致相同且相对平坦。
 这证明，高斯噪声在频域中也是呈高斯分布的。
@@ -176,7 +184,7 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
  import numpy as np
  import matplotlib.pyplot as plt
 
- N = 1024 # 选择样本数量用于模拟，可自定义
+ N = 1024 # 仿真的采样点数，可以自行调整
  x = np.random.randn(N)
  plt.plot(x, '.-')
  plt.show()
@@ -192,11 +200,21 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
 .. image:: ../_images/noise_python.png
    :scale: 100 %
    :align: center
-   :alt: Example of white noise simulated in Python
+   :alt: 使用 Python 仿真的白噪声。
    :target: ../_images/noise_python.png
 
-只需对上面的 FFT 输出取对数并进行平均，你就可以复现上文来自 GNU Radio 的那张平坦的 PSD 图像。
-我们生成并进行 FFT 的信号是实信号（而不是复信号），任何实信号的 FFT 都会有相抵的负数和正数部分，所以我们只保存了 FFT 输出的正部分（第二部分）。
+下面这个 GNU Radio 流图会生成复高斯噪声，同时将它的时域波形、频谱和直方图画出来。
+刚运行时，你可能会纳闷，为什么频谱图上像是长了一片草，和前面那条平坦的直线差这么多？
+试着打开频谱图的控制面板，启用平均（Averaging）功能。是不是平坦多了？其实还是同样的噪声，只不过我们对多次 FFT 的结果取了平均。
+再看看直方图，样本的分布是不是我们熟悉的钟形曲线？
+流图中还叠加了一个幅度可调的单音信号。你可以分别调整信号和噪声的幅度，直观地感受一下信噪比（SNR）的变化。
+
+.. container:: grw-example
+
+   在 GNU Radio World 中打开 `加性高斯白噪声的时域波形、频谱和概率分布 <https://gnuradioworld.com/examples/analog/noise-awgn-psd/>`__ 后，先点击 “Load”，再点击 “Run”。
+
+回到前面的 Python 示例。只需对 FFT 的输出取对数并进行平均，你就可以复现上文来自 GNU Radio 的那张平坦的 PSD 图像。
+我们在 Python 中生成并进行 FFT 的是实信号。任何实信号的频谱在正负频率处都是共轭对称的，所以我们只保留了 FFT 输出中对应正频率的部分（后半部分）。
 你可能会问，为什么？难道不能生成复数噪声吗？诶，别急，马上见分晓。
 
 *************************
@@ -225,7 +243,7 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
 
 .. code-block:: python
 
- n = (np.random.randn(N) + 1j*np.random.randn(N))/np.sqrt(2) # AWGN with unity power
+ n = (np.random.randn(N) + 1j*np.random.randn(N))/np.sqrt(2) # 单位功率的加性高斯白噪声（AWGN）
 
 要在时域中绘制复数噪声，与任何复数信号一样，我们需要两条线：
 
@@ -234,14 +252,14 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
  n = (np.random.randn(N) + 1j*np.random.randn(N))/np.sqrt(2)
  plt.plot(np.real(n),'.-')
  plt.plot(np.imag(n),'.-')
- plt.legend(['real','imag'])
+ plt.legend(['实部', '虚部'])
  plt.show()
 
-.. image:: ../_images/noise3.png
+.. image:: images/noise3_zh.svg
    :scale: 80 %
    :align: center
-   :alt: Complex noise simulated in Python
-   :target: ../_images/noise3.png
+   :alt: 使用 Python 仿真的复数噪声的实部和虚部。
+   :target: ../_images/noise3_zh.svg
 
 从上图可以看出来，实部和虚部是互相独立的。
 
@@ -257,31 +275,31 @@ dB 是一个相对的概念。在音频处理中，当人们说 dB 时，他们�
 .. image:: ../_images/noise_iq.png
    :scale: 60 %
    :align: center
-   :alt: Complex noise on an IQ or constellation plot, simulated in Python
+   :alt: 使用 Python 仿真的复数噪声在 IQ 图（星座图）上的分布。
    :target: ../_images/noise_iq.png
 
 它的形状符合预期：一个以原点为中心的随机斑点分布，即 0+0j。为了增加趣味性，让我们尝试在一个 QPSK 信号中引入噪声，并观察 IQ 图的变化。
 
-.. image:: ../_images/noisey_qpsk.png
+.. image:: images/noisey_qpsk_zh.svg
    :scale: 60 %
    :align: center
-   :alt: Noisy QPSK simulated in Python
-   :target: ../_images/noisey_qpsk.png
+   :alt: 使用 Python 仿真的叠加了噪声的 QPSK 信号。
+   :target: ../_images/noisey_qpsk_zh.svg
 
 当噪声更强时，会发生什么呢？
 
-.. image:: ../_images/noisey_qpsk2.png
+.. image:: images/noisey_qpsk2_zh.svg
    :scale: 50 %
    :align: center
-   :alt: Noisy QPSK with stronger noise simulated in Python
-   :target: ../_images/noisey_qpsk2.png
+   :alt: 增大噪声功率后，QPSK 信号的星座点散得更开了。
+   :target: ../_images/noisey_qpsk2_zh.svg
 
 我们逐渐领悟到了无线数据传输的复杂性。
 在追求高效率的同时，我们也不得不面对噪声干扰所带来的问题。
 我们的目标是在每个数据符号中尽可能地传输更多的比特，但当噪声过高时，接收端很容易收到错误的比特。
 
 *************************
-AWGN
+加性高斯白噪声（AWGN）
 *************************
 
 AWGN （Additive White Gaussian Noise，加性高斯白噪声）是 DSP 和 SDR 领域中经常能听到的缩写。
@@ -326,7 +344,7 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
 深入理解随机变量
 *********************************
 
-到目前为止，我们一直避免过于数学化，但现在我们需要退后一步，介绍随机变量的概念以及它们在无线通信和 SDR 中的应用。 **随机变量** 是一个数学概念，它将随机实验的结果映射到数值上。随机变量表示那些在被观察或测量之前其值是不确定的量，比如我们的噪声采样点。设想掷一个六面骰子，在掷之前你不知道会出现什么数字。我们可以定义一个随机变量 :math:`X` 来表示掷骰子的结果。 :math:`X` 的值是 {1, 2, 3, 4, 5, 6} 中的一个，但在实际掷之前我们不知道是哪一个。
+到目前为止，我们一直避免过于数学化，但现在我们需要退后一步，介绍随机变量的概念以及它们在无线通信和 SDR 中的应用。 **随机变量** 是一个数学概念，它将随机实验的结果映射到数值上。随机变量表示那些在被观察或测量之前其值是不确定的量，比如我们在某一时刻测得的噪声采样值。设想掷一个六面骰子，在掷之前你不知道会出现什么数字。我们可以定义一个随机变量 :math:`X` 来表示掷骰子的结果。 :math:`X` 的值是 {1, 2, 3, 4, 5, 6} 中的一个，但在实际掷之前我们不知道是哪一个。
 
 在无线通信和 SDR 的场景中，随机变量无处不在：
 
@@ -335,9 +353,9 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
 * 变化信道引入的相位偏移可以建模为 :math:`0` 到 :math:`2\pi` 之间的随机变量
 * 甚至我们传输的数据比特也可以被视为随机变量
 
-**单个样本 vs. 多个样本**
+**单个样本和多个样本**
 
-这是一个至关重要的区别，经常引起混淆：
+同一串噪声数据，画出时域波形时，我们关心的是一个个采样点。现在我们想知道噪声服从什么分布，就把每次采到的值看作一个样本（Sample）。那么，单个样本能告诉我们什么呢？
 
 * 随机变量的 **单次实现** 或 **单个样本** 只是一个数字——随机实验的一个结果
 * 要描述一个随机变量的特征（找到其均值、分布范围等），我们需要 **大量实现** ——即多个结果
@@ -411,17 +429,17 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
 
  # 创建直方图以可视化分布
  plt.hist(x, bins=50, density=True, alpha=0.7, edgecolor='black')
- plt.xlabel('Value')
- plt.ylabel('Probability Density')
- plt.title('Gaussian Distribution (μ=0, σ²=1)')
+ plt.xlabel('样本值')
+ plt.ylabel('概率密度')
+ plt.title('高斯分布（μ = 0，σ² = 1）')
  plt.grid(True)
  plt.show()
 
-.. image:: ../_images/gaussian_histogram.png
+.. image:: images/gaussian_histogram_zh.svg
    :scale: 80%
    :align: center
-   :alt: Histogram of Gaussian distributed samples
-   :target: ../_images/gaussian_histogram.png
+   :alt: 从高斯分布中抽取的样本的直方图。
+   :target: ../_images/gaussian_histogram_zh.svg
 
 期望（即均值）
 #########################
@@ -470,11 +488,11 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
 * 缩放：:math:`\sigma(aX) = a\sigma(X)`
 * 平移：:math:`\sigma(X+b) = \sigma(X)`
 
-.. image:: ../_images/gaussian_transformed.png
+.. image:: images/gaussian_transformed_zh.svg
    :scale: 80%
    :align: center
-   :alt: Scaling and shifting the Gaussian Distribution. (notice the scales on x and y axes)
-   :target: ../_images/gaussian_transformed.png
+   :alt: 对高斯分布进行缩放和平移，注意观察 x 轴和 y 轴的刻度变化。
+   :target: ../_images/gaussian_transformed_zh.svg
 
 对高斯分布进行缩放和平移（注意 x 轴和 y 轴的刻度变化）
 
@@ -577,11 +595,11 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
 * 均值：:math:`E[Z] = E[X] + jE[Y] = \alpha_1 + j\alpha_2`
 * 方差（功率）：:math:`\text{Var}(Z) = \text{Var}(X) + \text{Var}(Y) = \sigma_1^2 + \sigma_2^2`
 
-.. image:: ../_images/gaussian_IQ.png
+.. image:: images/gaussian_IQ_zh.svg
    :scale: 80%
    :align: center
-   :alt: Complex Gaussian noise visualized as two independent Gaussian random variables on the I and Q axes
-   :target: ../_images/gaussian_IQ.png
+   :alt: 复高斯噪声的 I 和 Q 分量是两个相互独立的高斯随机变量。
+   :target: ../_images/gaussian_IQ_zh.svg
 
 这就是为什么当我们创建单位功率（方差 = 1）的复高斯噪声时，我们使用：
 
@@ -609,7 +627,7 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
 随机过程
 ****************
 
-到目前为止我们讨论的是随机变量——某个单一时刻的随机值。 **随机过程** （也称为 **随机过程** ，Stochastic Process）是一组按时间索引的随机变量：
+到目前为止我们讨论的是随机变量——某个单一时刻的随机值。 **随机过程（Random Process 或 Stochastic Process）** 是一组按时间索引的随机变量：
 
 .. math::
    X(t) \quad \text{或} \quad X[n] \text{（离散时间）}
@@ -666,10 +684,10 @@ SNR 在实践中通常以分贝（dB）表示。在无线通信的模拟实验�
 
  # 通过相关性检验独立性
  correlation = np.corrcoef(I, Q)[0, 1]
- print(f"Correlation between I and Q: {correlation:.4f}")  # ~ 0
+ print(f"I 和 Q 的相关系数为 {correlation:.4f}")  # ~ 0
 
 ***************************
-拓展阅读
+噪声与随机变量的拓展阅读
 ***************************
 
 1. Papoulis, A., & Pillai, S. U. (2002). *Probability, Random Variables, and Stochastic Processes*. McGraw-Hill.

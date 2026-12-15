@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="424" viewBox="0 0 740 424">
+  <title>低通、高通、带通和带阻滤波器在正频率和负频率处的频率响应</title>
+  <defs>
+    <g id="axes">
+      <path d="M14 163H348 M181 173V14" fill="none" stroke="#222" stroke-width="1.5"/>
+      <path d="M350 163l-10-4v8z M181 12l-4 10h8z" fill="#222"/>
+      <text x="181" y="192">0 Hz</text>
+      <text x="332" y="192">频率</text>
+    </g>
+    <path id="low" d="M14 162C93 162 110 155 121 101C128 66 137 62 153 62H209C225 62 234 66 241 101C252 155 269 162 348 162"/>
+    <path id="band" d="M14 162C36 162 44 156 53 102C60 66 63 62 83 62S106 66 113 102C124 154 135 162 181 162S238 154 249 102C256 66 259 62 279 62S302 66 309 102C318 156 326 162 348 162"/>
+  </defs>
+  <g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#222">
+    <use href="#axes"/>
+    <use href="#axes" x="378"/>
+    <use href="#axes" y="212"/>
+    <use href="#axes" x="378" y="212"/>
+    <g font-size="19" font-weight="bold">
+      <text x="88" y="30">低通滤波器</text>
+      <text x="466" y="30">高通滤波器</text>
+      <text x="88" y="242">带通滤波器</text>
+      <text x="466" y="242">带阻滤波器</text>
+    </g>
+  </g>
+  <g stroke="#d22" fill="none" stroke-width="2.5">
+    <use href="#low"/>
+    <use href="#low" transform="translate(378 224) scale(1 -1)"/>
+    <use href="#band" y="212"/>
+    <use href="#band" transform="translate(378 436) scale(1 -1)"/>
+  </g>
+</svg>

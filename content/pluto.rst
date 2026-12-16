@@ -71,13 +71,13 @@ The terminal commands below should build and install the latest version of:
 .. code-block:: bash
 
  sudo apt-get update
- sudo apt-get install build-essential git libxml2-dev bison flex libcdk5-dev cmake python3-pip libusb-1.0-0-dev libavahi-client-dev libavahi-common-dev libaio-dev
+ sudo apt-get install build-essential git libxml2-dev bison flex libcdk5-dev cmake python3-venv libusb-1.0-0-dev libavahi-client-dev libavahi-common-dev libaio-dev
  cd ~
  git clone --branch v0.23 https://github.com/analogdevicesinc/libiio.git
  cd libiio
  mkdir build
  cd build
- cmake -DPYTHON_BINDINGS=ON ..
+ cmake -DPYTHON_BINDINGS=OFF ..
  make -j$(nproc)
  sudo make install
  sudo ldconfig
@@ -94,17 +94,21 @@ The terminal commands below should build and install the latest version of:
  cd ~
  git clone --branch v0.0.14 https://github.com/analogdevicesinc/pyadi-iio.git
  cd pyadi-iio
- pip3 install --upgrade pip
- pip3 install -r requirements.txt
- sudo python3 setup.py install
+ python3 -m venv ~/pluto-venv
+ source ~/pluto-venv/bin/activate
+ python -m pip install -r requirements.txt
+ python -m pip install . matplotlib
+
+The pyadi-iio install includes the matching libiio Python bindings.  Keep the environment active when running the Python examples.
 
 Testing PlutoSDR Drivers
 ##########################
 
-Open a new terminal (in your VM) and type the following commands:
+Open a new terminal (in your VM), activate the environment, and type the following commands:
 
 .. code-block:: bash
 
+ source ~/pluto-venv/bin/activate
  python3
  import adi
  sdr = adi.Pluto('ip:192.168.2.1') # or whatever your Pluto's IP is

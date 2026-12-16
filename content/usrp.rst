@@ -35,14 +35,12 @@ Setting Up an Ubuntu 22 VM
 Installing UHD and Python API
 #############################
 
-The terminal commands below should build and install the latest version of UHD, including the Python API:
+The terminal commands below build and install UHD, including the Python API, using Ubuntu's Python packages:
 
 .. code-block:: bash
 
  sudo apt update
- sudo apt install git cmake libboost-all-dev libusb-1.0-0-dev build-essential
- sudo pip install pybind11[global]
- pip install numpy==1.26.4 docutils mako requests ruamel.yaml setuptools
+ sudo apt install git cmake libboost-all-dev libusb-1.0-0-dev build-essential pybind11-dev python3-dev python3-venv python3-numpy python3-docutils python3-mako python3-requests python3-ruamel.yaml python3-setuptools
  cd ~
  git clone https://github.com/EttusResearch/uhd.git
  cd uhd
@@ -50,20 +48,29 @@ The terminal commands below should build and install the latest version of UHD, 
  cd host
  mkdir build
  cd build
- cmake -DENABLE_TESTS=OFF -DENABLE_C_API=OFF -DENABLE_PYTHON_API=ON -DENABLE_MANUAL=OFF ..
+ cmake -DPYTHON_EXECUTABLE=/usr/bin/python3 -DUHD_PYTHON_DIR="$(/usr/bin/python3 -c 'import sysconfig; print(sysconfig.get_path("platlib"))')" -DENABLE_TESTS=OFF -DENABLE_C_API=OFF -DENABLE_PYTHON_API=ON -DENABLE_MANUAL=OFF ..
  make -j8
  sudo make install
  sudo ldconfig
+
+Create a virtual environment that can see the system-installed UHD Python API:
+
+.. code-block:: bash
+
+ /usr/bin/python3 -m venv --system-site-packages ~/usrp-venv
+ source ~/usrp-venv/bin/activate
+ python -m pip install numpy==1.26.4
 
 For more help see Ettus' official `Building and Installing UHD from source <https://files.ettus.com/manual/page_build_guide.html>`_ page.  Note that there are also methods of installing the drivers that don't require building from source.
 
 Testing UHD Drivers and Python API
 ###################################
 
-Open a new terminal and type the following commands:
+Open a new terminal, activate the environment, and type the following commands.  Keep the environment active when running the Python examples.
 
 .. code-block:: bash
 
+ source ~/usrp-venv/bin/activate
  python3
  import uhd
  usrp = uhd.usrp.MultiUSRP()

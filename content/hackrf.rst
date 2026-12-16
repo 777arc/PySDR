@@ -126,8 +126,12 @@ Lastly, we must install the HackRF One `Python bindings <https://github.com/Gvoz
 
 .. code-block:: bash
 
-    sudo apt install libusb-1.0-0-dev
-    pip install python_hackrf==1.2.7
+    sudo apt install libusb-1.0-0-dev python3-venv
+    python3 -m venv ~/hackrf-venv
+    source ~/hackrf-venv/bin/activate
+    python -m pip install python_hackrf==1.2.7 numpy matplotlib
+
+Keep the environment active when running the Python examples.  In a new terminal, activate it again with :code:`source ~/hackrf-venv/bin/activate`.
 
 We can test the above install by running the following code, if there are no errors (there will also be no output) then everything should be good to go!
 

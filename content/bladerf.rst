@@ -48,7 +48,7 @@ On Ubuntu and other Debian-based systems, you can install the bladeRF software w
 .. code-block:: bash
 
  sudo apt update
- sudo apt install cmake python3-pip libusb-1.0-0
+ sudo apt install cmake python3-venv libusb-1.0-0
  cd ~
  git clone --depth 1 https://github.com/Nuand/bladeRF.git
  cd bladeRF/host
@@ -58,9 +58,13 @@ On Ubuntu and other Debian-based systems, you can install the bladeRF software w
  sudo make install
  sudo ldconfig
  cd ../libraries/libbladeRF_bindings/python
- sudo python3 setup.py install
+ python3 -m venv ~/bladerf-venv
+ source ~/bladerf-venv/bin/activate
+ python -m pip install . numpy matplotlib
 
 This will install the libbladerf library, Python bindings, bladeRF command line tools, the firmware downloader, and the FPGA bitstream downloader.  To check which version of the library you installed, use :code:`bladerf-tool version` (this guide was written using libbladeRF version v2.5.0).
+
+Keep the environment active when using :code:`bladerf-tool` or running the Python examples.  In a new terminal, activate it again with :code:`source ~/bladerf-venv/bin/activate`.
 
 If you are using Ubuntu through WSL, on the Windows side you will need to forward the bladeRF USB device to WSL, first by installing the latest `usbipd utility msi <https://github.com/dorssel/usbipd-win/releases>`_ (this guide assumes you have usbipd-win 4.0.0 or higher), then opening PowerShell in administrator mode and running:
 

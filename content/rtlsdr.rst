@@ -38,11 +38,16 @@ On Ubuntu 20, 22, and other Debian-based systems, you can install the RTL-SDR so
 
 This will install the librtlsdr library, and command line tools such as :code:`rtl_sdr`, :code:`rtl_tcp`, :code:`rtl_fm`, and :code:`rtl_test`.
 
-Next, install the Python wrapper for librtlsdr using:
+Next, create a Python virtual environment and install the Python wrapper for librtlsdr:
 
 .. code-block:: bash
 
- sudo pip install pyrtlsdr[lib]
+ sudo apt install python3-venv
+ python3 -m venv ~/rtlsdr-venv
+ source ~/rtlsdr-venv/bin/activate
+ python -m pip install 'pyrtlsdr[lib]' numpy matplotlib
+
+Keep the environment active when running the Python examples.  In a new terminal, activate it again with :code:`source ~/rtlsdr-venv/bin/activate`.
 
 If you are using Ubuntu through WSL, on the Windows side download the latest `Zadig <https://zadig.akeo.ie/>`_ and run it to install the "WinUSB" driver for the RTL-SDR (there may be two Bulk-In Interfaces, in which case install "WinUSB" on both).  Unplug and replug the RTL-SDR once Zadig finishes.  
 
@@ -99,7 +104,7 @@ If the software setup worked, you should be able to run the following test, whic
 
     rtl_sdr /tmp/recording.iq -s 2e6 -f 100e6 -n 1e6
 
-If you get :code:`No supported devices found`, even when adding a :code:`sudo` to the beginning, then Linux is unable to see the RTL-SDR at all.  If it works with :code:`sudo`, then it's a udev rules problem, try restarting the computer after going through the udev setup instructions above.  Alternatively, you can just use :code:`sudo` for everything, including running Python.
+If you get :code:`No supported devices found`, even when adding a :code:`sudo` to the beginning, then Linux is unable to see the RTL-SDR at all.  If it works with :code:`sudo`, then it's a udev rules problem, try restarting the computer after going through the udev setup instructions above.
 
 You can test out Python's ability to see the RTL-SDR using the following script:
 

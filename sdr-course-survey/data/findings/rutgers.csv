@@ -1,0 +1,23 @@
+School,Course #,Last offered,Evidence
+Rutgers,14:332:301,Spring 2026 (scheduled Spring 2027),"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=1&campus=NB ; https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (Rutgers SOC API, subject 332; every Spring 2024-2027)"
+Rutgers,14:332:322,Spring 2026 (scheduled Spring 2027),"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=1&campus=NB ; https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (Rutgers SOC API, subject 332; every Spring 2024-2027)"
+Rutgers,14:332:346,Spring 2026 (scheduled Spring 2027),"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=1&campus=NB ; https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (Rutgers SOC API, subject 332; every Spring 2024-2027)"
+Rutgers,14:332:348,Spring 2026 (scheduled Spring 2027),"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=1&campus=NB ; https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (Rutgers SOC API, subject 332; every Spring 2024-2027)"
+Rutgers,14:332:421,Fall 2026,"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=9&campus=NB (Rutgers SOC API, subject 332; every Fall 2024-2026)"
+Rutgers,14:332:464,Spring 2026 (scheduled Spring 2027),"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=1&campus=NB ; https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (Rutgers SOC API, subject 332; every Spring 2024-2027)"
+Rutgers,16:332:521,Fall 2025,"https://sis.rutgers.edu/soc/api/courses.json?year=2025&term=9&campus=NB (Rutgers SOC API, subject 332; only offering Spring 2024-Spring 2027)"
+Rutgers,16:332:525,Fall 2026,"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=9&campus=NB (Rutgers SOC API, subject 332; also Fall 2024)"
+Rutgers,16:332:541,Fall 2026,"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=9&campus=NB (Rutgers SOC API, subject 332; every Fall 2024-2026)"
+Rutgers,16:332:542,Spring 2026,"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=1&campus=NB (Rutgers SOC API, subject 332; also Spring 2024)"
+Rutgers,16:332:545,Spring 2026 (scheduled Spring 2027),"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=1&campus=NB ; https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (Rutgers SOC API, subject 332; every Spring 2024-2027)"
+Rutgers,16:332:546,Fall 2026,"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=9&campus=NB (Rutgers SOC API, subject 332; every Fall 2024-2026)"
+Rutgers,16:332:548,Spring 2025,"https://sis.rutgers.edu/soc/api/courses.json?year=2025&term=1&campus=NB (Rutgers SOC API, subject 332; only offering Spring 2024-Spring 2027)"
+Rutgers,16:332:549,Spring 2026,"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=1&campus=NB (Rutgers SOC API, subject 332; also Spring 2024)"
+Rutgers,16:332:580,Fall 2026,"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=9&campus=NB (Rutgers SOC API, subject 332; also Fall 2024)"
+Rutgers,16:332:589,Spring 2026 (scheduled Spring 2027),"https://sis.rutgers.edu/soc/api/courses.json?year=2026&term=1&campus=NB ; https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (Rutgers SOC API, subject 332; every Spring 2024-2027)"
+Rutgers,14:332:427,Not in Rutgers NB schedule of classes Spring 2022-Spring 2027,https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (checked every Spring/Fall term 2022-2027 + Summer 2025/2026 via Rutgers SOC API)
+Rutgers,14:332:447,Not in Rutgers NB schedule of classes Spring 2022-Spring 2027,https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (checked every Spring/Fall term 2022-2027 + Summer 2025/2026 via Rutgers SOC API)
+Rutgers,16:332:553,Not in Rutgers NB schedule of classes Spring 2022-Spring 2027,https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (checked every Spring/Fall term 2022-2027 + Summer 2025/2026 via Rutgers SOC API)
+Rutgers,16:332:556,Not in Rutgers NB schedule of classes Spring 2022-Spring 2027,https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (checked every Spring/Fall term 2022-2027 + Summer 2025/2026 via Rutgers SOC API)
+Rutgers,16:332:559,Not in Rutgers NB schedule of classes Spring 2022-Spring 2027,https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (checked every Spring/Fall term 2022-2027 + Summer 2025/2026 via Rutgers SOC API)
+Rutgers,14:332:493,Not in Rutgers NB schedule of classes Spring 2022-Spring 2027 (SDR topic; 493 ran only other topics),"https://sis.rutgers.edu/soc/api/courses.json?year=2027&term=1&campus=NB (493 topics 2022-2027: Embedded Systems I/II, ML for IoT, Quantum Computing/Information; no SDR topic)"

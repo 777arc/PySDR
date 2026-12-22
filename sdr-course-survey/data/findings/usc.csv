@@ -1,0 +1,4 @@
+School,Course #,Last offered,Evidence
+USC,EE 448L,Next: Spring 2027,https://classes.usc.edu/api/Courses/CoursesByTermSchoolProgram?termCode=20271&school=ENGV&program=EE (listed as EE 448 Communication Electronics; not in Spring 2023-Fall 2026)
+USC,EE 541,Not in USC schedule Spring 2023-Spring 2027 (number now used for EE 541 A Computational Introduction to Deep Learning),https://classes.usc.edu/api/Courses/CoursesByTermSchoolProgram?termCode=20263&school=ENGV&program=EE (checked every term 20231-20271; no RF filter design course under any EE number)
+USC,EE 564,Spring 2025,https://classes.usc.edu/api/Courses/CoursesByTermSchoolProgram?termCode=20251&school=ENGV&program=EE (now titled Digital Communication and Coding Systems; also Spring 2023; not in Fall 2025-Spring 2027)

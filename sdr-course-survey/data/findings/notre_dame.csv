@@ -1,0 +1,10 @@
+School,Course #,Last offered,Evidence
+Notre Dame,EE 24040,Summer 2026,"https://classsearch.nd.edu/ (ND class search; API api/?page=fose&route=search, subject EE, srcdb 202600 = Summer 2026); only offering Fall 2021-Spring 2027"
+Notre Dame,EE 40453 / 41453,Spring 2022,"https://classsearch.nd.edu/ (ND class search; API api/?page=fose&route=search, subject EE, srcdb 202120 = Spring 2022); absent Fall 2022-Spring 2027 (Communication Systems now runs as EE 30023/31023)"
+Notre Dame,EE 40053 / 41053,Spring 2026 (scheduled Spring 2027),"https://classsearch.nd.edu/ (ND class search; API api/?page=fose&route=search, subject EE, srcdb 202520 = Spring 2026; 202620 = Spring 2027); every Spring 2024-2027"
+Notre Dame,EE 40458 / 41458,Fall 2022,"https://classsearch.nd.edu/ (ND class search; API api/?page=fose&route=search, subject EE, srcdb 202210 = Fall 2022); also Fall 2021; absent Spring 2023-Spring 2027 (RF & Microwave Circuits now runs as EE 40053/41053)"
+Notre Dame,EE 40025,Spring 2025 (scheduled Spring 2027),"https://classsearch.nd.edu/ (ND class search; API api/?page=fose&route=search, subject EE, srcdb 202420 = Spring 2025; 202620 = Spring 2027)"
+Notre Dame,EE 40471,Spring 2023,"https://classsearch.nd.edu/ (ND class search; API api/?page=fose&route=search, subject EE, srcdb 202220 = Spring 2023); absent Fall 2023-Spring 2027 (DSP now runs as EE 40025)"
+Notre Dame,EE 40055 / 47075,Spring 2023 (EE 40055),"https://classsearch.nd.edu/ (ND class search; API api/?page=fose&route=search, subject EE, srcdb 202220 = Spring 2023); EE 47075 last Spring 2022; neither in Fall 2023-Spring 2027"
+Notre Dame,EE 47003,Fall 2026,"https://classsearch.nd.edu/ (ND class search; API api/?page=fose&route=search, subject EE, srcdb 202610 = Fall 2026); also Fall 2024"
+Notre Dame,EE 47071,Not in ND class search Fall 2021-Spring 2027,"https://classsearch.nd.edu/ (ND class search; API api/?page=fose&route=search, subject EE, srcdb 202110-202620, every term)"

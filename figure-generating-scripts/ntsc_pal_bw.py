@@ -17,12 +17,6 @@ if True:
     # https://ctf-2022.gnuradio.org/files/5d51c1bb8774333af7e87ecf19f8b664/never_the_same_color.sigmf-meta
     # https://ctf-2022.gnuradio.org/files/bccb3de9c758a0760146aa86e610fa02/never_the_same_color.sigmf-data
     #ntsc_example = '/mnt/c/Users/marclichtman/Downloads/never_the_same_color.sigmf-data' # cf32, 8M sample rate
-    
-    # ntsc_example = '/mnt/c/Users/marclichtman/Downloads/signal_recordings/RunCamNightEagle3V2_rushfpv.sigmf-data' #ci16, 40M. NO COLOR!
-    # offset = 66200 # to manually sync to the horizontal pulse, so lines all start on the left
-    # x = np.fromfile(ntsc_example, dtype=np.int16, count=samples_to_process, offset=offset)
-    # x = x.astype(np.float32) / 32768.0
-    # x = x[::2] + 1j*x[1::2]
 
     # ntsc_example = '/mnt/c/Users/marclichtman/Downloads/signal_recordings/color.sigmf-data' # 40M sample rate, cf32
     ntsc_example = '/mnt/c/Users/marcl/Downloads/ntsc_remy_10MHz_5925Hz_cf32.iq'
@@ -45,14 +39,6 @@ else:
     fc = 179.1e6 # taken from filename
     sample_offset = 200 + 512*55 # in samples. specific to recording
     '''
-
-    #pal_example = '/mnt/c/Users/marclichtman/Downloads/signal_recordings/foxeer_rushfpv.sigmf-data' #ci16, 40M. PAL Color
-    # pal_example = '/mnt/c/Users/marclichtman/Downloads/signal_recordings/3390MHz_40MS_10m_cable_4000m_distance+LNA30.sigmf-data'
-    # x = np.fromfile(pal_example, dtype=np.int16, count=samples_to_process)
-    # x = x.astype(np.float32)
-    # x = x[::2] + 1j*x[1::2]
-    # x /= np.max(np.abs(x))
-    # sample_rate = 40e6
     
     #pal_example = '/tmp/pal_color_hacktv.fc32' # ./hacktv -o file:/mnt/d/pal_color_hacktv.fc32 -t float -m i /mnt/c/Users/marclichtman/Downloads/Free_Test_Data_1.21MB_MKV.mkv -s 16000000 --filter
     #pal_example = '/mnt/d/pal_color_hacktv_colourbars.fc32' # same as above but used test:colourbars instead of mkv file
